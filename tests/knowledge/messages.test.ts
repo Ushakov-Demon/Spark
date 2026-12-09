@@ -13,10 +13,14 @@ const code = ['src', 'web', 'scripts'].flatMap((d) => readdirSync(d, { recursive
 
 /**
  * Texts written in the code instead of locales/: a language fork (`l === 'uk' ? … : …`) and a `{ uk, en }` literal.
- * None are left but the languages' number formats (NUMBER_LOCALE, which the messages themselves are built with).
+ * Language-tag maps (for example `NUMBER_LOCALE` and `SPEECH_LANG`) are configuration, not user-facing text, so they
+ * are excluded from the literal count. Actual translated copy belongs in locales/.
  */
 const FORKS_LEFT = 0;
-const PAIRS_LEFT = 1;
+const PAIRS_LEFT = 0;
+
+const withoutLocaleTagMaps = (source: string): string =>
+  source.replace(/\{\s*uk:\s*'uk-[A-Z]{2}'\s*,\s*en:\s*'en-[A-Z]{2}'\s*\}/g, '');
 
 describe('messages (locales/*.ftl)', () => {
   it('every language has a file of messages for each file of Ukrainian ones', () => {
@@ -67,7 +71,7 @@ describe('messages (locales/*.ftl)', () => {
   it('texts in the code only grow fewer', () => {
     const count = (re: RegExp) => code.filter(([f]) => !f.startsWith('scripts/')).reduce((n, [, s]) => n + (s.match(re) ?? []).length, 0);
     const forks = count(/=== 'uk'|\buk \?/g);
-    const pairs = count(/\buk: ['`"]/g) + count(/\bconst \w+ = \(uk: string, en: string/g);
+    const pairs = code.filter(([f]) => !f.startsWith('scripts/')).reduce((n, [, s]) => n + (withoutLocaleTagMaps(s).match(/\buk: ['`\"]/g) ?? []).length, 0) + count(/\bconst \w+ = \(uk: string, en: string/g);
     expect(forks, 'a new `uk ?` fork: word it in locales/ instead').toBeLessThanOrEqual(FORKS_LEFT);
     expect(pairs, 'a new { uk, en } literal: word it in locales/ instead').toBeLessThanOrEqual(PAIRS_LEFT);
   });
