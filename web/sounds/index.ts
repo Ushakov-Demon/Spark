@@ -6,6 +6,8 @@
  * Off by the 🔇 button (remembered); browsers allow sound only after a click
  * or a key, which is always how these happen.
  */
+import { NUMBER_LOCALE, type Locale } from '../../src/knowledge/i18n.js';
+
 let ctx: AudioContext | null = null;
 let on = true;
 /**
@@ -759,8 +761,6 @@ function flowing(a: AudioContext, out: GainNode, vc: Voice, count: number, quest
 
 /** Can the "speech" voice speak this language here? (Otherwise it burbles.) */
 export const canSpeak = (lang: string): boolean => browserVoice(lang) !== null;
-/** A page's language as speech wants it. */
-const SPEECH_LANG: Readonly<Record<string, string>> = { uk: 'uk-UA', en: 'en-GB' };
 
 /**
  * The Professor "speaking" a line. "speech" — the browser reads it out (a lower, slower voice);
@@ -779,7 +779,7 @@ export function babble(text: string, v: VoiceId = voice, lang = 'uk'): number {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       if (sv) u.voice = sv;
-      u.lang = sv?.lang ?? SPEECH_LANG[lang] ?? lang;
+      u.lang = sv?.lang ?? NUMBER_LOCALE[lang as Locale] ?? lang;
       u.pitch = 0.8;
       u.rate = 1.02;
       let began = false;

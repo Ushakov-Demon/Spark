@@ -103,6 +103,8 @@ export interface FormulaSpec<F extends (...args: any[]) => number = (...args: an
 export const lawWhen = (law: Pick<LawSpec, 'history'>, l: Locale): string => (typeof law.history.when === 'string' ? law.history.when : law.history.when[l]);
 
 export const defineFormula = <F extends (...args: any[]) => number>(spec: FormulaSpec<F>): FormulaSpec => spec as FormulaSpec;
+/** A law in its own file (`laws/<law>/law.ts`): typed, nothing more. */
+export const defineLaw = (law: LawSpec): LawSpec => law;
 
 /** Source for a non-numeric fact (a date, an attribution, a publication). */
 export interface FactCitation {

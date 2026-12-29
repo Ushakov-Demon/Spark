@@ -14,6 +14,7 @@
     "test:watch": "vitest",
     "demo": "tsx examples/kettle-cli.ts",
     "knowledge:report": "tsx scripts/knowledge-report.ts",
+    "domains": "tsx scripts/domains.ts",
     "experiment": "tsx examples/kettle-experiment.ts",
     "lab": "tsx examples/mixing-lab.ts",
     "boil": "tsx examples/boil.ts",

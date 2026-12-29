@@ -73,12 +73,9 @@ export function buildReport<C extends Command>(input: ReportInput<C>): Block[] {
   // 3. Laws that were actually used
   out.push(h(2, m.lawsUsed));
   const usedFormulaIds = new Set(result.usage.keys());
-  const laws = domain.laws.filter((l) => domain.formulas.some((f) => f.law === l.id && usedFormulaIds.has(f.id)));
   if (!atLeast(level, 'school')) out.push(p(m.lawsIntroNovice));
-  for (const law of laws) {
-    const used = domain.formulas.filter((f) => f.law === law.id && usedFormulaIds.has(f.id));
-    out.push(...explainLaw(law, used, ctx, result, input.country));
-  }
+  // (In the order they were first used.)
+  for (const { law, used } of lawsOf(domain.laws, [...usedFormulaIds].flatMap((id) => formulas.get(id) ?? []))) out.push(...explainLaw(law, used, ctx, result, input.country));
 
   // 4. A moment in detail
   if (atLeast(level, 'school')) {
@@ -138,11 +135,30 @@ export function buildMeasuredReport(input: {
   const out: Block[] = [h(1, input.title), ...(input.summary ?? [])];
   out.push(p(m.level(t(LEVEL_INFO[input.level].name), t(LEVEL_INFO[input.level].audience))));
   if (input.measured.length) out.push(h(2, m.measured), list([...input.measured]));
-  const laws = input.laws.filter((l) => input.formulas.some((f) => f.law === l.id));
+  // (In the order the experiment names its formulas.)
+  const laws = lawsOf(input.laws, input.formulas);
   if (laws.length) {
     out.push(h(2, m.lawsUsed));
     if (!atLeast(input.level, 'school')) out.push(p(m.lawsIntroNovice));
-    for (const law of laws) out.push(...explainLaw(law, input.formulas.filter((f) => f.law === law.id), ctx, undefined, input.country));
+    for (const { law, used } of laws) out.push(...explainLaw(law, used, ctx, undefined, input.country));
+  }
+  return out;
+}
+
+/**
+ * The laws behind these formulas, each with its formulas among them, in the order the formulas come: a law where its
+ * first formula is (the lists of laws and formulas themselves are in no order that means anything).
+ */
+function lawsOf(laws: readonly LawSpec[], formulas: readonly FormulaSpec[]): { readonly law: LawSpec; readonly used: readonly FormulaSpec[] }[] {
+  const out: { law: LawSpec; used: FormulaSpec[] }[] = [];
+  for (const f of formulas) {
+    const law = laws.find((l) => l.id === f.law);
+    if (!law) continue;
+    const at = out.find((x) => x.law === law);
+    if (at) {
+      if (!at.used.includes(f)) at.used.push(f);
+    }
+    else out.push({ law, used: [f] });
   }
   return out;
 }

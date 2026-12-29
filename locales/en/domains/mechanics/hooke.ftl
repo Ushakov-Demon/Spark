@@ -1,0 +1,14 @@
+## mechanics: hooke
+
+formula-mechanics-hooke = Elastic force (Hooke’s law)
+formula-mechanics-hooke-f-name = elastic force
+formula-mechanics-hooke-k-name = stiffness
+formula-mechanics-hooke-x-name = extension
+formula-mechanics-hooke-meaning-school = how far the body stretched: x = l − l₀
+formula-mechanics-hooke-explanation-novice = The harder you pull a spring, the longer it gets — and it pulls back just as hard.
+formula-mechanics-hooke-explanation-school = While the deformation is elastic, the extension is proportional to the force: twice the load, twice the extension. The ratio F/x is the stiffness k.
+law-hooke = Hooke’s law
+law-hooke-statement-novice = A spring stretches the more, the harder it is pulled.
+law-hooke-statement-school = The elastic force arising in an elastic deformation is directly proportional to the extension: F = k·x, where k is the stiffness of the body.
+law-hooke-story-school = The English scientist Robert Hooke wrote his law down in 1676 as a Latin anagram — a scrambled row of letters, so that no one could claim the discovery. He published the solution in 1678: “ut tensio, sic vis” — “as the extension, so the force”.
+law-hooke-limits-school = Only for elastic deformations: stretched too far, a body no longer returns to its length, and the law stops holding.

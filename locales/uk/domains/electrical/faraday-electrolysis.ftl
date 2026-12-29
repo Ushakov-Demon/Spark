@@ -1,0 +1,15 @@
+## electrical: faraday-electrolysis
+
+formula-electrical-faraday-moles = Скільки газу виділяє струм (закон Фарадея)
+formula-electrical-faraday-moles-n-name = кількість речовини газу
+formula-electrical-faraday-moles-q-name = заряд, що пройшов через рідину
+formula-electrical-faraday-moles-z-name = кількість електронів на молекулу
+formula-electrical-faraday-moles-meaning-school = скільки електронів потрібно на одну молекулу газу: для водню й хлору — 2, для кисню — 4
+formula-electrical-faraday-moles-f-name = стала Фарадея
+formula-electrical-faraday-moles-meaning-school-2 = 96 485 Кл — заряд одного моля електронів
+formula-electrical-faraday-moles-explanation-novice = Що більше заряду пройшло крізь рідину, то більше газу виділилося на електродах.
+formula-electrical-faraday-moles-explanation-school = Закон Фарадея: маса речовини, що виділилася на електроді, пропорційна заряду q = I·t. Один моль водню потребує 2 моль електронів, тобто 2 × 96 485 Кл.
+law-faraday-electrolysis = Закон Фарадея для електролізу
+law-faraday-electrolysis-statement-novice = Струм може розкладати рідини. Що більше заряду пройшло, то більше речовини виділилося на електродах.
+law-faraday-electrolysis-statement-school = Маса речовини, що виділилася на електроді під час електролізу, прямо пропорційна заряду, який пройшов через електроліт: m = k·q.
+law-faraday-electrolysis-story-school = Майкл Фарадей опублікував закони електролізу в 1833–1834 роках. Він же ввів слова, якими ми користуємося досі: електроліз, електрод, електроліт, анод, катод, аніон і катіон. А розкласти воду струмом на водень і кисень уперше вдалося Ніколсону й Карлайлу ще в 1800 році.
