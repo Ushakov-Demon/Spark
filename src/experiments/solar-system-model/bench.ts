@@ -5,6 +5,7 @@ import { cite, sv } from '../../components/sourced.js';
 import type { LocalizedText } from '../../knowledge/i18n.js';
 import { msg } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
+import { keplerConstant } from '../../domains/mechanics/formulas.js';
 
 /**
  * A model of the Solar System (grade 7, «моделювання руху планет»): the Sun is a 20 cm ball on a school field; one
@@ -45,7 +46,7 @@ export const modelScale = (): number => SUN_BALL / (2 * SUN_RADIUS.value * 1000)
 /** A planet in the model: its distance from the ball, m, and its size, m. */
 export const modelOf = (p: PlanetId): { distance: number; size: number } => ({ distance: modelScale() * PLANETS[p].distance.value * 1e9, size: modelScale() * PLANETS[p].diameter.value * 1000 });
 /** Kepler's T²/a³ in the Earth's year and distance. */
-export const keplerRatio = (p: PlanetId): number => (PLANETS[p].period.value / PLANETS.earth.period.value) ** 2 / (PLANETS[p].distance.value / PLANETS.earth.distance.value) ** 3;
+export const keplerRatio = (p: PlanetId): number => keplerConstant(PLANETS[p].period.value, PLANETS[p].distance.value) / keplerConstant(PLANETS.earth.period.value, PLANETS.earth.distance.value);
 
 /** A step of the model: measure the ball; lay out the inner or the outer planets; set them going; fly off with Voyager. */
 export interface PlanetsCommand {

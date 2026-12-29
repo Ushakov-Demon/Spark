@@ -5,6 +5,7 @@ import { cite, sv } from '../../components/sourced.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
+import { rowSize } from '../../domains/mechanics/formulas.js';
 
 /**
  * The method of rows (grade 7, the introduction): a pea, a millet grain, a thread are smaller than a ruler can
@@ -51,7 +52,7 @@ export const rowsCommand: CommandHandler<RowsCommand> = {
     const sizes = rowSizes(c.body, c.count);
     const L = sizes.reduce((a, x) => a + x, 0);
     const value = Math.round(L / ROW_DIVISION) * ROW_DIVISION;
-    const record: MeasurementRecord = { kind: 'measurement', instrument: 'ruler', quantity: 'length', value, exact: L, entities: [], inputs: { count: c.count, mean: L / c.count, division: ROW_DIVISION } };
+    const record: MeasurementRecord = { kind: 'measurement', instrument: 'ruler', quantity: 'length', value, exact: L, entities: [], inputs: { count: c.count, mean: rowSize(L, c.count), division: ROW_DIVISION } };
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [record] });
   },
 };

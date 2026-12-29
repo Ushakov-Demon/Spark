@@ -13,3 +13,17 @@ law-hooke-statement-novice = Пружина розтягується тим бі
 law-hooke-statement-school = Сила пружності, що виникає під час пружної деформації тіла, прямо пропорційна його видовженню: F = k·x, де k — жорсткість тіла.
 law-hooke-story-school = Англійський учений Роберт Гук 1676 року записав свій закон латинською анаграмою — зашифрованим рядком літер, щоб ніхто не присвоїв відкриття. Розгадку він оприлюднив 1678 року: «ut tensio, sic vis» — «яке видовження, така й сила».
 law-hooke-limits-school = Лише для пружних деформацій: якщо тіло розтягнути надто сильно, воно вже не повертається до початкової довжини, і закон не діє.
+
+formula-mechanics-elastic-energy = Енергія пружно деформованого тіла
+formula-mechanics-elastic-energy-k-name = жорсткість
+formula-mechanics-elastic-energy-x-name = видовження
+formula-mechanics-elastic-energy-e-name = енергія пружної деформації
+formula-mechanics-elastic-energy-explanation-novice = Розтягнута гумка запасає енергію: що сильніше її розтягнути, то більше — і росте ця енергія швидше, ніж видовження.
+formula-mechanics-elastic-energy-explanation-school = Сила пружності росте від 0 до k·x, тож її середнє значення k·x/2, а робота на видовженні x — E = k·x²/2. Удвічі більше видовження — учетверо більша енергія.
+
+formula-mechanics-stiffness = Жорсткість за силою й видовженням
+formula-mechanics-stiffness-f-name = сила пружності
+formula-mechanics-stiffness-x-name = видовження
+formula-mechanics-stiffness-k-name = жорсткість
+formula-mechanics-stiffness-explanation-novice = Що більшу силу треба, щоб розтягнути гумку на ту саму довжину, то вона жорсткіша.
+formula-mechanics-stiffness-explanation-school = Із закону Гука F = k·x маємо k = F/x: жорсткість — сила, що розтягує тіло на 1 м (на ділі — на 1 см, помножена на 100).

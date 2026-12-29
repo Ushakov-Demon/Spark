@@ -13,3 +13,17 @@ law-hooke-statement-novice = A spring stretches the more, the harder it is pulle
 law-hooke-statement-school = The elastic force arising in an elastic deformation is directly proportional to the extension: F = k·x, where k is the stiffness of the body.
 law-hooke-story-school = The English scientist Robert Hooke wrote his law down in 1676 as a Latin anagram — a scrambled row of letters, so that no one could claim the discovery. He published the solution in 1678: “ut tensio, sic vis” — “as the extension, so the force”.
 law-hooke-limits-school = Only for elastic deformations: stretched too far, a body no longer returns to its length, and the law stops holding.
+
+formula-mechanics-elastic-energy = The energy of an elastically deformed body
+formula-mechanics-elastic-energy-k-name = the stiffness
+formula-mechanics-elastic-energy-x-name = the extension
+formula-mechanics-elastic-energy-e-name = the energy of the elastic deformation
+formula-mechanics-elastic-energy-explanation-novice = A stretched band stores energy: the more it is stretched, the more, and the energy grows faster than the stretch.
+formula-mechanics-elastic-energy-explanation-school = The elastic force grows from 0 to k·x, so its average is k·x/2, and the work over the extension x is E = k·x²/2. Twice the stretch, four times the energy.
+
+formula-mechanics-stiffness = The stiffness from the force and the extension
+formula-mechanics-stiffness-f-name = the elastic force
+formula-mechanics-stiffness-x-name = the extension
+formula-mechanics-stiffness-k-name = the stiffness
+formula-mechanics-stiffness-explanation-novice = The more force it takes to stretch a band by the same length, the stiffer it is.
+formula-mechanics-stiffness-explanation-school = From Hooke’s law F = k·x, k = F/x: the stiffness is the force that stretches the body by 1 m (in practice — by 1 cm, times 100).

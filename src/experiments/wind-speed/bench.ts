@@ -6,6 +6,7 @@ import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
 import { STOPWATCH_DIVISION } from '../motion-lab-works/bench.js';
+import { travelTime } from '../../domains/mechanics/formulas.js';
 
 /**
  * Measuring the speed of the air (grade 7): outdoors, on three days with different winds, a soap bubble is blown at
@@ -48,7 +49,7 @@ export const windCommand: CommandHandler<WindCommand> = {
   apply(state, c) {
     const wind = WIND_DAYS[c.day];
     if (!wind) return err(msg('wind-speed-command-apply'));
-    const t = WIND_TRACK / wind.value;
+    const t = travelTime(WIND_TRACK, wind.value);
     const div = STOPWATCH_DIVISION.value;
     const record: MeasurementRecord = { kind: 'measurement', instrument: 'stopwatch', quantity: 'time', value: Math.round(t / div) * div, exact: t, entities: [], inputs: { track: WIND_TRACK, wind: wind.value, day: c.day, division: div } };
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [record] });

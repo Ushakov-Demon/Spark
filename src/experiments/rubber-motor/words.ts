@@ -6,6 +6,7 @@ import type { BoardLine } from '../../scenarios/lab-board.js';
 import { formatMeasured, readingsOf } from '../../scenarios/measuring.js';
 import type { BoardAt, StepText } from '../types.js';
 import { RUBBER_TEXT, turnsText, type RubberCommand } from './bench.js';
+import { stiffness } from '../../domains/mechanics/formulas.js';
 
 
 export const text = (c: RubberCommand): StepText => RUBBER_TEXT['lab.rubber'](c);
@@ -28,7 +29,7 @@ export function board(c: RubberCommand, trace: readonly MeasurementRecord[], { i
   const r = trace[0];
   if (!r) return out;
   if (c.step === 'band') {
-    out.push({ id: `rk:${i}`, title: t(locale, 'rubber-motor-board-title'), formula: 'k = F / x', numbers: `${n(r.value!, 2)} ${t(locale, 'unit-sym-N')} / ${n(r.inputs?.['stretch'] ?? 0, 2)} ${t(locale, 'unit-sym-m')} = ${n(r.value! / (r.inputs?.['stretch'] ?? 1), 2)} ${t(locale, 'unit-sym-N-per-m')}` });
+    out.push({ id: `rk:${i}`, title: t(locale, 'rubber-motor-board-title'), formula: 'k = F / x', numbers: `${n(r.value!, 2)} ${t(locale, 'unit-sym-N')} / ${n(r.inputs?.['stretch'] ?? 0, 2)} ${t(locale, 'unit-sym-m')} = ${n(stiffness(r.value!, r.inputs?.['stretch'] ?? 1), 2)} ${t(locale, 'unit-sym-N-per-m')}` });
     return out;
   }
   const N = c.turns ?? 0;

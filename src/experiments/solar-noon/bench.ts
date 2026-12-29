@@ -5,6 +5,7 @@ import type { LocalizedText } from '../../knowledge/i18n.js';
 import { msg } from '../../knowledge/messages.js';
 import { parsePlace, type Place } from '../../scenarios/place.js';
 import { zoneOffset } from '../../scenarios/place-time.js';
+import { dayAngle, equationOfTime, hourAngle, noonLatitude, shadowLength, solarDeclination, solarNoonClock, sunAltitude } from '../../domains/mechanics/formulas.js';
 
 /**
  * The Sun's motion and the keeping of time (grade 7): on 20 March 2026 — the spring equinox — a 1 m stick (a gnomon)
@@ -35,34 +36,26 @@ export function gnomonClock(place: Place): { zone: number; summer: boolean } {
   return { zone, summer: zone > zoneOffset(place, Date.UTC(2026, 0, 15, 12)) };
 }
 
-const rad = Math.PI / 180;
 /** NOAA: the equation of time (min) and the Sun's declination (°) at a moment of the day (clock minutes, the zone). */
 export function sunOf(clock: number, zone: number): { eqtime: number; decl: number } {
-  const utcHour = clock / 60 - zone;
-  const g = ((2 * Math.PI) / 365) * (GNOMON_DAY - 1 + (utcHour - 12) / 24);
-  const eqtime = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
-  const decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
-  return { eqtime, decl: decl / rad };
+  const g = dayAngle(GNOMON_DAY, clock / 60 - zone);
+  return { eqtime: equationOfTime(g), decl: solarDeclination(g) };
 }
 /** The Sun's height above the horizon (°) at a clock time. */
 export function sunHeight(place: Place, clock: number): number {
   const { zone } = gnomonClock(place);
   const { eqtime, decl } = sunOf(clock, zone);
-  const tst = clock + eqtime + 4 * place.lon - 60 * zone;
-  const ha = (tst / 4 - 180) * rad;
-  const lat = place.lat * rad;
-  const cz = Math.sin(lat) * Math.sin(decl * rad) + Math.cos(lat) * Math.cos(decl * rad) * Math.cos(ha);
-  return 90 - Math.acos(cz) / rad;
+  return sunAltitude(place.lat, decl, hourAngle(clock, eqtime, place.lon, zone));
 }
 /** The stick's shadow, m (none while the Sun is down). */
 export const shadowOf = (place: Place, clock: number): number | null => {
   const h = sunHeight(place, clock);
-  return h > 1 ? GNOMON_HEIGHT / Math.tan(h * rad) : null;
+  return h > 1 ? shadowLength(GNOMON_HEIGHT, h) : null;
 };
 /** The true (solar) noon by the clock, minutes: NOAA's snoon, in the zone's time. */
 export function solarNoon(place: Place): number {
   const { zone } = gnomonClock(place);
-  return 720 - 4 * place.lon - sunOf(720, zone).eqtime + 60 * zone;
+  return solarNoonClock(place.lon, sunOf(720, zone).eqtime, zone);
 }
 
 export type GnomonSeries = 'morning' | 'noon' | 'afternoon';
@@ -94,7 +87,8 @@ export function equalShadowsNoon(readings: readonly { time: number; length: numb
   return { noon: pairs.reduce((s, p) => s + (p.t1 + p.t2) / 2, 0) / pairs.length, pairs };
 }
 /** The latitude from the noon Sun: the shadow to the north — φ = 90° − h + δ; to the south — φ = δ − (90° − h). */
-export const latitudeFrom = (h: number, decl: number, south: boolean): number => (south ? decl - (90 - h) : 90 - h + decl);
+// (South of the Sun the noon shadow points south: the same rule mirrored — φ = δ − (90° − h).)
+export const latitudeFrom = (h: number, decl: number, south: boolean): number => (south ? -noonLatitude(h, -decl) : noonLatitude(h, decl));
 
 /** Measure the shadow at the series' times, in the place (a place control's value). */
 export interface GnomonCommand {

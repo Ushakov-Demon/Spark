@@ -4,6 +4,7 @@ import type { MeasurementRecord } from '../../core/trace.js';
 import type { LocalizedText } from '../../knowledge/i18n.js';
 import { msg } from '../../knowledge/messages.js';
 import { grooveAcceleration, ROLL_PATH } from '../motion-lab-works/bench.js';
+import { acceleratedPath, acceleratedSpeed, uniformPath } from '../../domains/mechanics/formulas.js';
 
 /**
  * Distances on stroboscopic photos (grade 7): the ball of lab work 1 photographed in the dark under a stroboscope
@@ -33,10 +34,10 @@ export interface StrobeCommand {
 /** Where the ball is (m, real) at each flash: down the groove from rest, s = a·t²/2; along the table at the speed it left the groove with. */
 export function strobePositions(photo: StrobePhoto): number[] {
   const a = grooveAcceleration();
-  const v = Math.sqrt(2 * a * ROLL_PATH);
+  const v = acceleratedSpeed(a, ROLL_PATH);
   return Array.from({ length: STROBE_GAPS + 1 }, (_, k) => {
     const t = k * STROBE_INTERVAL;
-    return photo === 'groove' ? (a * t * t) / 2 : v * t;
+    return photo === 'groove' ? acceleratedPath(a, t) : uniformPath(v, t);
   });
 }
 

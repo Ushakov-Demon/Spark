@@ -5,6 +5,7 @@ import type { LocalizedText, Locale } from '../../knowledge/i18n.js';
 import { msg, t as tl } from '../../knowledge/messages.js';
 import { STOPWATCH_DIVISION } from '../motion-lab-works/bench.js';
 import { sinkSpeed } from '../bodies-in-liquids/bench.js';
+import { crossedPath, travelTime, uniformPath } from '../../domains/mechanics/formulas.js';
 
 /**
  * The relativity of motion, modelled (grade 7): the bubble in the bottle of washing-up liquid rises 9 cm, while the
@@ -32,9 +33,9 @@ export const carryCommand: CommandHandler<CarryCommand> = {
   apply(state, c) {
     if (!(c.speed >= 0 && c.speed <= 0.02)) return err(msg('relative-motion-carry-command-apply'));
     const { speed: v } = sinkSpeed('bubble', CARRY_BUBBLE, 'washing-up');
-    const t = CARRY_RISE / v;
-    const shift = c.speed * t;
-    const path = Math.hypot(CARRY_RISE, shift);
+    const t = travelTime(CARRY_RISE, v);
+    const shift = uniformPath(c.speed, t);
+    const path = crossedPath(CARRY_RISE, shift);
     const div = STOPWATCH_DIVISION.value;
     const mm = (x: number) => Math.round(x / CARRY_DIVISION) * CARRY_DIVISION;
     const inputs = { carry: c.speed, rise: CARRY_RISE, bubble: v, division: CARRY_DIVISION };

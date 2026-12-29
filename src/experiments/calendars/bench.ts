@@ -5,6 +5,7 @@ import { sv } from '../../components/sourced.js';
 import { msg } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
 import { wiki, type CalendarId, CALENDARS } from './shared.js';
+import { calendarDrift } from '../../domains/mechanics/formulas.js';
 export { type CalendarId, CALENDARS, EQUINOX, daysText, dateText, equinoxDate } from './shared.js';
 
 /** The Sun's year: from one spring equinox to the next, days. */
@@ -15,7 +16,10 @@ export const EGYPT_YEARS = 120;
 export const NICAEA = 325;
 export const REFORM = 1582;
 
-/** The day's number (Julian day number) of a date in the Gregorian calendar, and in the Julian. */
+/**
+ * The day's number (Julian day number) of a date in the Gregorian calendar, and in the Julian: the calendars' own
+ * arithmetic of days (C. Tøndering, Calendar FAQ, «The Julian Period» — source `tondering-julian-period`), not physics.
+ */
 const pre = (y: number, m: number) => {
   const a = Math.floor((14 - m) / 12);
   return [y + 4800 - a, m + 12 * a - 3] as const;
@@ -41,7 +45,7 @@ export function gregorianDate(n: number): { y: number; m: number; d: number } {
 /** The day of the week of a day's number: 0 — Monday … 6 — Sunday. */
 export const weekday = (n: number): number => n % 7;
 /** How far a calendar moves the equinox's date in N years, days: later (+) if its year is short of the Sun's. */
-export const drift = (c: CalendarId, years: number): number => years * (SUN_YEAR.value - CALENDARS[c].year.value);
+export const drift = (c: CalendarId, years: number): number => calendarDrift(years, CALENDARS[c].year.value, SUN_YEAR.value);
 
 /** A step of the model: run the Egyptian, the Julian calendar on; the Gregorian reform; Shakespeare and Cervantes. */
 export interface CalendarCommand {

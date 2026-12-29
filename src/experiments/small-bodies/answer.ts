@@ -4,6 +4,7 @@ import { both, stepLine, STEPS_END } from '../../scenarios/preset-kit.js';
 import { type Locale, tr } from '../../knowledge/i18n.js';
 import { type RowBody, rowName } from './bench.js';
 import { sig } from '../../explain/format.js';
+import { rowSize } from '../../domains/mechanics/formulas.js';
 
 export const answer_small_bodies = (run: PresetRun): PresetAnswer => {
   const R = (run.readings ?? []).filter((x) => x.command.type === 'lab.rows' && x.record.value !== null).map((x) => ({ body: String(x.command['body']), n: Number(x.command['count']), L: x.record.value! }));
@@ -18,12 +19,12 @@ export const answer_small_bodies = (run: PresetRun): PresetAnswer => {
     why: msg('small-bodies-answer-why'),
     say: both((l) => {
       const millet = rows.find((x) => x.body === 'millet');
-      return millet ? (t(l, 'small-bodies-answer-say', { L: d2(millet.L / millet.n, l), n: String(millet.n) })) : '';
+      return millet ? (t(l, 'small-bodies-answer-say', { L: d2(rowSize(millet.L, millet.n), l), n: String(millet.n) })) : '';
     }),
     text: both((l) => {
       const parts = [
         ...(one ? [t(l, 'small-bodies-text-parts', { L: mm(one.L, l, 2), value: String(Math.round((0.0005 / one.L) * 100)) })] : []),
-        ...rows.map((x) => t(l, 'small-bodies-text-parts-2', { body: name(x.body, x.n, l), L: mm(x.L, l, 3), n: String(x.n), L2: d2(x.L / x.n, l), value: sig(0.5 / x.n, 1, l) })),
+        ...rows.map((x) => t(l, 'small-bodies-text-parts-2', { body: name(x.body, x.n, l), L: mm(x.L, l, 3), n: String(x.n), L2: d2(rowSize(x.L, x.n), l), value: sig(0.5 / x.n, 1, l) })),
       ];
       return `${parts.map(stepLine).join(';') + STEPS_END}.${t(l, 'small-bodies-answer-text')}`.replace(/^./, (ch) => ch.toUpperCase());
     }),

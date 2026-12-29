@@ -38,7 +38,9 @@ import formula_hagenPoiseuille_pipeOutflowSpeed from './hagen-poiseuille/pipe-ou
 import formula_hagenPoiseuille_poiseuille from './hagen-poiseuille/poiseuille.js';
 import formula_hagenPoiseuille_reynolds from './hagen-poiseuille/reynolds.js';
 import law_hooke from './hooke/law.js';
+import formula_hooke_elasticEnergy from './hooke/elastic-energy.js';
 import formula_hooke_hooke from './hooke/hooke.js';
+import formula_hooke_stiffness from './hooke/stiffness.js';
 import law_hydrostaticParadox from './hydrostatic-paradox/law.js';
 import formula_hydrostaticParadox_bottomForce from './hydrostatic-paradox/bottom-force.js';
 import law_keplerThird from './kepler-third/law.js';
@@ -57,6 +59,7 @@ import formula_mechanicalEnergy_riseHeight from './mechanical-energy/rise-height
 import formula_mechanicalEnergy_rollingAcceleration from './mechanical-energy/rolling-acceleration.js';
 import formula_mechanicalEnergy_rollingSpeed from './mechanical-energy/rolling-speed.js';
 import law_mechanicalWork from './mechanical-work/law.js';
+import formula_mechanicalWork_workDistance from './mechanical-work/work-distance.js';
 import formula_mechanicalWork_work from './mechanical-work/work.js';
 import law_pascal from './pascal/law.js';
 import formula_pascal_hydraulic from './pascal/hydraulic.js';
@@ -82,14 +85,29 @@ import law_scaleDivision from './scale-division/law.js';
 import formula_scaleDivision_scaleDivision from './scale-division/scale-division.js';
 import law_sunAndTime from './sun-and-time/law.js';
 import formula_sunAndTime_calendarDrift from './sun-and-time/calendar-drift.js';
+import formula_sunAndTime_dayAngle from './sun-and-time/day-angle.js';
+import formula_sunAndTime_equationOfTime from './sun-and-time/equation-of-time.js';
+import formula_sunAndTime_hourAngle from './sun-and-time/hour-angle.js';
+import formula_sunAndTime_meridianShift from './sun-and-time/meridian-shift.js';
 import formula_sunAndTime_noonLatitude from './sun-and-time/noon-latitude.js';
+import formula_sunAndTime_shadowAltitude from './sun-and-time/shadow-altitude.js';
+import formula_sunAndTime_shadowLength from './sun-and-time/shadow-length.js';
+import formula_sunAndTime_solarDeclination from './sun-and-time/solar-declination.js';
+import formula_sunAndTime_solarNoonClock from './sun-and-time/solar-noon-clock.js';
+import formula_sunAndTime_sunAltitude from './sun-and-time/sun-altitude.js';
 import law_torricelliOutflow from './torricelli-outflow/law.js';
 import formula_torricelliOutflow_torricelli from './torricelli-outflow/torricelli.js';
 import law_turningAndStraight from './turning-and-straight/law.js';
 import formula_turningAndStraight_woundLength from './turning-and-straight/wound-length.js';
 import formula_turningAndStraight_woundTurns from './turning-and-straight/wound-turns.js';
+import law_uniformAcceleration from './uniform-acceleration/law.js';
+import formula_uniformAcceleration_acceleratedPath from './uniform-acceleration/accelerated-path.js';
+import formula_uniformAcceleration_acceleratedSpeed from './uniform-acceleration/accelerated-speed.js';
 import law_uniformMotion from './uniform-motion/law.js';
+import formula_uniformMotion_crossedPath from './uniform-motion/crossed-path.js';
 import formula_uniformMotion_speed from './uniform-motion/speed.js';
+import formula_uniformMotion_travelTime from './uniform-motion/travel-time.js';
+import formula_uniformMotion_uniformPath from './uniform-motion/uniform-path.js';
 import law_universalGravitation from './universal-gravitation/law.js';
 import formula_universalGravitation_circularSpeed from './universal-gravitation/circular-speed.js';
 import formula_universalGravitation_escapeSpeed from './universal-gravitation/escape-speed.js';
@@ -128,6 +146,7 @@ export const MECHANICS_LAWS: readonly LawSpec[] = [
   law_sunAndTime,
   law_torricelliOutflow,
   law_turningAndStraight,
+  law_uniformAcceleration,
   law_uniformMotion,
   law_universalGravitation,
   law_weight,
@@ -159,7 +178,9 @@ export const MECHANICS_FORMULAS: readonly FormulaSpec[] = [
   formula_hagenPoiseuille_pipeOutflowSpeed,
   formula_hagenPoiseuille_poiseuille,
   formula_hagenPoiseuille_reynolds,
+  formula_hooke_elasticEnergy,
   formula_hooke_hooke,
+  formula_hooke_stiffness,
   formula_hydrostaticParadox_bottomForce,
   formula_keplerThird_keplerThird,
   formula_keplerThird_orbitPeriod,
@@ -172,6 +193,7 @@ export const MECHANICS_FORMULAS: readonly FormulaSpec[] = [
   formula_mechanicalEnergy_riseHeight,
   formula_mechanicalEnergy_rollingAcceleration,
   formula_mechanicalEnergy_rollingSpeed,
+  formula_mechanicalWork_workDistance,
   formula_mechanicalWork_work,
   formula_pascal_hydraulic,
   formula_pendulum_conicalPeriod,
@@ -189,11 +211,25 @@ export const MECHANICS_FORMULAS: readonly FormulaSpec[] = [
   formula_rowMethod_rowSize,
   formula_scaleDivision_scaleDivision,
   formula_sunAndTime_calendarDrift,
+  formula_sunAndTime_dayAngle,
+  formula_sunAndTime_equationOfTime,
+  formula_sunAndTime_hourAngle,
+  formula_sunAndTime_meridianShift,
   formula_sunAndTime_noonLatitude,
+  formula_sunAndTime_shadowAltitude,
+  formula_sunAndTime_shadowLength,
+  formula_sunAndTime_solarDeclination,
+  formula_sunAndTime_solarNoonClock,
+  formula_sunAndTime_sunAltitude,
   formula_torricelliOutflow_torricelli,
   formula_turningAndStraight_woundLength,
   formula_turningAndStraight_woundTurns,
+  formula_uniformAcceleration_acceleratedPath,
+  formula_uniformAcceleration_acceleratedSpeed,
+  formula_uniformMotion_crossedPath,
   formula_uniformMotion_speed,
+  formula_uniformMotion_travelTime,
+  formula_uniformMotion_uniformPath,
   formula_universalGravitation_circularSpeed,
   formula_universalGravitation_escapeSpeed,
   formula_universalGravitation_gravityAt,

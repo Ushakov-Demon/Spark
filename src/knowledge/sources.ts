@@ -1035,6 +1035,13 @@ export const SOURCES = {
     retrieved: '2026-10-29',
     caveats: 'Figures from search snippets of the datasheet copy, not read in full. Phones use sensors of this kind; their make varies.',
   }),
+  'tondering-julian-period': source({
+    id: 'tondering-julian-period',
+    title: 'Claus Tøndering, Calendar FAQ — The Julian Period, «Is there a formula for calculating the Julian Day?»: a = (14 − month)/12, y = year + 4800 − a, m = month + 12a − 3; Gregorian JD = day + (153m + 2)/5 + 365y + y/4 − y/100 + y/400 − 32045; Julian JD = day + (153m + 2)/5 + 365y + y/4 − 32083; back: a = JD + 32044, b = (4a + 3)/146097, c = a − 146097b/4, d = (4c + 3)/1461, e = c − 1461d/4, m = (5e + 2)/153, day = e − (153m + 2)/5 + 1, month = m + 3 − 12(m/10), year = 100b + d − 4800 + m/10 (integer division)',
+    url: 'https://www.tondering.dk/claus/cal/julperiod.php',
+    license: 'facts-only',
+    retrieved: '2026-12-29',
+  }),
   'noaa-solar-position': source({
     id: 'noaa-solar-position',
     title: 'NOAA Global Monitoring Division, General Solar Position Calculations: fractional year γ = 2π/365·(day_of_year − 1 + (hour − 12)/24); eqtime = 229.18·(0.000075 + 0.001868cos γ − 0.032077sin γ − 0.014615cos 2γ − 0.040849sin 2γ); decl = 0.006918 − 0.399912cos γ + 0.070257sin γ − 0.006758cos 2γ + 0.000907sin 2γ − 0.002697cos 3γ + 0.00148sin 3γ; time_offset = eqtime + 4·longitude − 60·timezone; ha = tst/4 − 180; cos(zenith) = sin(lat)sin(decl) + cos(lat)cos(decl)cos(ha); snoon = 720 − 4·longitude − eqtime',

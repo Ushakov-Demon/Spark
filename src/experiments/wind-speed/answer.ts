@@ -5,10 +5,11 @@ import { BEAUFORT, beaufortOf, WIND_TRACK } from './bench.js';
 import { type Locale, tr } from '../../knowledge/i18n.js';
 import { formatMeasured } from '../../scenarios/measuring.js';
 import { sig } from '../../explain/format.js';
+import { averageSpeed } from '../../domains/mechanics/formulas.js';
 
 export const answer_wind_speed = (run: PresetRun): PresetAnswer => {
   const R = (run.readings ?? []).filter((x) => x.command.type === 'lab.wind' && x.record.value !== null).map((x) => ({ day: Number(x.command['day']) as 1 | 2 | 3, t: x.record.value!, l: x.record.inputs?.['track'] ?? WIND_TRACK }));
-  const v = (x: { t: number; l: number }) => x.l / x.t;
+  const v = (x: { t: number; l: number }) => averageSpeed(x.l, x.t);
   const ms = (x: number, l: Locale) => `${sig(x, 2, l)} ${tl(l, 'unit-sym-m-per-s')}`;
   const leaves = R.find((x) => x.day === 2);
   return {

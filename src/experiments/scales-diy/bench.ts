@@ -6,6 +6,7 @@ import { COMPONENTS } from '../../components/index.js';
 import type { LocalizedText } from '../../knowledge/i18n.js';
 import { msg } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
+import { densityMass } from '../../domains/mechanics/formulas.js';
 
 /**
  * Scales of one's own (grade 7, «конструювання: терез»): a 30 cm ruler hung by a thread at its middle, a yoghurt cup
@@ -47,7 +48,7 @@ export interface ScalesLoad {
 /** The masses on the left and the right, kg (the right cup the heavier one, empty). */
 export const scalesMasses = (l: ScalesLoad): { left: number; right: number } => ({
   left: (l.plasticine ? CUPS_DIFFER.value : 0) + (l.sheet ? SHEET.value : 0) + (l.egg ? EGG.value : 0),
-  right: CUPS_DIFFER.value + l.sheets * SHEET.value + l.water * SYRINGE * water(),
+  right: CUPS_DIFFER.value + l.sheets * SHEET.value + densityMass(water(), l.water * SYRINGE),
 });
 
 /** How a step loads the cups, one addition after another (the last one levels the beam). */
