@@ -7,6 +7,7 @@ import { formatMeasured } from '../../scenarios/measuring.js';
 import type { BoardAt, StepText } from '../types.js';
 import { DRAG_MASS, DRAG_TEXT, dragBody, type DragCommand, dragShapeName, framesText } from './bench.js';
 import { G } from '../../domains/mechanics/constants.js';
+import { COMPONENTS } from '../../components/index.js';
 
 
 export const text = (c: DragCommand): StepText => DRAG_TEXT['lab.drag'](c);
@@ -40,7 +41,7 @@ export function board(c: DragCommand, trace: readonly MeasurementRecord[], { ind
   out.push({ id: `dv:${i}`, title: tl(locale, 'drag-form-board-title-4'), formula: 'v = s / t', numbers: `${n(track, 2)} ${tl(locale, 'unit-sym-m')} / ${t} ≈ ${n(track / r.value!, 2)} ${tl(locale, 'unit-sym-m-per-s')}` });
   if (c.shape === 'ball' && !air) {
     const { volume } = dragBody('ball');
-    const rho = r.inputs?.['rho'] ?? 1000;
+    const rho = r.inputs?.['rho'] ?? COMPONENTS.water.phases.liquid!.density!.value;
     const P = DRAG_MASS * G;
     const Fa = rho * G * volume;
     out.push({ id: `df:${i}`, title: tl(locale, 'drag-form-board-title-5'), formula: tl(locale, 'drag-form-board-formula'), numbers: `${n(P, 2)} − ${n(Fa, 2)} ≈ ${n(P - Fa, 2)} ${tl(locale, 'unit-sym-N')}` });

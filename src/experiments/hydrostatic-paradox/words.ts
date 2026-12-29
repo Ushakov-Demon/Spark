@@ -6,6 +6,7 @@ import type { BoardLine } from '../../scenarios/lab-board.js';
 import { formatMeasured, readingText } from '../../scenarios/measuring.js';
 import type { BoardAt, StepText } from '../types.js';
 import { VESSEL_TEXT, type VesselCommand } from './bench.js';
+import { COMPONENTS } from '../../components/index.js';
 
 
 export const text = (c: VesselCommand): StepText => VESSEL_TEXT['lab.vessel'](c);
@@ -43,7 +44,7 @@ export function board(c: VesselCommand, trace: readonly MeasurementRecord[], { i
   const V = recs.find((x) => x.quantity === 'volume');
   const M = recs.find((x) => x.quantity === 'length');
   if (!V || !M || V.value === null || M.value === null) return out;
-  const rho = M.inputs?.['rho'] ?? 1000;
+  const rho = M.inputs?.['rho'] ?? COMPONENTS.water.phases.liquid!.density!.value;
   const g = M.inputs?.['g'] ?? 9.81;
   const shape = c.shape;
   const earlier = (step: string) => before.flatMap((x) => (x.ok && x.command.type === c.type && (x.command as unknown as { step: string }).step === step ? x.trace : [])).find((x): x is MeasurementRecord => x.kind === 'measurement' && x.value !== null);

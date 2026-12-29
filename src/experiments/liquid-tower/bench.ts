@@ -1,11 +1,9 @@
 import type { CommandHandler } from '../../core/commands.js';
 import { ok } from '../../core/result.js';
 import type { MeasurementRecord } from '../../core/trace.js';
-import { cite, sv } from '../../components/sourced.js';
 import { COMPONENTS } from '../../components/index.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg } from '../../knowledge/messages.js';
-import type { SourcedValue } from '../../knowledge/types.js';
 import { boundaryShare, submergedShare } from '../../domains/mechanics/formulas.js';
 
 /**
@@ -29,8 +27,9 @@ export const TOWER_DIVISION = 2e-6;
 
 export const towerLiquidDensity = (l: TowerLiquid): number => COMPONENTS[l].phases.liquid!.density!.value;
 
-const ACRYLIC: SourcedValue = sv(1180, 'kg/m³', 'acrylic glass (PMMA)', 'single-source', 0.02, [cite('wikipedia-pmma', 'Infobox: density 1.18 g/cm³; text: 1.17–1.20', '—', 1180)], 'Within 1.17–1.20 g/cm³ it stays between water and glycerol.');
-const HDPE: SourcedValue = sv(961, 'kg/m³', 'high-density polyethylene', 'single-source', 0.02, [cite('wikipedia-hdpe', 'ca. 0.961 g/cm³; ranges from 930 to 970 kg/m³', '—', 961)], 'Within 930–970 kg/m³ it stays between oil and water.');
+/** The bodies' materials: the catalogue's. */
+const ACRYLIC = COMPONENTS.acrylic.phases.solid!.density!;
+const HDPE = COMPONENTS.polyethylene.phases.solid!.density!;
 
 export const TOWER_BODIES: Readonly<Record<TowerBody, { readonly density: () => number; readonly name: LocalizedText; readonly made: LocalizedText; }>> = {
   nut: { density: () => COMPONENTS.steel.phases.solid!.density!.value, name: msg('liquid-tower-nut-name'), made: msg('liquid-tower-nut-made') },

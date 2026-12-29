@@ -4,6 +4,7 @@ import { both, stepLine, STEPS_END } from '../../scenarios/preset-kit.js';
 import type { Locale } from '../../knowledge/i18n.js';
 import { sig } from '../../explain/format.js';
 import { balancedDensity } from '../../domains/mechanics/formulas.js';
+import { COMPONENTS } from '../../components/index.js';
 
 export const answer_communicating_vessels = (run: PresetRun): PresetAnswer => {
   const R = (run.readings ?? []).filter((x) => x.command.type === 'lab.utube' && x.record.value !== null);
@@ -12,7 +13,7 @@ export const answer_communicating_vessels = (run: PresetRun): PresetAnswer => {
     ml,
     oil: R.find((x) => Number(x.command['poured']) === ml && x.record.inputs?.['which'] === 1)?.record.value ?? 0,
     water: R.find((x) => Number(x.command['poured']) === ml && x.record.inputs?.['which'] === 0)?.record.value ?? 0,
-    rhoW: R[0]?.record.inputs?.['rhoWater'] ?? 997,
+    rhoW: R[0]?.record.inputs?.['rhoWater'] ?? COMPONENTS.water.phases.liquid!.density!.value,
     rhoO: R[0]?.record.inputs?.['rhoOil'] ?? 919,
   }));
   const last = pours[pours.length - 1];

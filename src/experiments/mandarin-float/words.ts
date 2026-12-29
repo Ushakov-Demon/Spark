@@ -6,6 +6,7 @@ import type { BoardLine } from '../../scenarios/lab-board.js';
 import { formatMeasured } from '../../scenarios/measuring.js';
 import type { BoardAt, StepText } from '../types.js';
 import { MANDARIN_TEXT, partName, type MandarinCommand } from './bench.js';
+import { COMPONENTS } from '../../components/index.js';
 
 export const text = (c: MandarinCommand): StepText => MANDARIN_TEXT['lab.mandarin'](c);
 
@@ -14,7 +15,7 @@ export const busy = (c: MandarinCommand): LocalizedText => (c.step === 'peel' ? 
 
 const mass = (r: MeasurementRecord, l: Locale) => formatMeasured('mass', r.value, r.inputs?.['division'] ?? 1e-5, l);
 /** A body under the liquid: its volume from what the balance showed, mL. */
-export const volumeOf = (r: MeasurementRecord): number => (r.value ?? 0) / (r.inputs?.['liquid'] ?? 1000);
+export const volumeOf = (r: MeasurementRecord): number => (r.value ?? 0) / (r.inputs?.['liquid'] ?? COMPONENTS.water.phases.liquid!.density!.value);
 /** Its density, from the readings: its mass over its volume, kg/m³. */
 export const densityOf = (r: MeasurementRecord): number => (r.inputs?.['mass'] ?? 0) / Math.max(1e-12, volumeOf(r));
 const mL = (V: number, l: Locale) => `${sig(V * 1e6, 3, l)} ${t(l, 'unit-sym-mL')}`;
@@ -35,7 +36,7 @@ export function say(c: MandarinCommand, recs: readonly MeasurementRecord[], loca
   if (c.step === 'weigh') return t(locale, 'mandarin-float-say-weigh', { m: mass(r, locale) });
   if (c.step === 'peel') return t(locale, 'mandarin-float-say-peel', { flesh: mass(r, locale), peel: recs[1] ? mass(recs[1], locale) : '' });
   const share = Math.round((r.inputs?.['share'] ?? 1) * 100);
-  return t(locale, 'mandarin-float-say-dunk', { part: c.part, floats: r.inputs?.['floats'] ? 'yes' : 'no', share: String(share), dm: mass(r, locale), V: mL(volumeOf(r), locale), rho: gcm3(densityOf(r), locale), liquid: gcm3(r.inputs?.['liquid'] ?? 1000, locale) });
+  return t(locale, 'mandarin-float-say-dunk', { part: c.part, floats: r.inputs?.['floats'] ? 'yes' : 'no', share: String(share), dm: mass(r, locale), V: mL(volumeOf(r), locale), rho: gcm3(densityOf(r), locale), liquid: gcm3(r.inputs?.['liquid'] ?? COMPONENTS.water.phases.liquid!.density!.value, locale) });
 }
 
 /** The board: the masses; for each part under the liquid — its volume (Δm / ρ_р) and its density (m / V). */
@@ -46,7 +47,7 @@ export function board(c: MandarinCommand, trace: readonly MeasurementRecord[], {
   if (c.step === 'peel') return [{ id: `mp:${i}`, title: t(locale, 'mandarin-float-board-parts'), formula: `m_м = ${mass(r, locale)}; m_шк = ${trace[1] ? mass(trace[1], locale) : ''}` }];
   if (c.step !== 'dunk') return [];
   const part = tr(partName(c.part), locale);
-  const rhoL = r.inputs?.['liquid'] ?? 1000;
+  const rhoL = r.inputs?.['liquid'] ?? COMPONENTS.water.phases.liquid!.density!.value;
   const m = formatMeasured('mass', r.inputs?.['mass'] ?? 0, r.inputs?.['massDivision'] ?? 1e-5, locale);
   const rho = densityOf(r);
   return [

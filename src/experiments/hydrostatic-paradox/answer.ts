@@ -5,6 +5,7 @@ import { type Locale, tr } from '../../knowledge/i18n.js';
 import { type PascalVessel, vesselName } from './bench.js';
 import { formatMeasured } from '../../scenarios/measuring.js';
 import { sig } from '../../explain/format.js';
+import { COMPONENTS } from '../../components/index.js';
 
 export const answer_hydrostatic_paradox = (run: PresetRun): PresetAnswer => {
   const R = (run.readings ?? []).filter((x) => x.command.type === 'lab.vessel' && x.record.value !== null);
@@ -15,7 +16,7 @@ export const answer_hydrostatic_paradox = (run: PresetRun): PresetAnswer => {
     const V = recs.find((x) => x.record.quantity === 'volume')?.record;
     const M = recs.find((x) => x.record.quantity === 'length')?.record;
     if (!V || !M) return [];
-    const rho = M.inputs?.['rho'] ?? 1000;
+    const rho = M.inputs?.['rho'] ?? COMPONENTS.water.phases.liquid!.density!.value;
     const g = M.inputs?.['g'] ?? 9.81;
     return [{ shape, V: V.value!, dh: M.value!, F: rho * g * M.value! * S, P: rho * g * V.value! }];
   });

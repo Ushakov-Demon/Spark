@@ -1,5 +1,6 @@
 import { cite, sv } from '../components/sourced.js';
 import type { SourcedValue } from '../knowledge/types.js';
+import { COMPONENTS } from '../components/index.js';
 
 /**
  * The stoppered test tube with sand of lab work 10 (grade 7, the conditions of floating): sand poured out of
@@ -13,9 +14,9 @@ export const TUBE_LENGTH: SourcedValue = sv(0.075, 'm', 'length', 'single-source
 export const TUBE_CAPACITY: SourcedValue = sv(5e-6, 'm³', 'nominal capacity', 'single-source', 0.1, [cite('corning-9820-12', '5 mL', '—', 5e-6)], 'Nominal: what it holds with a stopper in.');
 /** Its glass wall, m: the listing gives none. */
 export const TUBE_WALL: SourcedValue = sv(0.001, 'm', 'glass wall', 'estimate', 0.3, [cite('spark', 'estimate', 'listings say only «uniform walls»', 0.001)], 'Estimate: thin-walled culture tubes have walls of about 0.8–1.2 mm.');
-export const BOROSILICATE_DENSITY: SourcedValue = sv(2230, 'kg/m³', 'borosilicate glass 3.3', 'single-source', 0.01, [cite('labbox-borosilicate-33', 'density 2.23 ± 0.02 g/cm³', '—', 2230)]);
+export const BOROSILICATE_DENSITY = COMPONENTS['borosilicate-glass'].phases.solid!.density!;
 /** Dry sand poured in (its bulk density: grains with the air between them). */
-export const SAND_DENSITY: SourcedValue = sv(1555, 'kg/m³', 'dry sand, bulk', 'single-source', 0.05, [cite('engineeringtoolbox-dirt-densities', 'sand, dry 1555 kg/m³', '—', 1555)], 'Depends on the grains and how tightly they settle: 1440–1650 kg/m³ in other tables.');
+export const SAND_DENSITY = COMPONENTS.sand.phases.solid!.density!;
 
 /** Volume of a round-bottomed tube of this radius and length: a cylinder with a half-ball at the bottom. */
 const roundTube = (r: number, l: number) => Math.PI * r * r * (l - r) + (2 / 3) * Math.PI * r ** 3;

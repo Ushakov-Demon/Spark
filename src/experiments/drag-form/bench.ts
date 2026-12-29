@@ -21,7 +21,8 @@ import type { SourcedValue } from '../../knowledge/types.js';
 
 /** The plasticine: one piece of 5 g for every body. */
 export const DRAG_MASS = 0.005;
-export const PLASTICINE_DENSITY: SourcedValue = sv(1600, 'kg/m³', 'modelling plasticine', 'estimate', 0.15, [cite('spark', 'estimate', 'school texts take 1.5 g/cm³; makes filled with chalk or gypsum are heavier', 1600)], 'Estimate: it sets how fast the bodies go, not their order.');
+/** The plasticine's density: the catalogue's. */
+export const PLASTICINE_DENSITY = COMPONENTS.plasticine.phases.solid!.density!;
 /** The plate is pressed out this thick. */
 export const DRAG_PLATE = 0.005;
 /** The marks: the first so far below the surface (the start), the second so much further. */

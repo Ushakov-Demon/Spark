@@ -7,6 +7,7 @@ import { msg } from '../../knowledge/messages.js';
 import { SUBSTANCES } from '../../substances/catalog.js';
 import type { LocalizedText } from '../../knowledge/i18n.js';
 import { sampleOf } from '../../scenarios/thermal-lab.js';
+import { COMPONENTS } from '../../components/index.js';
 
 /**
  * The pressure in a liquid and its depth (grade 7, «Тиск рідин і газів»): a funnel with a rubber film on a tube
@@ -35,7 +36,7 @@ export const depthCommand: CommandHandler<DepthCommand> = {
       return err(msg('depth-pressure-command-apply'));
     }
     const sub = SUBSTANCES[(sample.params.substance ?? 'water') as keyof typeof SUBSTANCES];
-    const rho = sub?.liquid.density.value ?? 1000;
+    const rho = sub?.liquid.density.value ?? COMPONENTS.water.phases.liquid!.density!.value;
     // (The experiment chooses depths within its liquid; here only that the funnel is in it at all.)
     if (!(c.depth > 0 && c.depth <= 0.3)) return err(msg('depth-pressure-command-apply-2'));
     const p = hydrostaticPressure(rho, G, c.depth);

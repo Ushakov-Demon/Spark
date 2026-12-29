@@ -34,6 +34,11 @@ import type { Component, ComponentData } from './types.js';
 import { WATER } from './water.js';
 import { WOOD } from './wood.js';
 import { RUBBER } from './rubber.js';
+import { ACRYLIC } from './acrylic.js';
+import { POLYETHYLENE } from './polyethylene.js';
+import { PLASTICINE } from './plasticine.js';
+import { BOROSILICATE_GLASS } from './borosilicate-glass.js';
+import { SAND } from './sand.js';
 import { molarMassOf } from './elements.js';
 
 export * from './types.js';
@@ -76,6 +81,11 @@ const LIST = {
   'iron-ii-hydroxide': IRON_II_HYDROXIDE,
   wood: WOOD,
   rubber: RUBBER,
+  'acrylic': ACRYLIC,
+  'polyethylene': POLYETHYLENE,
+  'plasticine': PLASTICINE,
+  'borosilicate-glass': BOROSILICATE_GLASS,
+  'sand': SAND,
 } as const satisfies Record<string, ComponentData>;
 
 export type ComponentId = keyof typeof LIST;

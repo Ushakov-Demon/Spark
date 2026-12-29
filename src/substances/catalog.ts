@@ -160,6 +160,11 @@ const SHELF = [
   { id: 'wood', component: 'wood', as: { name: msg('shelf-wood') } },
   { id: 'glass', component: 'glass', as: { name: msg('shelf-glass'), bodyShape: 'ball' } },
   { id: 'rubber', component: 'rubber', as: { name: msg('shelf-rubber') } },
+  { id: 'acrylic', component: 'acrylic', as: { name: msg('shelf-acrylic') } },
+  { id: 'polyethylene', component: 'polyethylene', as: { name: msg('shelf-polyethylene') } },
+  { id: 'plasticine', component: 'plasticine', as: { name: msg('shelf-plasticine') } },
+  { id: 'borosilicate-glass', component: 'borosilicate-glass', as: { name: msg('shelf-borosilicate-glass') } },
+  { id: 'sand', component: 'sand', as: { name: msg('shelf-sand') } },
 ] as const satisfies readonly ({ id: string; component: ComponentId; as?: ShelfName } | { id: string; recipe: RecipeId })[];
 
 export type SubstanceId = (typeof SHELF)[number]['id'];

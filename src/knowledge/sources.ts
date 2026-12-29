@@ -1255,9 +1255,16 @@ export const SOURCES = {
     license: 'CC-BY-SA-4.0',
     retrieved: '2026-10-21',
   }),
+  'engineeringtoolbox-specific-heat-capacity': source({
+    id: 'engineeringtoolbox-specific-heat-capacity',
+    title: 'The Engineering ToolBox, Specific Heat of Common Substances (J/(kg·°C)): Polymethylmethacrylate 1500, Lucite 1460',
+    url: 'https://www.engineeringtoolbox.com/specific-heat-capacity-d_391.html',
+    license: 'facts-only',
+    retrieved: '2026-12-29',
+  }),
   'engineeringtoolbox-specific-heat-solids': source({
     id: 'engineeringtoolbox-specific-heat-solids',
-    title: 'The Engineering ToolBox, Solids – Specific Heats (porcelain 1.07, tin 0.24, salt 0.88, rubber 2.01 kJ/(kg·K))',
+    title: 'The Engineering ToolBox, Solids – Specific Heats (porcelain 1.07, tin 0.24, salt 0.88, rubber 2.01, polyethylene 2.1, sand dry 0.80, glass Pyrex 0.75 — another row «Pyrex glass» 0.84, clay 0.92, paraffin wax 2.9 kJ/(kg·K))',
     url: 'https://www.engineeringtoolbox.com/specific-heat-solids-d_154.html',
     license: 'facts-only',
     retrieved: '2026-10-21',

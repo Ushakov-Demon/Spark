@@ -6,6 +6,7 @@ import type { BoardLine } from '../../scenarios/lab-board.js';
 import { formatMeasured } from '../../scenarios/measuring.js';
 import type { BoardAt, StepText } from '../types.js';
 import { DEPTH_TEXT, type DepthCommand } from './bench.js';
+import { COMPONENTS } from '../../components/index.js';
 
 
 export const text = (c: DepthCommand): StepText => DEPTH_TEXT['lab.depth'](c);
@@ -34,7 +35,7 @@ export function board(c: DepthCommand, trace: readonly MeasurementRecord[], { in
   if (!r) return out;
   const h = c.depth;
   const side = !!c.sideways;
-  const rhoM = r.inputs?.['rhoManometer'] ?? 1000;
+  const rhoM = r.inputs?.['rhoManometer'] ?? COMPONENTS.water.phases.liquid!.density!.value;
   const g = r.inputs?.['g'] ?? 9.81;
   const p = rhoM * g * r.value!;
   const cmT = (m: number) => `${n(m * 100)} ${t(locale, 'unit-sym-cm')}`;

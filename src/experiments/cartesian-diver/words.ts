@@ -8,6 +8,7 @@ import type { BoardLine } from '../../scenarios/lab-board.js';
 import { formatMeasured, readingText } from '../../scenarios/measuring.js';
 import type { BoardAt, StepText } from '../types.js';
 import { DIVER_TEXT, type DiverCommand, lightSqueeze } from './bench.js';
+import { COMPONENTS } from '../../components/index.js';
 
 
 export const text = (c: DiverCommand): StepText => DIVER_TEXT['lab.diver'](c);
@@ -66,7 +67,7 @@ export function board(c: DiverCommand, trace: readonly MeasurementRecord[], { in
   const d = r.inputs?.['tube'] ?? 0.004;
   const dV = Math.PI * (d / 2) ** 2 * r.value;
   const V = reading(before, 'volume')?.value ?? null;
-  const rho = r.inputs?.['water'] ?? 1000;
+  const rho = r.inputs?.['water'] ?? COMPONENTS.water.phases.liquid!.density!.value;
   const what = c.step === 'release' ? t(locale, 'cartesian-diver-board-what') : lightSqueeze(c.press) ? t(locale, 'cartesian-diver-board-what-2') : t(locale, 'cartesian-diver-board-what-3');
   const out: BoardLine[] = [{ id: `dh:${i}`, title: t(locale, 'cartesian-diver-out-title-4', { what, d: n(d * 1000, 1), value: c.step === 'release' ? t(locale, 'cartesian-diver-out-title-2') : t(locale, 'cartesian-diver-out-title-3') }), formula: 'ΔV = π·d²/4 · Δh', numbers: `${mm(r.value, locale)} → ${n(dV * 1e6, 2)} ${mL}` }];
   if (m !== null && V !== null) {

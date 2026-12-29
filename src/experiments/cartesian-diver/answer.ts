@@ -5,6 +5,7 @@ import { msg, t } from '../../knowledge/messages.js';
 import { formatMeasured } from '../../scenarios/measuring.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 import { both } from '../../scenarios/preset-kit.js';
+import { COMPONENTS } from '../../components/index.js';
 
 export const answer_cartesian_diver = (run: PresetRun): PresetAnswer => {
   const R = (run.readings ?? []).filter((x) => x.command.type === 'lab.diver' && x.record.value !== null);
@@ -16,7 +17,7 @@ export const answer_cartesian_diver = (run: PresetRun): PresetAnswer => {
     const dV = Math.PI * (d / 2) ** 2 * r.value!;
     return { step: String(x.command['step']), press: r.inputs?.['press'] ?? 0, extra: r.inputs?.['extra'] ?? 0, h: r.value!, dV, rho: V - dV > 0 ? density(m, V - dV) : 0, sinks: r.inputs?.['sinks'] === 1 };
   });
-  const water = R.find((x) => x.record.inputs?.['water'])?.record.inputs?.['water'] ?? 997;
+  const water = R.find((x) => x.record.inputs?.['water'])?.record.inputs?.['water'] ?? COMPONENTS.water.phases.liquid!.density!.value;
   const hard = moves.find((x) => x.step === 'squeeze' && x.sinks);
   const correct = !moves.length || !m || !V ? undefined : hard && hard.rho > water ? 'density' : 'nothing';
   const g = (x: number, l: Locale) => `${sig(x / 1000, 3, l)} ${t(l, 'unit-sym-g-per-cm3')}`;
