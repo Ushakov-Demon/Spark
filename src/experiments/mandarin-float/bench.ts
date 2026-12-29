@@ -2,7 +2,6 @@ import type { CommandHandler } from '../../core/commands.js';
 import { err, ok } from '../../core/result.js';
 import { COMPONENTS } from '../../components/index.js';
 import { cite, sv } from '../../components/sourced.js';
-import { density } from '../../domains/mechanics/formulas.js';
 import { amountsOf, solubilityAt, solutionDensity } from '../../domains/thermal/mixture.js';
 import { SCALES } from '../../equipment/scales.js';
 import { VESSELS } from '../../equipment/vessels.js';
@@ -11,6 +10,7 @@ import { msg } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
 import { measured } from '../../scenarios/bench-kit.js';
 import { mmText, sizeText } from './shared.js';
+import { apply } from '../../domains/apply.js';
 
 /**
  * Why a mandarin in its peel does not sink (grade 7, Holovko, topic 3, «Робота в групі для розв’язання проблем: …
@@ -115,7 +115,7 @@ export const mandarinCommand: CommandHandler<MandarinCommand> = {
     // rod, or on a thread), it shows the liquid it pushes aside — ρ_р·V.
     const part = parts[c.part];
     const rho = liquidDensity(c.salt);
-    const own = density(part.mass, part.volume);
+    const own = apply('mechanics.density', part.mass, part.volume);
     const beaker = beakerFor(part.volume);
     const b = balanceFor(beaker.load + Math.max(part.mass, rho * part.volume));
     const under = rho * part.volume;

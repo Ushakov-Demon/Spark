@@ -5,7 +5,7 @@ import type { Locale } from '../../knowledge/i18n.js';
 import { formatMeasured } from '../../scenarios/measuring.js';
 import { sig } from '../../explain/format.js';
 import { SUBSTANCES } from '../../substances/catalog.js';
-import { density } from '../../domains/mechanics/formulas.js';
+import { apply } from '../../domains/apply.js';
 
 export const answer_lever_balance = (run: PresetRun): PresetAnswer => {
   const r = (run.readings ?? []).filter((x) => x.command.type === 'lab.balance');
@@ -35,8 +35,8 @@ export const answer_liquid_density = (run: PresetRun): PresetAnswer => {
   const V = balance('vessel', false)?.inputs?.['volume'] ?? null;
   const m = empty !== null && full !== null ? full - empty : null;
   const mWater = empty !== null && filled !== null ? filled - empty : null;
-  const rho = m !== null && V ? density(m, V) : null;
-  const rhoWater = mWater !== null && V ? density(mWater, V) : null;
+  const rho = m !== null && V ? apply('mechanics.density', m, V) : null;
+  const rhoWater = mWater !== null && V ? apply('mechanics.density', mWater, V) : null;
   const correct = m === null || mWater === null ? undefined : m < mWater * 0.97 ? 'lighter' : m > mWater * 1.03 ? 'heavier' : 'same';
   // The liquid of this run, and its density in the tables.
   const liquid = SUBSTANCES[run.steps[0]!.params.substance];

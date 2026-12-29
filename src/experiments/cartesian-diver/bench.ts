@@ -4,11 +4,11 @@ import type { MeasurementRecord } from '../../core/trace.js';
 import { COMPONENTS } from '../../components/index.js';
 import { cite, sv } from '../../components/sourced.js';
 import { G, STANDARD_ATMOSPHERE } from '../../domains/mechanics/constants.js';
-import { density, hydrostaticPressure, isothermalVolume } from '../../domains/mechanics/formulas.js';
 import { SCALES, scaleReading } from '../../equipment/scales.js';
 import type { LocalizedText } from '../../knowledge/i18n.js';
 import { msg } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
+import { apply } from '../../domains/apply.js';
 
 /**
  * The Cartesian diver — a model of a submarine and of a fish (grade 7, «моделювання занурення і спливання підводного
@@ -45,9 +45,9 @@ export const diverSolid = (): number => DIVER_GLASS.value / COMPONENTS.glass.pha
 /** The air in the dropper as tuned, at the surface. */
 export const diverAir = (): number => DIVER_SPARE * (diverMass() / water() - diverSolid());
 /** The air under so much more pressure than at the surface (squeezed, or at a depth): Boyle–Mariotte. */
-export const airUnder = (extra: number): number => isothermalVolume(diverAir(), P0(), P0() + extra);
+export const airUnder = (extra: number): number => apply('mechanics.boyle', diverAir(), P0(), P0() + extra);
 /** The diver's mean density: its mass over its glass, rubber and air. */
-export const diverDensity = (extra: number): number => density(diverMass(), diverSolid() + airUnder(extra));
+export const diverDensity = (extra: number): number => apply('mechanics.density', diverMass(), diverSolid() + airUnder(extra));
 const tubeArea = () => Math.PI * (DIVER_TUBE.value / 2) ** 2;
 
 /**
@@ -79,7 +79,7 @@ export const diverCommand: CommandHandler<DiverCommand> = {
     // Squeezed at the surface; let go — where the squeeze left it: at the bottom, the water above it still presses.
     const sankFirst = diverDensity(c.press) > water();
     const depth = c.step === 'release' && sankFirst ? BOTTLE_DEPTH.value : 0;
-    const extra = c.step === 'squeeze' ? c.press : hydrostaticPressure(water(), G, depth);
+    const extra = c.step === 'squeeze' ? c.press : apply('mechanics.hydrostatic-pressure', water(), G, depth);
     const rise = (diverAir() - airUnder(extra)) / tubeArea();
     const sinks = diverDensity(extra) > water() ? 1 : 0;
     return done({ kind: 'measurement', instrument: 'ruler', quantity: 'length', value: Math.round(rise / RULER) * RULER, exact: rise, entities: [], inputs: { press: c.step === 'squeeze' ? c.press : 0, extra, depth, sinks, tube: DIVER_TUBE.value, water: water(), division: RULER } });

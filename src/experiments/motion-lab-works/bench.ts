@@ -3,11 +3,11 @@ import { err, ok } from '../../core/result.js';
 import type { MeasurementRecord } from '../../core/trace.js';
 import { cite, sv } from '../../components/sourced.js';
 import { G } from '../../domains/mechanics/constants.js';
-import { conicalPeriod, pendulumPeriodAt, rollingAcceleration } from '../../domains/mechanics/formulas.js';
 import { NUMBER_LOCALE, type Locale, type LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t as tl } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
 import { ROLL_PATH } from './shared.js';
+import { apply } from '../../domains/apply.js';
 export { BODY_MASS, CIRCLE_RADIUS, ROLL_PATH, THREAD_LENGTH, PENDULUM_BALLS, MOTION_SETUP } from './shared.js';
 import { CIRCLE_RADIUS, PENDULUM_LONGEST, PENDULUM_SHORTEST, pendulumLength } from './shared.js';
 import { massText } from '../pulley/shared.js';
@@ -66,7 +66,7 @@ export interface SwingCommand {
 export type MotionCommand = TapeCommand | RollCommand | WhirlCommand | SwingCommand;
 
 /** The ball's acceleration down the groove, m/s²: a solid steel ball rolling. */
-export const grooveAcceleration = (raise = GROOVE_RAISE.value): number => rollingAcceleration(G, raise / GROOVE_LENGTH.value);
+export const grooveAcceleration = (raise = GROOVE_RAISE.value): number => apply('mechanics.rolling-acceleration', G, raise / GROOVE_LENGTH.value);
 
 export const tapeCommand: CommandHandler<TapeCommand> = {
   type: 'lab.tape',
@@ -95,7 +95,7 @@ export const whirlCommand: CommandHandler<WhirlCommand> = {
     const r = c.radius ?? CIRCLE_RADIUS.value;
     if (!(r > 0 && c.thread > r && c.thread <= PENDULUM_LONGEST)) return err(msg('motion-lab-works-whirl-command-apply'));
     if (!(Number.isInteger(c.turns) && c.turns > 0)) return err(msg('motion-lab-works-whirl-command-apply-2'));
-    const T = conicalPeriod(c.thread, r, G);
+    const T = apply('mechanics.conical-period', c.thread, r, G);
     const t = T * c.turns;
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [measured('stopwatch', 'time', stopwatch(t), t, { thread: c.thread, radius: r, turns: c.turns, period: T, division: STOPWATCH_DIVISION.value })] });
   },
@@ -109,7 +109,7 @@ export const swingCommand: CommandHandler<SwingCommand> = {
     if (!(Number.isInteger(c.count) && c.count > 0)) return err(msg('motion-lab-works-swing-command-apply-3'));
     // The mass does not enter: the period follows from the length (and, a little, from the angle of the swing).
     const angle = Math.asin(c.amplitude / c.length);
-    const T = pendulumPeriodAt(c.length, G, angle);
+    const T = apply('mechanics.pendulum-period-at', c.length, G, angle);
     const t = T * c.count;
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [measured('stopwatch', 'time', stopwatch(t), t, { length: c.length, amplitude: c.amplitude, mass: c.mass, count: c.count, period: T, division: STOPWATCH_DIVISION.value })] });
   },

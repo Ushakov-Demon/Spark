@@ -1,6 +1,5 @@
 import type { ExperimentLogEntry } from '../../core/experiment.js';
 import type { MeasurementRecord } from '../../core/trace.js';
-import { efficiency, work } from '../../domains/mechanics/formulas.js';
 import { sig } from '../../explain/format.js';
 import { NUMBER_LOCALE, type Locale, type LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -8,6 +7,7 @@ import type { BoardLine } from '../../scenarios/lab-board.js';
 import { formatMeasured } from '../../scenarios/measuring.js';
 import type { BoardAt, StepText } from '../types.js';
 import { forceDivision, lengthDivision, PULLEY_TEXT, type PulleyCommand } from './bench.js';
+import { apply } from '../../domains/apply.js';
 
 
 export const text = (c: PulleyCommand): StepText => PULLEY_TEXT['lab.pulley'](c);
@@ -55,10 +55,10 @@ export function board(c: PulleyCommand, trace: readonly MeasurementRecord[], { i
   const h = inp['lift'] ?? 0.1;
   const name = c.how === 'straight' ? t(locale, 'pulley-name-straight') : c.how === 'fixed' ? t(locale, 'pulley-name-fixed') : t(locale, 'pulley-name-movable');
   const J = (x: number) => `${sig(x, 2, locale)} ${t(locale, 'unit-sym-J')}`;
-  const useful = work(P, h);
-  const spent = work(Fr.value, sr.value);
+  const useful = apply('mechanics.work', P, h);
+  const spent = apply('mechanics.work', Fr.value, sr.value);
   return [
     { id: `pf:${i}`, title: t(locale, 'pulley-board-title', { name }), formula: `F = ${N(Fr.value, locale)}, s = ${cm(sr.value, locale)}` },
-    { id: `pw:${i}`, title: t(locale, 'pulley-board-title-2', { name }), formula: 'A_к = P·h,  A_в = F·s,  η = A_к / A_в', numbers: `${J(useful)} ; ${J(spent)} ; η ≈ ${Math.round(efficiency(useful, spent) * 100)} %` },
+    { id: `pw:${i}`, title: t(locale, 'pulley-board-title-2', { name }), formula: 'A_к = P·h,  A_в = F·s,  η = A_к / A_в', numbers: `${J(useful)} ; ${J(spent)} ; η ≈ ${Math.round(apply('mechanics.efficiency', useful, spent) * 100)} %` },
   ];
 }

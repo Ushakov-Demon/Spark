@@ -1,4 +1,5 @@
 import { msg, t } from '../../knowledge/messages.js';
+import { apply } from '../../domains/apply.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 import { both } from '../../scenarios/preset-kit.js';
 import type { Locale } from '../../knowledge/i18n.js';
@@ -19,7 +20,7 @@ export const answer_electromagnetic_induction = (run: PresetRun): PresetAnswer =
   const mA = (x: number | null | undefined, l: Locale) => `${x! > 0 ? '+' : ''}${sig((x ?? 0) * 1000, 2, l).replace('-', '−')} ${t(l, 'unit-sym-mA')}`;
   const turns = Number(R[0]?.command['turns'] ?? 200);
   const Rc = inFast?.inputs?.['resistance'] ?? 7;
-  const emf = (x: number | null | undefined) => Math.abs(x ?? 0) * Rc;
+  const emf = (x: number | null | undefined) => apply('electrical.induced-emf', Math.abs(x ?? 0), Rc);
   return {
     ...(correct ? { correct } : {}),
     why: msg('electromagnetic-induction-answer-why'),

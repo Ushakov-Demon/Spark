@@ -7,7 +7,7 @@ import type { BoardLine } from '../../scenarios/lab-board.js';
 import { formatMeasured, readingText } from '../../scenarios/measuring.js';
 import type { BoardAt, StepText } from '../types.js';
 import { BALANCE_TEXT, balanceWeights, type BalanceCommand, weightsText } from './bench.js';
-import { density } from '../../domains/mechanics/formulas.js';
+import { apply } from '../../domains/apply.js';
 
 
 export const text = (c: BalanceCommand): StepText => BALANCE_TEXT(c);
@@ -48,7 +48,7 @@ export function board(c: BalanceCommand, trace: readonly MeasurementRecord[], { 
     if (V) {
       const m = r.value! - emptyVessel;
       const n = (x: number) => sig(x, 3, locale);
-      out.push({ id: `rhoL:${i}`, title: c.substance ? t(locale, 'lever-balance-board-rho-water') : t(locale, 'lab-board-liquid-density-line-title'), formula: 'ρ = m / V', numbers: `${n(m * 1000)} ${t(locale, 'unit-sym-g')} / ${n(V * 1e6)} ${t(locale, 'unit-sym-cm3')} ≈ ${n(density(m, V) / 1000)} ${t(locale, 'unit-sym-g-per-cm3')} = ${n(m / V)} ${t(locale, 'unit-sym-kg-per-m3')}` });
+      out.push({ id: `rhoL:${i}`, title: c.substance ? t(locale, 'lever-balance-board-rho-water') : t(locale, 'lab-board-liquid-density-line-title'), formula: 'ρ = m / V', numbers: `${n(m * 1000)} ${t(locale, 'unit-sym-g')} / ${n(V * 1e6)} ${t(locale, 'unit-sym-cm3')} ≈ ${n(apply('mechanics.density', m, V) / 1000)} ${t(locale, 'unit-sym-g-per-cm3')} = ${n(m / V)} ${t(locale, 'unit-sym-kg-per-m3')}` });
     }
   }
   return out;

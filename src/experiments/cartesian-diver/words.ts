@@ -1,6 +1,5 @@
 import type { ExperimentLogEntry } from '../../core/experiment.js';
 import type { MeasurementRecord } from '../../core/trace.js';
-import { density } from '../../domains/mechanics/formulas.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -9,6 +8,7 @@ import { formatMeasured, readingText } from '../../scenarios/measuring.js';
 import type { BoardAt, StepText } from '../types.js';
 import { DIVER_TEXT, type DiverCommand, lightSqueeze } from './bench.js';
 import { COMPONENTS } from '../../components/index.js';
+import { apply } from '../../domains/apply.js';
 
 
 export const text = (c: DiverCommand): StepText => DIVER_TEXT['lab.diver'](c);
@@ -60,7 +60,7 @@ export function board(c: DiverCommand, trace: readonly MeasurementRecord[], { in
     const before0 = r.inputs?.['before'] ?? 0;
     const after = r.inputs?.['after'] ?? 0;
     const out: BoardLine[] = [{ id: `dV:${i}`, title: t(locale, 'cartesian-diver-out-title'), formula: 'V = V₂ − V₁', numbers: `${vol(after)} − ${vol(before0)} = ${vol(r.value)}` }];
-    if (m !== null) out.push({ id: `rho:${i}`, title: t(locale, 'cartesian-diver-board-title-2'), formula: 'ρ = m / V', numbers: `${gram(m)} / ${vol(r.value)} ≈ ${n(density(m, r.value) / 1000, 3)} ${gcm}` });
+    if (m !== null) out.push({ id: `rho:${i}`, title: t(locale, 'cartesian-diver-board-title-2'), formula: 'ρ = m / V', numbers: `${gram(m)} / ${vol(r.value)} ≈ ${n(apply('mechanics.density', m, r.value) / 1000, 3)} ${gcm}` });
     return out;
   }
   // The water that came in took the place of so much air: a column of the tube, S·Δh.
@@ -71,7 +71,7 @@ export function board(c: DiverCommand, trace: readonly MeasurementRecord[], { in
   const what = c.step === 'release' ? t(locale, 'cartesian-diver-board-what') : lightSqueeze(c.press) ? t(locale, 'cartesian-diver-board-what-2') : t(locale, 'cartesian-diver-board-what-3');
   const out: BoardLine[] = [{ id: `dh:${i}`, title: t(locale, 'cartesian-diver-out-title-4', { what, d: n(d * 1000, 1), value: c.step === 'release' ? t(locale, 'cartesian-diver-out-title-2') : t(locale, 'cartesian-diver-out-title-3') }), formula: 'ΔV = π·d²/4 · Δh', numbers: `${mm(r.value, locale)} → ${n(dV * 1e6, 2)} ${mL}` }];
   if (m !== null && V !== null) {
-    const mean = density(m, V - dV);
+    const mean = apply('mechanics.density', m, V - dV);
     out.push({ id: `rho:${i}`, title: t(locale, 'cartesian-diver-board-title-3', { rho: n(rho / 1000, 3), gcm }), formula: 'ρ = m / (V − ΔV)', numbers: `${gram(m)} / ${n((V - dV) * 1e6, 3)} ${mL} ≈ ${n(mean / 1000, 3)} ${gcm} ${mean > rho ? '>' : '<'} ${n(rho / 1000, 3)}` });
   }
   return out;

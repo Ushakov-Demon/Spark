@@ -1,4 +1,5 @@
 import type { CommandHandler } from '../../core/commands.js';
+import { apply } from '../../domains/apply.js';
 import { err, ok } from '../../core/result.js';
 import type { MeasurementRecord } from '../../core/trace.js';
 import { cite, sv } from '../../components/sourced.js';
@@ -57,7 +58,7 @@ export const cartsCommand: CommandHandler<CartsCommand> = {
       return ok({ state, kind: 'measurement', externalEnergy: 0, trace });
     }
     const m = c.cart === 2 ? m2 : m1;
-    const F = m * G;
+    const F = apply('mechanics.weight', m, G);
     const record: MeasurementRecord = { kind: 'measurement', instrument: 'dynamometer', quantity: 'force', value: scaleReading(SCALES.dynamometer, F), exact: F, entities: [], inputs: { cart: c.cart ?? 1, mass: m } };
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [record] });
   },

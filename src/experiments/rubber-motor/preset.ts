@@ -19,7 +19,7 @@ export const preset_rubber_motor: Preset = {
   trick: msg('rubber-motor-trick'),
   answerOnBoard: ['rr:'],
   asides: [msg('rubber-motor-aside-penaud')],
-  formulas: ['mechanics.hooke'],
+  formulas: ['mechanics.hooke', 'mechanics.stiffness'],
   programs: [{ program: 'ua-nus-2023-holovko', grade: 7, topic: 'Тема 2. Взаємодія тіл. Сила', match: 'same', quote: 'конструювання: терез; динамометра; механізму на «гумовому двигуні»' }],
   expect: 'reached',
 };

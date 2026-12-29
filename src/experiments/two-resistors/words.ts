@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
 import type { BoardLine } from '../../scenarios/lab-board.js';
@@ -50,8 +51,8 @@ export function board(c: PairCommand, trace: readonly MeasurementRecord[], { ind
   const { r1, r2, both } = pair;
   if (r1 && r2 && both) {
     out.push(series
-      ? { id: `sum:${i}`, title: t(locale, 'two-resistors-board-title-2'), formula: 'U = U₁ + U₂', numbers: `${V(r1.U)} + ${V(r2.U)} = ${V(r1.U + r2.U)} (${t(locale, 'two-resistors-board-numbers')} ${V(both.U)})` }
-      : { id: `sum:${i}`, title: t(locale, 'two-resistors-board-title-3'), formula: 'I = I₁ + I₂', numbers: `${A(r1.I)} + ${A(r2.I)} = ${A(r1.I + r2.I)} (${t(locale, 'two-resistors-board-numbers')} ${A(both.I)})` });
+      ? { id: `sum:${i}`, title: t(locale, 'two-resistors-board-title-2'), formula: 'U = U₁ + U₂', numbers: `${V(r1.U)} + ${V(r2.U)} = ${V(apply('electrical.series-voltage', r1.U, r2.U))} (${t(locale, 'two-resistors-board-numbers')} ${V(both.U)})` }
+      : { id: `sum:${i}`, title: t(locale, 'two-resistors-board-title-3'), formula: 'I = I₁ + I₂', numbers: `${A(r1.I)} + ${A(r2.I)} = ${A(apply('electrical.parallel-current', r1.I, r2.I))} (${t(locale, 'two-resistors-board-numbers')} ${A(both.I)})` });
   }
   return out;
 }

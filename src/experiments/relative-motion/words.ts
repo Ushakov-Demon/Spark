@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t as tl } from '../../knowledge/messages.js';
@@ -6,7 +7,6 @@ import type { BoardLine } from '../../scenarios/lab-board.js';
 import { formatMeasured } from '../../scenarios/measuring.js';
 import type { BoardAt, StepText } from '../types.js';
 import { CARRY_TEXT, type CarryCommand } from './bench.js';
-import { averageSpeed } from '../../domains/mechanics/formulas.js';
 
 
 export const text = (c: CarryCommand): StepText => CARRY_TEXT['lab.carry'](c);
@@ -36,7 +36,7 @@ export function board(c: CarryCommand, trace: readonly MeasurementRecord[], { in
   const u = c.speed;
   const cmn = (x: number) => `${n(x * 100, 3)} ${tl(locale, 'unit-sym-cm')}`;
   const T = formatMeasured('time', t, 0.01, locale);
-  const v = (l: number) => `${n(averageSpeed(l, t) * 100, 2)} ${tl(locale, 'unit-sym-cm-per-s')}`;
+  const v = (l: number) => `${n(apply('mechanics.speed', l, t) * 100, 2)} ${tl(locale, 'unit-sym-cm-per-s')}`;
   const how = u === 0 ? tl(locale, 'relative-motion-labcarry-plan') : tl(locale, 'relative-motion-board-how', { u: n(u * 100, 2), value: cmn(of(1)) });
   out.push({ id: `cb:${i}`, title: tl(locale, 'relative-motion-board-title', { how }), formula: 'v = l / t', numbers: `${cmn(0.09)} / ${T} ≈ ${v(0.09)}` });
   out.push({ id: `ct:${i}`, title: tl(locale, 'relative-motion-board-title-2'), formula: 'v = s / t', numbers: `${cmn(of(2))} / ${T} ≈ ${v(of(2))}` });

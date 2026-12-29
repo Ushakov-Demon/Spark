@@ -1,12 +1,12 @@
 import type { CommandHandler } from '../../core/commands.js';
 import { err, ok } from '../../core/result.js';
 import { EARTH_MEAN_RADIUS } from '../../domains/mechanics/constants.js';
-import { greatCircleDistance } from '../../domains/mechanics/formulas.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg } from '../../knowledge/messages.js';
 import { measured, ruler, RULER_DIVISION } from '../../scenarios/bench-kit.js';
 import { parsePlace } from '../../scenarios/place.js';
 import { scaleText } from './shared.js';
+import { apply } from '../../domains/apply.js';
 export { PLACE_LVIV, PLACE_BOSTON, scaleText } from './shared.js';
 
 export type MapCommand = { readonly type: 'lab.map'; readonly from: string; readonly to: string; readonly scale: number };
@@ -18,7 +18,7 @@ export const mapCommand: CommandHandler<MapCommand> = {
     const b = parsePlace(c.to);
     if (!a || !b) return err(msg('map-scale-no-towns'));
     if (!(c.scale >= 1)) return err(msg('map-scale-bad-scale'));
-    const ground = greatCircleDistance(a.lat, a.lon, b.lat, b.lon, EARTH_MEAN_RADIUS.value);
+    const ground = apply('mechanics.great-circle', a.lat, a.lon, b.lat, b.lon, EARTH_MEAN_RADIUS.value);
     if (ground < 1) return err(msg('map-scale-same-place'));
     const onMap = ground / c.scale;
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [measured('ruler', 'length', ruler(onMap), onMap, { scale: c.scale, ground, division: RULER_DIVISION })] });

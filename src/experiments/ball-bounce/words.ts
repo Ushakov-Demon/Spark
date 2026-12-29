@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import { tr, type Locale, type LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -33,7 +34,7 @@ export function board(c: BounceCommand, trace: readonly MeasurementRecord[], { i
   const h = `${Math.round(r.value! * 100)} ${t(locale, 'unit-sym-cm')}`;
   const title = t(locale, 'ball-bounce-board-title', { k: String(k), h });
   // (Its energy before the drop: the first bounce of each ball.)
-  if (k === 1) out.push({ id: `b0:${i}`, title: t(locale, 'ball-bounce-board-title-2', { what }), formula: t(locale, 'ball-bounce-board-formula'), numbers: `${n(m, 2)} ${t(locale, 'unit-sym-kg')} · ${n(G, 2)} ${t(locale, 'unit-sym-N-per-kg')} · 1 ${t(locale, 'unit-sym-m')} ≈ ${n(m * G * 1000, 2)} ${t(locale, 'unit-sym-mJ')}` });
-  out.push({ id: `bn:${i}`, title, formula: t(locale, 'ball-bounce-board-formula'), numbers: `${n(m, 2)} ${t(locale, 'unit-sym-kg')} · ${n(G, 2)} ${t(locale, 'unit-sym-N-per-kg')} · ${n(r.value!, 2)} ${t(locale, 'unit-sym-m')} ≈ ${n(m * G * r.value! * 1000, 2)} ${t(locale, 'unit-sym-mJ')}` });
+  if (k === 1) out.push({ id: `b0:${i}`, title: t(locale, 'ball-bounce-board-title-2', { what }), formula: t(locale, 'ball-bounce-board-formula'), numbers: `${n(m, 2)} ${t(locale, 'unit-sym-kg')} · ${n(G, 2)} ${t(locale, 'unit-sym-N-per-kg')} · 1 ${t(locale, 'unit-sym-m')} ≈ ${n(apply('mechanics.potential-energy', m, G, 1) * 1000, 2)} ${t(locale, 'unit-sym-mJ')}` });
+  out.push({ id: `bn:${i}`, title, formula: t(locale, 'ball-bounce-board-formula'), numbers: `${n(m, 2)} ${t(locale, 'unit-sym-kg')} · ${n(G, 2)} ${t(locale, 'unit-sym-N-per-kg')} · ${n(r.value!, 2)} ${t(locale, 'unit-sym-m')} ≈ ${n(apply('mechanics.potential-energy', m, G, r.value!) * 1000, 2)} ${t(locale, 'unit-sym-mJ')}` });
   return out;
 }

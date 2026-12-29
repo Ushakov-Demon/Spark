@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import { tr, type Locale, type LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t as tl } from '../../knowledge/messages.js';
@@ -26,6 +27,6 @@ export function board(c: SnailCommand, trace: readonly MeasurementRecord[], { in
   const r = trace[0];
   if (!r) return out;
   const t = r.inputs?.['time'] ?? SNAIL_TIME;
-  out.push({ id: `sn:${i}`, title: tr(snailSurfaceName(c.surface), locale), formula: 'v = l / t', numbers: `${Math.round(r.value! * 1000)} ${tl(locale, 'unit-sym-mm')} / ${t} ${tl(locale, 'unit-sym-s')} ≈ ${n((r.value! * 1000) / t, 2)} ${tl(locale, 'unit-sym-mm-per-s')}` });
+  out.push({ id: `sn:${i}`, title: tr(snailSurfaceName(c.surface), locale), formula: 'v = l / t', numbers: `${Math.round(r.value! * 1000)} ${tl(locale, 'unit-sym-mm')} / ${t} ${tl(locale, 'unit-sym-s')} ≈ ${n(apply('mechanics.speed', r.value! * 1000, t), 2)} ${tl(locale, 'unit-sym-mm-per-s')}` });
   return out;
 }

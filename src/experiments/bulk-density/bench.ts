@@ -1,7 +1,6 @@
 import type { CommandHandler } from '../../core/commands.js';
 import { err, ok } from '../../core/result.js';
 import { COMPONENTS } from '../../components/index.js';
-import { density } from '../../domains/mechanics/formulas.js';
 import { POURED_PACKING, SHAKEN_PACKING } from '../../domains/mechanics/constants.js';
 import { solubilityAt } from '../../domains/thermal/mixture.js';
 import { SCALES } from '../../equipment/scales.js';
@@ -10,6 +9,7 @@ import type { LocalizedText } from '../../knowledge/i18n.js';
 import { msg } from '../../knowledge/messages.js';
 import { measured } from '../../scenarios/bench-kit.js';
 import { BULK_SUBSTANCES, type BulkSubstance } from './shared.js';
+import { apply } from '../../domains/apply.js';
 
 /**
  * The density of a granular substance (grade 7, Holovko, topic 2, «Робота в групі для розв’язання проблем: як визначити
@@ -62,19 +62,19 @@ export const bulkCommand: CommandHandler<BulkCommand> = {
     const m = POURED_PACKING.value * V * rho;
     const d = m <= BAL().capacity.value ? BAL().resolution.value : SCALES['kitchen-scale'].spec.resolution.value;
     const mass = read(m, d);
-    if (c.step === 'pour') return done(measured(m <= BAL().capacity.value ? 'lab-balance' : 'kitchen-scale', 'mass', mass, m, { volume: V, bulk: density(mass, V), division: d }));
+    if (c.step === 'pour') return done(measured(m <= BAL().capacity.value ? 'lab-balance' : 'kitchen-scale', 'mass', mass, m, { volume: V, bulk: apply('mechanics.density', mass, V), division: d }));
     if (c.step === 'shake') {
       // Shaken, the same grains settle lower: the level read on the cylinder.
       const V2 = (V * POURED_PACKING.value) / SHAKEN_PACKING.value;
       const level = read(V2, MARK());
-      return done(measured('cylinder', 'volume', level, V2, { mass, poured: V, bulk: density(mass, level), division: MARK() }));
+      return done(measured('cylinder', 'volume', level, V2, { mass, poured: V, bulk: apply('mechanics.density', mass, level), division: MARK() }));
     }
     // The liquid poured from a second cylinder up to the grains' top: as much went in as there was room between them.
     const liquid = gapLiquid(c.substance);
     const gaps = (1 - POURED_PACKING.value) * V;
     const Vl = read(gaps, MARK());
     const own = V - Vl;
-    return done(measured('cylinder', 'volume', Vl, gaps, { mass, poured: V, grains: own, density: density(mass, own), table: rho, oil: liquid === 'oil' ? 1 : 0, division: MARK() }));
+    return done(measured('cylinder', 'volume', Vl, gaps, { mass, poured: V, grains: own, density: apply('mechanics.density', mass, own), table: rho, oil: liquid === 'oil' ? 1 : 0, division: MARK() }));
   },
 };
 

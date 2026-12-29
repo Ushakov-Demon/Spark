@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -40,7 +41,7 @@ export function board(c: BoxCommand, trace: readonly MeasurementRecord[], { inde
   const mAn = `${n(r.value! * 1000, 3)} ${t(locale, 'unit-sym-mA')}`;
   const way = back ? t(locale, 'diode-black-box-plan-uk') : '';
   out.push({ id: `box:${back ? 'b' : 'a'}${U}`, title: t(locale, 'diode-black-box-board-title', { U: n(U), way }), formula: `I = ${mAn}` });
-  if (r.value! >= div) out.push({ id: `boxR:${back ? 'b' : 'a'}${U}`, title: t(locale, 'diode-black-box-board-title-2', { way }), formula: 'R = U / I', numbers: `${n(U)} ${t(locale, 'unit-sym-V')} / ${n(r.value! * 1000, 3)} ${t(locale, 'unit-sym-mA')} ≈ ${n(U / r.value!, 2)} ${t(locale, 'unit-sym-ohm')}` });
+  if (r.value! >= div) out.push({ id: `boxR:${back ? 'b' : 'a'}${U}`, title: t(locale, 'diode-black-box-board-title-2', { way }), formula: 'R = U / I', numbers: `${n(U)} ${t(locale, 'unit-sym-V')} / ${n(r.value! * 1000, 3)} ${t(locale, 'unit-sym-mA')} ≈ ${n(apply('electrical.ohm-resistance', U, r.value!), 2)} ${t(locale, 'unit-sym-ohm')}` });
   else out.push({ id: `boxR:${back ? 'b' : 'a'}${U}`, title: t(locale, 'diode-black-box-board-title-2', { way }), formula: t(locale, 'diode-black-box-board-formula') });
   return out;
 }

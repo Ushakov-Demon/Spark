@@ -1,13 +1,13 @@
 import type { CommandHandler } from '../../core/commands.js';
 import { err, ok } from '../../core/result.js';
 import { G } from '../../domains/mechanics/constants.js';
-import { gravityForce } from '../../domains/mechanics/formulas.js';
 import { SCALES } from '../../equipment/scales.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg } from '../../knowledge/messages.js';
 import { forceDivision, measured } from '../../scenarios/bench-kit.js';
 import { SUBSTANCES } from '../../substances/catalog.js';
 import { blockOf, massText, MG_BLOCKS, type MgBody } from './shared.js';
+import { apply } from '../../domains/apply.js';
 
 /**
  * The force of gravity and mass (grade 7, Holovko, topic 2: «Дослідження … між масою і силою тяжіння»): bodies of any
@@ -29,7 +29,7 @@ export const mgCommand: CommandHandler<MgCommand> = {
   apply(state, c) {
     if (!(c.mass > 0 && Number.isFinite(c.mass))) return err(msg('mass-gravity-bad-mass'));
     if (c.body !== 'weights' && !MG_BLOCKS.includes(c.body)) return err(msg('mass-gravity-bad-body'));
-    const F = gravityForce(c.mass, G);
+    const F = apply('mechanics.gravity-force', c.mass, G);
     const division = forceDivision(F);
     // A block: its substance's density and so its volume (the drawing's size).
     const density = c.body === 'weights' ? 0 : SUBSTANCES[c.body].liquid.density.value;

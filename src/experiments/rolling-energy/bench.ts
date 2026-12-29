@@ -3,12 +3,12 @@ import { err, ok } from '../../core/result.js';
 import { COMPONENTS } from '../../components/index.js';
 import { cite, sv } from '../../components/sourced.js';
 import { G, SOLID_BALL_INERTIA } from '../../domains/mechanics/constants.js';
-import { kineticEnergy, potentialEnergy, rollingSpeed } from '../../domains/mechanics/formulas.js';
 import { SCALES, scaleReading } from '../../equipment/scales.js';
 import type { LocalizedText } from '../../knowledge/i18n.js';
 import { msg } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
 import { measured, ruler, RULER_DIVISION } from '../../scenarios/bench-kit.js';
+import { apply } from '../../domains/apply.js';
 
 /**
  * Kinetic and potential energy (grade 7, «визначення: кінетичної та потенціальної енергії тіл»): a steel ball is let go
@@ -36,12 +36,12 @@ export const energyCommand: CommandHandler<EnergyCommand> = {
     const m = ballMass();
     if (c.step === 'weigh') return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [measured('lab-balance', 'mass', scaleReading(SCALES['lab-balance'], m), m, {})] });
     if (!(c.height >= 0.02 && c.height <= 0.3)) return err(msg('rolling-energy-command-apply'));
-    const v = rollingSpeed(G, c.height, SOLID_BALL_INERTIA.value);
+    const v = apply('mechanics.rolling-speed', G, c.height, SOLID_BALL_INERTIA.value);
     // Between the marks: so many frames of the slow-motion video.
     const fps = SLOW_MOTION.value;
     const t = ENERGY_PATH / v;
     const frames = Math.round(t * fps);
-    const inputs = { height: c.height, mass: m, speed: v, frames, fps, path: ENERGY_PATH, kinetic: kineticEnergy(m, v), potential: potentialEnergy(m, G, c.height), g: G };
+    const inputs = { height: c.height, mass: m, speed: v, frames, fps, path: ENERGY_PATH, kinetic: apply('mechanics.kinetic-energy', m, v), potential: apply('mechanics.potential-energy', m, G, c.height), g: G };
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [measured('ruler', 'length', ruler(c.height), c.height, { ...inputs, which: 1, division: RULER_DIVISION }), measured('video', 'time', frames / fps, t, { ...inputs, which: 2, division: 1 / fps })] });
   },
 };

@@ -1,6 +1,5 @@
 import type { ExperimentLogEntry } from '../../core/experiment.js';
 import type { MeasurementRecord } from '../../core/trace.js';
-import { kineticEnergy, potentialEnergy } from '../../domains/mechanics/formulas.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t as tl } from '../../knowledge/messages.js';
@@ -8,6 +7,7 @@ import type { BoardLine } from '../../scenarios/lab-board.js';
 import { formatMeasured } from '../../scenarios/measuring.js';
 import type { BoardAt, StepText } from '../types.js';
 import { ENERGY_TEXT, type EnergyCommand } from './bench.js';
+import { apply } from '../../domains/apply.js';
 
 
 export const text = (c: EnergyCommand): StepText => ENERGY_TEXT['lab.energy'](c);
@@ -50,9 +50,9 @@ export function board(c: EnergyCommand, trace: readonly MeasurementRecord[], { i
   if (!t || t.value === null || m === null) return [];
   const path = t.inputs?.['path'] ?? 0.5;
   const g = t.inputs?.['g'] ?? 9.81;
-  const v = path / t.value;
-  const Ek = kineticEnergy(m, v);
-  const Ep = potentialEnergy(m, g, h);
+  const v = apply('mechanics.speed', path, t.value);
+  const Ek = apply('mechanics.kinetic-energy', m, v);
+  const Ep = apply('mechanics.potential-energy', m, g, h);
   const mJ = (x: number) => `${n(x * 1000)} ${tl(locale, 'unit-sym-mJ')}`;
   const cmH = `${Math.round(h * 100)} ${tl(locale, 'unit-sym-cm')}`;
   return [

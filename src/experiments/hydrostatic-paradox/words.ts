@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -52,7 +53,7 @@ export function board(c: VesselCommand, trace: readonly MeasurementRecord[], { i
   const d = earlier('bottom')?.value;
   const vesselArea = d ? Math.PI * (d / 2) ** 2 : null;
   const what = { straight: t(locale, 'hydrostatic-paradox-what-straight'), wide: t(locale, 'hydrostatic-paradox-what-wide'), narrow: t(locale, 'hydrostatic-paradox-what-narrow') }[shape] ?? shape;
-  out.push({ id: `vP:${shape}`, title: t(locale, 'hydrostatic-paradox-board-title', { what }), formula: 'P = ρ·g·V', numbers: `${n(rho, 4)} · ${n(g)} · ${n(V.value * 1e6)}·10⁻⁶ ≈ ${n(rho * g * V.value, 2)} ${t(locale, 'unit-sym-N')}` });
-  if (vesselArea) out.push({ id: `vF:${shape}`, title: t(locale, 'hydrostatic-paradox-board-title-2', { what }), formula: 'F = ρ·g·Δh·S', numbers: `${n(rho, 4)} · ${n(g)} · ${n(M.value, 3)} · ${n(vesselArea * 1e4)}·10⁻⁴ ≈ ${n(rho * g * M.value * vesselArea, 2)} ${t(locale, 'unit-sym-N')}` });
+  out.push({ id: `vP:${shape}`, title: t(locale, 'hydrostatic-paradox-board-title', { what }), formula: 'P = ρ·g·V', numbers: `${n(rho, 4)} · ${n(g)} · ${n(V.value * 1e6)}·10⁻⁶ ≈ ${n(apply('mechanics.weight', apply('mechanics.density-mass', rho, V.value), g), 2)} ${t(locale, 'unit-sym-N')}` });
+  if (vesselArea) out.push({ id: `vF:${shape}`, title: t(locale, 'hydrostatic-paradox-board-title-2', { what }), formula: 'F = ρ·g·Δh·S', numbers: `${n(rho, 4)} · ${n(g)} · ${n(M.value, 3)} · ${n(vesselArea * 1e4)}·10⁻⁴ ≈ ${n(apply('mechanics.bottom-force', rho, g, M.value, vesselArea), 2)} ${t(locale, 'unit-sym-N')}` });
   return out;
 }

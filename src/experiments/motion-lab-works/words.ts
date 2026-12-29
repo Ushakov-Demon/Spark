@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -52,12 +53,12 @@ export function board(c: MotionCommand, trace: readonly MeasurementRecord[], { i
     // Half the path: half of what the tape measured.
     const l = tapePath === null ? path : path < tapePath - 1e-9 ? tapePath / 2 : tapePath;
     const half = tapePath !== null && path < tapePath - 1e-9;
-    out.push({ id: `roll:${i}`, title: half ? t(locale, 'motion-lab-works-board-title-3') : t(locale, 'motion-lab-works-board-title-4'), formula: 'v = l / t', numbers: `${n(l)} ${t(locale, 'unit-sym-m')} / ${sec(r.value!)} ≈ ${n(l / r.value!, 2)} ${t(locale, 'unit-sym-m-per-s')}` });
+    out.push({ id: `roll:${i}`, title: half ? t(locale, 'motion-lab-works-board-title-3') : t(locale, 'motion-lab-works-board-title-4'), formula: 'v = l / t', numbers: `${n(l)} ${t(locale, 'unit-sym-m')} / ${sec(r.value!)} ≈ ${n(apply('mechanics.average-speed', l, r.value!), 2)} ${t(locale, 'unit-sym-m-per-s')}` });
     return out;
   }
   if (c.type === 'lab.whirl') {
     const N = c.turns;
-    const T = r.value! / N;
+    const T = apply('mechanics.period', r.value!, N);
     const R = r.inputs?.['radius'] ?? 0.15;
     out.push({ id: `T:${i}`, title: t(locale, 'motion-lab-works-board-title-5', { thread: pendulumLength(c.thread, locale) }), formula: 'T = t / N', numbers: `${sec(r.value!)} / ${N} ≈ ${sec(T)}` });
     out.push({ id: `n:${i}`, title: t(locale, 'motion-lab-works-board-title-6'), formula: 'n = N / t', numbers: `${N} / ${sec(r.value!)} ≈ ${n(N / r.value!, 2)} ${t(locale, 'motion-lab-works-board-numbers')}` });
@@ -66,7 +67,7 @@ export function board(c: MotionCommand, trace: readonly MeasurementRecord[], { i
   }
   if (c.type === 'lab.swing') {
     const N = c.count;
-    out.push({ id: `Tp:${i}`, title: t(locale, 'motion-lab-works-board-title-8', { length: pendulumLength(c.length, locale), amplitude: pendulumLength(c.amplitude, locale), mass: massText(c.mass, locale) }), formula: 'T = t / N', numbers: `${sec(r.value!)} / ${N} ≈ ${sec(r.value! / N)}` });
+    out.push({ id: `Tp:${i}`, title: t(locale, 'motion-lab-works-board-title-8', { length: pendulumLength(c.length, locale), amplitude: pendulumLength(c.amplitude, locale), mass: massText(c.mass, locale) }), formula: 'T = t / N', numbers: `${sec(r.value!)} / ${N} ≈ ${sec(apply('mechanics.period', r.value!, N))}` });
     return out;
   }
   return out;

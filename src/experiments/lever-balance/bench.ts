@@ -8,7 +8,7 @@ import type { SourcedValue } from '../../knowledge/types.js';
 import type { SubstanceId } from '../../substances/catalog.js';
 import { measured } from '../../scenarios/bench-kit.js';
 import { weigh } from '../../scenarios/weighing.js';
-import { densityMass } from '../../domains/mechanics/formulas.js';
+import { apply } from '../../domains/apply.js';
 
 /** The lever balance with its set of weights: a body, or a vessel empty and with a liquid. */
 
@@ -56,7 +56,7 @@ export const balanceCommand: CommandHandler<BalanceCommand> = {
     } else {
       const w = weigh(state, 'lab-balance');
       // (Water poured into the vessel in place of the run's liquid: the same vessel, the same measure.)
-      m = c.what === 'vessel' ? (c.substance && c.volume ? w.exact.vessel + densityMass(SUBSTANCES[c.substance].liquid.density.value, c.volume) : w.exact.total) : w.exact.vessel;
+      m = c.what === 'vessel' ? (c.substance && c.volume ? w.exact.vessel + apply('mechanics.density-mass', SUBSTANCES[c.substance].liquid.density.value, c.volume) : w.exact.total) : w.exact.vessel;
     }
     const set = balanceWeights(m);
     const value = set ? set.reduce((a, b) => a + b, 0) : null;

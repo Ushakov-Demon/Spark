@@ -6,7 +6,7 @@ import type { LocalizedText, Locale } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
 import { RUBBER_TURNS } from './shared.js';
-import { elasticEnergy, elasticForce, woundLength, workDistance } from '../../domains/mechanics/formulas.js';
+import { apply } from '../../domains/apply.js';
 export { RUBBER_TURNS } from './shared.js';
 
 /**
@@ -28,9 +28,9 @@ export const BAND_K: SourcedValue = sv(20, 'N/m', 'an office rubber band, stiffn
 export const CAR_DRAG: SourcedValue = sv(0.1, 'N', 'a toy car, the resistance to its motion', 'estimate', 0.5, [cite('spark', 'estimate', 'axles in cardboard, wheels of bottle caps on a floor', 0.1)], 'Estimate: it sets the distances, not their ratios.');
 
 /** How far the band is wound on by N turns, m. */
-export const woundOn = (turns: number): number => woundLength(PENCIL.value, turns);
+export const woundOn = (turns: number): number => apply('mechanics.wound-length', PENCIL.value, turns);
 /** How far the car goes on N turns, m: the band's store ½·k·x² spent against the resistance. */
-export const carDistance = (turns: number): number => workDistance(elasticEnergy(BAND_K.value, woundOn(turns)), CAR_DRAG.value);
+export const carDistance = (turns: number): number => apply('mechanics.work-distance', apply('mechanics.elastic-energy', BAND_K.value, woundOn(turns)), CAR_DRAG.value);
 
 /** A step: the band on the dynamometer; the car wound N turns and let go. */
 export interface RubberCommand {
@@ -43,7 +43,7 @@ export const rubberCommand: CommandHandler<RubberCommand> = {
   type: 'lab.rubber',
   apply(state, c) {
     if (c.step === 'band') {
-      const F = elasticForce(BAND_K.value, BAND_STRETCH);
+      const F = apply('mechanics.hooke', BAND_K.value, BAND_STRETCH);
       const record: MeasurementRecord = { kind: 'measurement', instrument: 'dynamometer-diy', quantity: 'force', value: Math.round(F / 0.1) * 0.1, exact: F, entities: [], inputs: { stretch: BAND_STRETCH, division: 0.1 } };
       return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [record] });
     }

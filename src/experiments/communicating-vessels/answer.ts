@@ -3,8 +3,8 @@ import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js'
 import { both, stepLine, STEPS_END } from '../../scenarios/preset-kit.js';
 import type { Locale } from '../../knowledge/i18n.js';
 import { sig } from '../../explain/format.js';
-import { balancedDensity } from '../../domains/mechanics/formulas.js';
 import { COMPONENTS } from '../../components/index.js';
+import { apply } from '../../domains/apply.js';
 
 export const answer_communicating_vessels = (run: PresetRun): PresetAnswer => {
   const R = (run.readings ?? []).filter((x) => x.command.type === 'lab.utube' && x.record.value !== null);
@@ -18,7 +18,7 @@ export const answer_communicating_vessels = (run: PresetRun): PresetAnswer => {
   }));
   const last = pours[pours.length - 1];
   const correct = !last ? undefined : last.oil > last.water + 0.001 ? 'oil' : last.water > last.oil + 0.001 ? 'water' : 'same';
-  const rho = last && last.oil > 0 ? balancedDensity(last.rhoW, last.water, last.oil) : 0;
+  const rho = last && last.oil > 0 ? apply('mechanics.communicating-vessels', last.rhoW, last.water, last.oil) : 0;
   const cm = (m: number, l: Locale) => `${sig(m * 100, 3, l)} ${t(l, 'unit-sym-cm')}`;
   const list = (l: Locale) => pours.map((x) => t(l, 'communicating-vessels-answer-list', { ml: String(x.ml), oil: cm(x.oil, l), water: cm(x.water, l) })).map(stepLine).join(';') + STEPS_END;
   return {

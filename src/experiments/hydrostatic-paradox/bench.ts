@@ -3,11 +3,11 @@ import { err, ok } from '../../core/result.js';
 import type { MeasurementRecord } from '../../core/trace.js';
 import { cite, sv } from '../../components/sourced.js';
 import { G } from '../../domains/mechanics/constants.js';
-import { hydrostaticPressure } from '../../domains/mechanics/formulas.js';
 import { msg } from '../../knowledge/messages.js';
 import { SUBSTANCES } from '../../substances/catalog.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import type { SourcedValue } from '../../knowledge/types.js';
+import { apply } from '../../domains/apply.js';
 
 /**
  * The hydrostatic paradox (grade 7, «Тиск рідин»): Pascal's device — three glass vessels of different shapes
@@ -49,7 +49,7 @@ export const vesselCommand: CommandHandler<VesselCommand> = {
     // The width at the water's surface: the walls straight (a cone's), from the bottom to the width 10 cm up.
     const top = d + ((VESSEL_TOPS[c.shape] - d) * c.height) / REF;
     const V = frustum(c.height, d / 2, top / 2);
-    const p = hydrostaticPressure(rho, G, c.height);
+    const p = apply('mechanics.hydrostatic-pressure', rho, G, c.height);
     const dh = p / (rho * G);
     const which = { straight: 1, wide: 2, narrow: 3 }[c.shape];
     const volume: MeasurementRecord = { kind: 'measurement', instrument: 'cylinder', quantity: 'volume', value: Math.round(V / VESSELS_CYLINDER_DIVISION) * VESSELS_CYLINDER_DIVISION, exact: V, entities: [], inputs: { which, division: VESSELS_CYLINDER_DIVISION, rho, g: G, height: c.height } };

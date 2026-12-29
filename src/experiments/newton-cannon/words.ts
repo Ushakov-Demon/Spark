@@ -5,8 +5,8 @@ import { msg, t } from '../../knowledge/messages.js';
 import type { BoardLine } from '../../scenarios/lab-board.js';
 import type { BoardAt, StepText } from '../types.js';
 import { earthR, mu, OUTCOME, type CannonCommand } from './bench.js';
-import { circularSpeed, escapeSpeed, gravityAt } from '../../domains/mechanics/formulas.js';
 import { speedText, kmText, degText } from './shared.js';
+import { apply } from '../../domains/apply.js';
 export { speedText, kmText, degText } from './shared.js';
 
 /** A time: seconds, minutes or hours. */
@@ -65,8 +65,8 @@ export function board(c: CannonCommand, recs: readonly MeasurementRecord[], { in
   const n = (x: number) => sig(x, 3, locale);
   const muText = sci(mu(), locale);
   if (first) {
-    lines.push({ id: `cn-g:${i}`, title: t(locale, 'newton-cannon-board-g', { h: kmText(c.h, locale) }), formula: 'g = μ / r²', numbers: `${muText} / (${sci(r0, locale)})² ≈ ${n(gravityAt(mu(), r0))} ${t(locale, 'unit-sym-N-per-kg')}` });
-    lines.push({ id: `cn-v1:${i}`, title: t(locale, 'newton-cannon-board-v1', { h: kmText(c.h, locale) }), formula: 'v₁ = √(μ / r)', numbers: `√(${muText} / ${sci(r0, locale)}) ≈ ${speedText(circularSpeed(mu(), r0), locale)}` });
+    lines.push({ id: `cn-g:${i}`, title: t(locale, 'newton-cannon-board-g', { h: kmText(c.h, locale) }), formula: 'g = μ / r²', numbers: `${muText} / (${sci(r0, locale)})² ≈ ${n(apply('mechanics.gravity-at', mu(), r0))} ${t(locale, 'unit-sym-N-per-kg')}` });
+    lines.push({ id: `cn-v1:${i}`, title: t(locale, 'newton-cannon-board-v1', { h: kmText(c.h, locale) }), formula: 'v₁ = √(μ / r)', numbers: `√(${muText} / ${sci(r0, locale)}) ≈ ${speedText(apply('mechanics.circular-speed', mu(), r0), locale)}` });
   }
   // At an angle: the orbit's lowest point against the Earth's radius — what decides whether it comes down.
   if ((c.angle ?? 0) !== 0 && outcomeOf(r) !== 'escapes') {
@@ -80,7 +80,7 @@ export function board(c: CannonCommand, recs: readonly MeasurementRecord[], { in
   } else if (outcomeOf(r) === 'orbits' && r.value !== null) {
     lines.push({ id: `cn-shot:${i}`, title, formula: 'T = 2π √(a³ / μ)', numbers: `2π √((${sci(r.inputs?.['a'] ?? 0, locale)})³ / ${muText}) ≈ ${timeText(r.value, locale)}` });
   } else {
-    lines.push({ id: `cn-shot:${i}`, title, formula: 'v ≥ v₂ = √(2μ / r)', numbers: `${speedText(c.v, locale)} ≥ ${speedText(escapeSpeed(mu(), r0), locale)}` });
+    lines.push({ id: `cn-shot:${i}`, title, formula: 'v ≥ v₂ = √(2μ / r)', numbers: `${speedText(c.v, locale)} ≥ ${speedText(apply('mechanics.escape-speed', mu(), r0), locale)}` });
   }
   return lines;
 }

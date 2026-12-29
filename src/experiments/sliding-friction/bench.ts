@@ -2,10 +2,10 @@ import type { CommandHandler } from '../../core/commands.js';
 import { err, ok } from '../../core/result.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { G } from '../../domains/mechanics/constants.js';
-import { slidingFriction, weight } from '../../domains/mechanics/formulas.js';
 import { SCALES, scaleReading } from '../../equipment/scales.js';
 import { msg, t } from '../../knowledge/messages.js';
 import { BENCH_WEIGHT, blockMass, measured, PAPER_ON_WOOD, WOOD_ON_WOOD } from '../../scenarios/bench-kit.js';
+import { apply } from '../../domains/apply.js';
 
 /** Sliding friction (grade 7): a wooden block pulled along a wooden board by a dynamometer. */
 
@@ -23,10 +23,10 @@ export const pullCommand: CommandHandler<PullCommand> = {
   type: 'lab.pull',
   apply(state, c) {
     if (!(c.weights >= 0 && c.weights <= 3 && Number.isInteger(c.weights))) return err(msg('sliding-friction-pull-command-apply'));
-    const N = weight(blockMass() + c.weights * BENCH_WEIGHT.value, G);
+    const N = apply('mechanics.weight', blockMass() + c.weights * BENCH_WEIGHT.value, G);
     // (Amontons' law: the face it lies on does not matter, only the pair of materials and the load.)
     const mu = (c.surface === 'paper' ? PAPER_ON_WOOD : WOOD_ON_WOOD).value;
-    const F = slidingFriction(mu, N);
+    const F = apply('mechanics.friction', mu, N);
     const dyn = SCALES.dynamometer;
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [measured('dynamometer', 'force', scaleReading(dyn, F), F, { weights: c.weights, N, mu, block: blockMass(), narrow: c.face === 'narrow' ? 1 : 0, paper: c.surface === 'paper' ? 1 : 0 })] });
   },

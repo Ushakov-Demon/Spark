@@ -1,4 +1,4 @@
-import type { MeasurementRecord } from '../core/trace.js';
+import { recordFormulas, type MeasurementRecord } from '../core/trace.js';
 import { COMPONENTS, molarMass as molarMassOf, NACL_SOLUTE } from '../components/index.js';
 import type { Command } from '../core/commands.js';
 import type { ExperimentResult } from '../core/experiment.js';
@@ -799,3 +799,16 @@ const LOCAL_ANSWERS: Readonly<Record<string, (run: PresetRun) => PresetAnswer>> 
 export const PRESET_ANSWERS: Readonly<Record<string, (run: PresetRun) => PresetAnswer>> = { ...LOCAL_ANSWERS };
 onExperiment((m) => Object.assign(PRESET_ANSWERS, m.answers));
 
+
+/**
+ * A preset's answer with the formulas it applied (`apply`): its words are read once while recording, since they are
+ * worked out when read. «Пояснити» tells about these laws too — a theory the run is compared with (T = 2π√(l/g)).
+ */
+export function answerWithFormulas(answerOf: (run: PresetRun) => PresetAnswer, run: PresetRun): { readonly answer: PresetAnswer; readonly formulas: readonly string[] } {
+  const { value, applications } = recordFormulas(() => {
+    const a = answerOf(run);
+    for (const x of [a.say, a.text, a.why]) if (x) void tr(x, 'uk');
+    return a;
+  });
+  return { answer: value, formulas: [...new Set(applications.map((x) => x.formula))] };
+}

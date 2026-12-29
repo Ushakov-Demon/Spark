@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
 import type { BoardLine } from '../../scenarios/lab-board.js';
@@ -36,10 +37,10 @@ export function board(c: ForcesCommand, trace: readonly MeasurementRecord[], { i
   if (!b) return out;
   if (c.hold === 'two') {
     out.push({ id: `ft:${i}`, title: t(locale, 'adding-forces-board-title-2', { where: forcesPlace(Number(c.at), locale) }), formula: `F₁ = ${F(a)}; F₂ = ${F(b)}` });
-    out.push({ id: `rs:${i}`, title: t(locale, 'adding-forces-board-title-3'), formula: 'R = F₁ + F₂', numbers: `${F(a)} + ${F(b)} = ${sum(a.value! + b.value!)}` });
+    out.push({ id: `rs:${i}`, title: t(locale, 'adding-forces-board-title-3'), formula: 'R = F₁ + F₂', numbers: `${F(a)} + ${F(b)} = ${sum(apply('mechanics.resultant', a.value!, b.value!))}` });
     return out;
   }
   out.push({ id: `fd:${i}`, title: t(locale, 'adding-forces-board-title-4'), formula: `F₁ = ${F(a)} ↑; F₂ = ${F(b)} ↓` });
-  out.push({ id: `rs:${i}`, title: t(locale, 'adding-forces-board-title-5'), formula: 'R = F₁ − F₂', numbers: `${F(a)} − ${F(b)} = ${sum(a.value! - b.value!)}` });
+  out.push({ id: `rs:${i}`, title: t(locale, 'adding-forces-board-title-5'), formula: 'R = F₁ − F₂', numbers: `${F(a)} − ${F(b)} = ${sum(apply('mechanics.resultant-opposite', a.value!, b.value!))}` });
   return out;
 }

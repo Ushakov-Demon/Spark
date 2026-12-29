@@ -1,4 +1,5 @@
 import { msg, t } from '../../knowledge/messages.js';
+import { apply } from '../../domains/apply.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 import { both, stepLine, STEPS_END } from '../../scenarios/preset-kit.js';
 import type { Locale } from '../../knowledge/i18n.js';
@@ -8,7 +9,7 @@ export const answer_electromagnet = (run: PresetRun): PresetAnswer => {
   const R = (run.readings ?? []).filter((x) => x.command.type === 'lab.magnet' && x.record.quantity === 'angle' && x.record.value !== null);
   const at = (current: number, core: boolean, reversed = false) => R.find((x) => Number(x.command['current']) === current && !!x.command['core'] === core && !!x.command['reversed'] === reversed)?.record;
   const earth = R[0]?.record.inputs?.['earth'] ?? 19.4e-6;
-  const B = (deg: number) => earth * Math.tan((deg * Math.PI) / 180);
+  const B = (deg: number) => apply('electrical.compass-field', earth, deg);
   const steps = [0.5, 1, 1.5].map((I) => ({ I, deg: at(I, true)?.value ?? 0 }));
   const back = at(1.5, true, true)?.value ?? 0;
   const bare = at(1.5, false)?.value ?? 0;

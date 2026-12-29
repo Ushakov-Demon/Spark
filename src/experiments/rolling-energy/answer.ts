@@ -1,9 +1,9 @@
-import { kineticEnergy, potentialEnergy } from '../../domains/mechanics/formulas.js';
 import { sig } from '../../explain/format.js';
 import type { Locale } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 import { both, stepLine, STEPS_END } from '../../scenarios/preset-kit.js';
+import { apply } from '../../domains/apply.js';
 
 export const answer_rolling_energy = (run: PresetRun): PresetAnswer => {
   const R = (run.readings ?? []).filter((x) => x.command.type === 'lab.energy' && x.record.value !== null);
@@ -12,8 +12,8 @@ export const answer_rolling_energy = (run: PresetRun): PresetAnswer => {
     const i = x.record.inputs ?? {};
     const h = R.find((y) => y.record.inputs?.['which'] === 1 && y.record.inputs?.['height'] === i['height'])?.record.value ?? i['height'] ?? 0;
     const v = (i['path'] ?? 0.5) / x.record.value!;
-    const Ek = kineticEnergy(m, v);
-    const Ep = potentialEnergy(m, i['g'] ?? 9.81, h);
+    const Ek = apply('mechanics.kinetic-energy', m, v);
+    const Ep = apply('mechanics.potential-energy', m, i['g'] ?? 9.81, h);
     return { h, v, Ek, Ep, share: Ep > 0 ? Ek / Ep : 0, frames: i['frames'] ?? 0 };
   });
   const mean = rolls.length ? rolls.reduce((a, b) => a + b.share, 0) / rolls.length : 0;

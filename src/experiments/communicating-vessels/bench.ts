@@ -6,7 +6,7 @@ import { msg } from '../../knowledge/messages.js';
 import { SUBSTANCES } from '../../substances/catalog.js';
 import type { LocalizedText } from '../../knowledge/i18n.js';
 import type { SourcedValue } from '../../knowledge/types.js';
-import { balancedHeight, circleArea, prismSide } from '../../domains/mechanics/formulas.js';
+import { apply } from '../../domains/apply.js';
 
 /**
  * Communicating vessels (grade 7, «Сполучені посудини»): a glass U-tube with water — its levels stand alike in
@@ -34,12 +34,12 @@ export const utubeCommand: CommandHandler<UtubeCommand> = {
   type: 'lab.utube',
   apply(state, c) {
     if (!(c.poured >= 0 && c.poured <= 40)) return err(msg('communicating-vessels-utube-command-apply'));
-    const area = circleArea(UTUBE_DIAMETER.value);
+    const area = apply('mechanics.circle-area', UTUBE_DIAMETER.value);
     const rhoW = SUBSTANCES.water.liquid.density.value;
     const rhoO = SUBSTANCES[c.liquid].liquid.density.value;
     // The oil's column; the water in the other arm stands above the boundary so much that the pressures balance.
-    const hO = prismSide(c.poured * 1e-6, area);
-    const hW = balancedHeight(rhoO, hO, rhoW);
+    const hO = apply('mechanics.prism-side', c.poured * 1e-6, area);
+    const hW = apply('mechanics.balanced-height', rhoO, hO, rhoW);
     const rec = (what: 'oil' | 'water', h: number): MeasurementRecord => ({ kind: 'measurement', instrument: 'ruler', quantity: 'length', value: read(h), exact: h, entities: [], inputs: { which: what === 'oil' ? 1 : 0, poured: c.poured, rhoWater: rhoW, rhoOil: rhoO, division: UTUBE_RULER_DIVISION } });
     // Water alone: the difference of its levels in the two arms (none).
     if (c.poured === 0) return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [{ ...rec('water', 0), inputs: { which: 2, poured: 0, rhoWater: rhoW, rhoOil: rhoO, division: UTUBE_RULER_DIVISION } }] });

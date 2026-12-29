@@ -5,7 +5,7 @@ import { clockText, equalShadowsNoon, GNOMON_HEIGHT, gnomonClock, gnomonPlace, l
 import type { Locale } from '../../knowledge/i18n.js';
 import { offsetText } from '../../scenarios/place-time.js';
 import { sig } from '../../explain/format.js';
-import { meridianShift, shadowAltitude } from '../../domains/mechanics/formulas.js';
+import { apply } from '../../domains/apply.js';
 
 export const answer_solar_noon = (run: PresetRun): PresetAnswer => {
   const recs = (run.readings ?? []).filter((x) => x.command.type === 'lab.gnomon' && x.record.value !== null);
@@ -18,11 +18,11 @@ export const answer_solar_noon = (run: PresetRun): PresetAnswer => {
   const standard = summer ? zone - 1 : zone;
   // The zone's meridian: 15° an hour from Greenwich.
   const meridian = 15 * standard;
-  const byLon = meridianShift(place.lon, standard);
+  const byLon = apply('mechanics.meridian-shift', place.lon, standard);
   const eq = sunOf(720, zone).eqtime;
   const south = recs[0]?.record.inputs?.['south'] === 1;
   const L = shadows.length ? Math.min(...shadows.map((x) => x.length)) : 0;
-  const h = L ? shadowAltitude(GNOMON_HEIGHT, L) : 0;
+  const h = L ? apply('mechanics.shadow-altitude', GNOMON_HEIGHT, L) : 0;
   const d = sunOf(noon ?? 720, zone).decl;
   const phi = latitudeFrom(h, d, south);
   const min = (x: number, l: Locale) => `${sig(Math.abs(x), 2, l)} ${t(l, 'unit-sym-min')}`;

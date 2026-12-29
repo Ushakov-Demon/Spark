@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { G } from '../../domains/mechanics/constants.js';
 import { sig } from '../../explain/format.js';
 import { NUMBER_LOCALE, type Locale, type LocalizedText } from '../../knowledge/i18n.js';
@@ -40,7 +41,7 @@ export function board(c: CupsCommand, trace: readonly MeasurementRecord[], { ind
   const r = trace[0];
   if (!r || r.value === null) return [];
   if (c.step === 'press') return [{ id: `cp:${i}`, title: t(locale, 'paper-cups-board-press', { way: c.way }), formula: `F_max = ${force(r, locale)}` }];
-  if (c.step === 'weigh') return [{ id: `cw:${i}`, title: t(locale, 'paper-cups-board-weigh'), formula: 'P = m·g', numbers: `${kg(r, locale)} · ${sig(G, 3, locale)} ${t(locale, 'unit-sym-N-per-kg')} ≈ ${N((r.value ?? 0) * G, locale)}` }];
+  if (c.step === 'weigh') return [{ id: `cw:${i}`, title: t(locale, 'paper-cups-board-weigh'), formula: 'P = m·g', numbers: `${kg(r, locale)} · ${sig(G, 3, locale)} ${t(locale, 'unit-sym-N-per-kg')} ≈ ${N(apply('mechanics.weight', r.value ?? 0, G), locale)}` }];
   if (c.step !== 'stand') return [];
   const inp = r.inputs ?? {};
   const P = inp['weight'] ?? 0;

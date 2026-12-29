@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -40,6 +41,6 @@ export function board(c: MagnetCommand, trace: readonly MeasurementRecord[], { i
     return out;
   }
   const key = `${I}${c.reversed ? 'r' : ''}${c.core ? '' : 'n'}`;
-  out.push({ id: `mB:${key}`, title: t(locale, 'electromagnet-board-title', { what }), formula: `θ = ${n(m.value)}°, B = B_З·tg θ`, numbers: `${n(earth * 1e6)} ${t(locale, 'unit-sym-uT')} · tg ${n(m.value)}° ≈ ${n(earth * Math.tan((m.value * Math.PI) / 180) * 1e6, 2)} ${t(locale, 'unit-sym-uT')}` });
+  out.push({ id: `mB:${key}`, title: t(locale, 'electromagnet-board-title', { what }), formula: `θ = ${n(m.value)}°, B = B_З·tg θ`, numbers: `${n(earth * 1e6)} ${t(locale, 'unit-sym-uT')} · tg ${n(m.value)}° ≈ ${n(apply('electrical.compass-field', earth, m.value) * 1e6, 2)} ${t(locale, 'unit-sym-uT')}` });
   return out;
 }

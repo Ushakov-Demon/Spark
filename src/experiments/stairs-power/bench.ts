@@ -1,10 +1,10 @@
 import type { CommandHandler } from '../../core/commands.js';
 import { err, ok } from '../../core/result.js';
 import { G } from '../../domains/mechanics/constants.js';
-import { power, weight, work } from '../../domains/mechanics/formulas.js';
 import type { LocalizedText } from '../../knowledge/i18n.js';
 import { msg } from '../../knowledge/messages.js';
 import { measured, ruler, RULER_DIVISION } from '../../scenarios/bench-kit.js';
+import { apply } from '../../domains/apply.js';
 
 /**
  * What power do I develop running up the stairs? (grade 7, «визначення: … механічної роботи, коли сила діє вздовж
@@ -39,9 +39,9 @@ export const stairsCommand: CommandHandler<StairsCommand> = {
     if (c.step === 'measure') return done(measured('ruler', 'length', ruler(c.rise), c.rise, { steps: c.steps, height, division: RULER_DIVISION }));
     if (!(c.time > 0.5 && c.time <= 600)) return err(msg('stairs-power-wrong-time'));
     // Lifting oneself: a force equal to one's weight, along the height (the steps forward need no work against it).
-    const F = weight(c.mass, G);
-    const A = work(F, height);
-    const N = power(A, c.time);
+    const F = apply('mechanics.weight', c.mass, G);
+    const A = apply('mechanics.work', F, height);
+    const N = apply('mechanics.power', A, c.time);
     return done(measured('stopwatch', 'time', round(c.time, STOPWATCH), c.time, { mass: c.mass, height, force: F, work: A, power: N, run: c.pace === 'run' ? 1 : 0, division: STOPWATCH }));
   },
 };

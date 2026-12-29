@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -38,6 +39,6 @@ export function board(c: InductCommand, trace: readonly MeasurementRecord[], { i
   const what = move === 'still' ? t(locale, 'electromagnetic-induction-board-what') : move === 'out' ? t(locale, 'electromagnetic-induction-board-what-2', { pace }) : move === 'coil' ? t(locale, 'electromagnetic-induction-board-what-3', { pace }) : t(locale, 'electromagnetic-induction-board-what-4', { pace, value: c.pole === 'S' ? t(locale, 'electromagnetic-induction-pole-s') : t(locale, 'electromagnetic-induction-pole-n') });
   const mA = `${r.value! > 0 ? '+' : ''}${n(r.value! * 1000, 2)} ${t(locale, 'unit-sym-mA')}`;
   if (move === 'still' || r.value! === 0) out.push({ id: `iI:${i}`, title: what, formula: `I = ${mA}` });
-  else out.push({ id: `iE:${i}`, title: what, formula: `I = ${mA}, ε = I·R`, numbers: `${n(Math.abs(r.value!), 3)} ${t(locale, 'unit-sym-A')} · ${n(R, 2)} ${t(locale, 'unit-sym-ohm')} ≈ ${n(Math.abs(r.value!) * R, 2)} ${t(locale, 'unit-sym-V')}` });
+  else out.push({ id: `iE:${i}`, title: what, formula: `I = ${mA}, ε = I·R`, numbers: `${n(Math.abs(r.value!), 3)} ${t(locale, 'unit-sym-A')} · ${n(R, 2)} ${t(locale, 'unit-sym-ohm')} ≈ ${n(apply('electrical.induced-emf', Math.abs(r.value!), R), 2)} ${t(locale, 'unit-sym-V')}` });
   return out;
 }

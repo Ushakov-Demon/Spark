@@ -1,4 +1,5 @@
 import { msg, t } from '../../knowledge/messages.js';
+import { apply } from '../../domains/apply.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 import { both, stepLine, STEPS_END } from '../../scenarios/preset-kit.js';
 import { BOUNCE_FROM, type BounceBall, bounceBallName } from './bench.js';
@@ -12,7 +13,7 @@ export const answer_ball_bounce = (run: PresetRun): PresetAnswer => {
   const pp = R.filter((x) => x.ball === 'pingpong').sort((a, b) => a.n - b.n);
   const lower = pp.length > 1 && pp.every((x, i) => x.h < (i === 0 ? BOUNCE_FROM : pp[i - 1]!.h));
   // The energy at a top, millijoules: Eп = m·g·h.
-  const mJ = (m: number, h: number, l: Locale) => `${sig(m * G * h * 1000, 2, l)} ${t(l, 'unit-sym-mJ')}`;
+  const mJ = (m: number, h: number, l: Locale) => `${sig(apply('mechanics.potential-energy', m, G, h) * 1000, 2, l)} ${t(l, 'unit-sym-mJ')}`;
   return {
     ...(lower ? { correct: 'heat' } : {}),
     why: msg('ball-bounce-answer-why'),

@@ -4,10 +4,10 @@ import type { MeasurementRecord } from '../../core/trace.js';
 import { COMPONENTS } from '../../components/index.js';
 import { cite, sv } from '../../components/sourced.js';
 import { G, LAMINAR_REYNOLDS } from '../../domains/mechanics/constants.js';
-import { laminarHeadLoss, outflowSpeed, pipeOutflowSpeed, reynolds, riseHeight } from '../../domains/mechanics/formulas.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
+import { apply } from '../../domains/apply.js';
 
 /**
  * A model of a fountain (grade 7, «конструювання: моделі фонтана»): a plastic bottle with its bottom cut off hangs
@@ -38,12 +38,12 @@ export const fountainCommand: CommandHandler<FountainCommand> = {
     const water = COMPONENTS.water.phases.liquid!;
     const liquid = { density: water.density!.value, viscosity: water.viscosity!.value };
     const D = FOUNTAIN_TUBE.value;
-    const v = pipeOutflowSpeed(c.head, G, FOUNTAIN_TUBE_LENGTH, D, FOUNTAIN_NOZZLE, liquid.density, liquid.viscosity);
+    const v = apply('mechanics.pipe-outflow-speed', c.head, G, FOUNTAIN_TUBE_LENGTH, D, FOUNTAIN_NOZZLE, liquid.density, liquid.viscosity);
     // The same water through the wider tube, slower.
     const vTube = v * (FOUNTAIN_NOZZLE / D) ** 2;
-    const re = reynolds(liquid.density, vTube, D, liquid.viscosity);
+    const re = apply('mechanics.reynolds', liquid.density, vTube, D, liquid.viscosity);
     if (re > LAMINAR_REYNOLDS.value) return err(msg('fountain-model-command-apply-2'));
-    const jet = v > 0 ? riseHeight(v, G) : 0;
+    const jet = v > 0 ? apply('mechanics.rise-height', v, G) : 0;
     const record: MeasurementRecord = {
       kind: 'measurement',
       instrument: 'ruler',
@@ -51,7 +51,7 @@ export const fountainCommand: CommandHandler<FountainCommand> = {
       value: Math.round(jet / FOUNTAIN_RULER) * FOUNTAIN_RULER,
       exact: jet,
       entities: [],
-      inputs: { head: c.head, speed: v, ideal: c.head > 0 ? outflowSpeed(G, c.head) : 0, loss: laminarHeadLoss(liquid.viscosity, FOUNTAIN_TUBE_LENGTH, vTube, liquid.density, G, D), reynolds: re, tube: vTube, g: G, division: FOUNTAIN_RULER },
+      inputs: { head: c.head, speed: v, ideal: c.head > 0 ? apply('mechanics.torricelli', G, c.head) : 0, loss: apply('mechanics.poiseuille', liquid.viscosity, FOUNTAIN_TUBE_LENGTH, vTube, liquid.density, G, D), reynolds: re, tube: vTube, g: G, division: FOUNTAIN_RULER },
     };
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [record] });
   },

@@ -1,5 +1,4 @@
 import { EARTH_MEAN_RADIUS } from '../../domains/mechanics/constants.js';
-import { groundDistance } from '../../domains/mechanics/formulas.js';
 import type { Locale } from '../../knowledge/i18n.js';
 import { msg, NO_TEXT, t } from '../../knowledge/messages.js';
 import { formatMeasured } from '../../scenarios/measuring.js';
@@ -8,13 +7,14 @@ import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js'
 import { STEPS_END, stepLine } from '../../scenarios/preset-kit.js';
 import { scaleText } from './bench.js';
 import { halfMillimetre, km } from './words.js';
+import { apply } from '../../domains/apply.js';
 
 export const answer_map_scale = (run: PresetRun): PresetAnswer => {
   const R = (run.readings ?? []).filter((x) => x.command.type === 'lab.map' && x.record.value !== null);
   const rows = R.map((x) => {
     const N = Number(x.command['scale']);
     const l = x.record.value!;
-    return { N, l, L: groundDistance(l, N), truth: x.record.inputs?.['ground'] ?? 0 };
+    return { N, l, L: apply('mechanics.map-scale', l, N), truth: x.record.inputs?.['ground'] ?? 0 };
   });
   const [m1, m2] = rows;
   const correct = !m1 || !m2 ? undefined : m1.N === m2.N ? 'same' : 'large';

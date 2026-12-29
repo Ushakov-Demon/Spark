@@ -2,12 +2,12 @@ import type { CommandHandler } from '../../core/commands.js';
 import { err, ok } from '../../core/result.js';
 import { cite, sv } from '../../components/sourced.js';
 import { G } from '../../domains/mechanics/constants.js';
-import { supportForce, weight } from '../../domains/mechanics/formulas.js';
 import type { LocalizedText } from '../../knowledge/i18n.js';
 import { msg } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
 import { forceDivision, measured } from '../../scenarios/bench-kit.js';
 import { massText } from './shared.js';
+import { apply } from '../../domains/apply.js';
 
 /**
  * How to set 8 paper cups so they bear a person (grade 7, Holovko, topic 3, «Робота в групі для розв’язання проблем: Як
@@ -54,7 +54,7 @@ export function cupPlaces(n: number): number[] {
 export function cupForces(P: number, n: number, e: number): number[] {
   const xs = cupPlaces(n);
   const sum = xs.reduce((a, x) => a + x * x, 0);
-  return xs.map((x) => Math.max(0, supportForce(P, n, e, x, sum)));
+  return xs.map((x) => Math.max(0, apply('mechanics.support-force', P, n, e, x, sum)));
 }
 
 const strength = (way: CupWay) => (way === 'upright' ? CUP_UPRIGHT : CUP_SIDE).value;
@@ -74,7 +74,7 @@ export const cupsCommand: CommandHandler<CupsCommand> = {
     if (c.step === 'weigh') return done(measured('floor-scales', 'mass', read(c.mass, FLOOR_DIVISION), c.mass, { division: FLOOR_DIVISION }));
     if (!(Number.isInteger(c.cups) && c.cups >= 1)) return err(msg('paper-cups-command-cups'));
     // The Professor on the board: in its middle, or over the end row of cups.
-    const P = weight(c.mass, G);
+    const P = apply('mechanics.weight', c.mass, G);
     const xs = cupPlaces(c.cups);
     const e = c.at === 'end' ? Math.max(...xs) : 0;
     const forces = cupForces(P, c.cups, e);

@@ -1,9 +1,9 @@
 import type { CommandHandler } from '../../core/commands.js';
 import { err, ok } from '../../core/result.js';
-import { paletteArea, rectangleArea } from '../../domains/mechanics/formulas.js';
 import { msg } from '../../knowledge/messages.js';
 import { measured, ruler, RULER_DIVISION } from '../../scenarios/bench-kit.js';
 import { LEAF_FORMS, type LeafForm } from './shared.js';
+import { apply } from '../../domains/apply.js';
 export { LEAF_FORMS, type LeafForm, formName } from './shared.js';
 
 /** The blade's half-width at u (0 — the base, 1 — the tip), as a share of the leaf's width: one bulge, nothing outside. */
@@ -87,7 +87,7 @@ export const areaCommand: CommandHandler<AreaCommand> = {
       if (!(c.a > 0) || !(c.b > 0)) return err(msg('leaf-area-bad-card'));
       const a = ruler(c.a);
       const b = ruler(c.b);
-      const inputs = { area: rectangleArea(a, b), division: RULER_DIVISION };
+      const inputs = { area: apply('mechanics.rectangle-area', a, b), division: RULER_DIVISION };
       return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [measured('ruler', 'length', a, c.a, { ...inputs, side: 0 }), measured('ruler', 'length', b, c.b, { ...inputs, side: 1 })] });
     }
     if (!(c.length > 0)) return err(msg('leaf-area-bad-length'));
@@ -96,7 +96,7 @@ export const areaCommand: CommandHandler<AreaCommand> = {
     if (c.length / c.side > MAX_ROWS) return err(msg('leaf-area-too-fine'));
     const { whole, cut } = paletteCount(paletteRows(c.form, c.length, c.side));
     const square = c.side * c.side;
-    const S = paletteArea(whole, cut, square);
+    const S = apply('mechanics.palette-area', whole, cut, square);
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [measured('palette', 'area', S, leafArea(c.form, c.length), { whole, cut, square, side: c.side, division: square / 2 })] });
   },
 };

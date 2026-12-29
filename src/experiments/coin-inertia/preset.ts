@@ -16,7 +16,7 @@ export const preset_coin_inertia: Preset = {
   plan: (['slow', 'push', 'flick', 'snap'] as const).map((pull) => ({ kind: 'bench', command: { type: 'lab.coin', pull } }) as const),
   choices: [ch('inertia', msg('coin-inertia-choices')), ch('heavy', msg('coin-inertia-choices-2')), ch('air', msg('coin-inertia-choices-3'))],
   asides: [msg('coin-inertia-aside-descartes')],
-  formulas: ['mechanics.speed'],
+  formulas: ['mechanics.travel-time'],
   programs: [
     { program: 'ua-nus-2023-holovko', grade: 7, topic: 'Тема 2. Взаємодія тіл. Сила', match: 'same', quote: 'Дослідження • інерції' },
     { program: 'ua-nus-2023-kreminskyi', grade: 7, topic: 'Тема 3. Взаємодія тіл. Сили в природі', match: 'related', quote: 'Явище інерції. Інертність і маса тіла', textbook: { source: 'ua-textbook-2024-bariakhtar-physics-7', at: '§ 15 «Явище інерції»: «Інерція — це явище зберігання швидкості руху тіла за відсутності або скомпенсованості дії на нього інших тіл»' } },

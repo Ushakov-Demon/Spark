@@ -1,10 +1,11 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t, t as tl } from '../../knowledge/messages.js';
 import type { BoardLine } from '../../scenarios/lab-board.js';
 import type { BoardAt, StepText } from '../types.js';
-import { COIN_TEXT, type CoinCommand } from './bench.js';
+import { COIN_CARD, COIN_TEXT, type CoinCommand } from './bench.js';
 
 
 export const text = (c: CoinCommand): StepText => COIN_TEXT['lab.coin'](c);
@@ -32,6 +33,6 @@ export function board(c: CoinCommand, trace: readonly MeasurementRecord[], { ind
   const slipped = r.inputs?.['slipped'] === 1;
   const inGlass = r.inputs?.['inGlass'] === 1;
   const res = inGlass ? t(locale, 'coin-inertia-board-res') : slipped ? t(locale, 'coin-inertia-board-res-2') : t(locale, 'coin-inertia-board-res-3');
-  out.push({ id: `cn:${i}`, title: t(locale, 'coin-inertia-board-title', { v: n(v, 2), value: String(Math.round(r.value! * 1000)), res }), formula: 't = l / v', numbers: `${n(slipped ? 0.075 : 0.15, 2)} ${t(locale, 'unit-sym-m')} / ${n(v, 2)} ${t(locale, 'unit-sym-m-per-s')} ≈ ${n(r.inputs?.['time'] ?? 0, 2)} ${t(locale, 'unit-sym-s')}` });
+  out.push({ id: `cn:${i}`, title: t(locale, 'coin-inertia-board-title', { v: n(v, 2), value: String(Math.round(r.value! * 1000)), res }), formula: 't = l / v', numbers: `${n(slipped ? COIN_CARD : 2 * COIN_CARD, 2)} ${t(locale, 'unit-sym-m')} / ${n(v, 2)} ${t(locale, 'unit-sym-m-per-s')} ≈ ${n(apply('mechanics.travel-time', slipped ? COIN_CARD : 2 * COIN_CARD, v), 2)} ${t(locale, 'unit-sym-s')}` });
   return out;
 }

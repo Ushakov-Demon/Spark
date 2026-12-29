@@ -1,11 +1,11 @@
 import type { MeasurementRecord } from '../../core/trace.js';
-import { groundDistance } from '../../domains/mechanics/formulas.js';
 import { NUMBER_LOCALE, type Locale, type LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
 import type { BoardLine } from '../../scenarios/lab-board.js';
 import { formatMeasured } from '../../scenarios/measuring.js';
 import type { BoardAt, StepText } from '../types.js';
 import { MAP_TEXT, scaleText, type MapCommand } from './bench.js';
+import { apply } from '../../domains/apply.js';
 
 
 export const text = (c: MapCommand): StepText => MAP_TEXT['lab.map'](c);
@@ -30,19 +30,19 @@ const cm = (x: number | null, l: Locale) => formatMeasured('length', x ?? 0, 0.0
 export function shown(c: MapCommand, recs: readonly MeasurementRecord[], locale: Locale): string {
   const r = recs[0];
   if (!r || r.value === null) return '';
-  return `${cm(r.value, locale)} → ${km(groundDistance(r.value, c.scale), c.scale, locale)}`;
+  return `${cm(r.value, locale)} → ${km(apply('mechanics.map-scale', r.value, c.scale), c.scale, locale)}`;
 }
 
 /** What the ruler showed, and how much ground it is. */
 export function say(c: MapCommand, recs: readonly MeasurementRecord[], locale: Locale): string {
   const r = recs[0];
   if (!r || r.value === null) return '';
-  return t(locale, 'map-scale-said', { onMap: cm(r.value, locale), ground: km(groundDistance(r.value, c.scale), c.scale, locale), mm: km(c.scale * 0.001, c.scale, locale), error: halfMillimetre(c.scale, locale) });
+  return t(locale, 'map-scale-said', { onMap: cm(r.value, locale), ground: km(apply('mechanics.map-scale', r.value, c.scale), c.scale, locale), mm: km(c.scale * 0.001, c.scale, locale), error: halfMillimetre(c.scale, locale) });
 }
 
 /** The board: for each map — the ruler's length and the ground's. */
 export function board(c: MapCommand, trace: readonly MeasurementRecord[], { index: i, locale }: BoardAt): BoardLine[] {
   const r = trace[0];
   if (!r || r.value === null) return [];
-  return [{ id: `mk:${i}`, title: t(locale, 'map-scale-board', { scale: scaleText(c.scale, locale) }), formula: 'L = l · N', numbers: `${cm(r.value, locale)} · ${new Intl.NumberFormat(NUMBER_LOCALE[locale]).format(c.scale)} ≈ ${km(groundDistance(r.value, c.scale), c.scale, locale)}` }];
+  return [{ id: `mk:${i}`, title: t(locale, 'map-scale-board', { scale: scaleText(c.scale, locale) }), formula: 'L = l · N', numbers: `${cm(r.value, locale)} · ${new Intl.NumberFormat(NUMBER_LOCALE[locale]).format(c.scale)} ≈ ${km(apply('mechanics.map-scale', r.value, c.scale), c.scale, locale)}` }];
 }

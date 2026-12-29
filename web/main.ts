@@ -92,6 +92,7 @@ import {
   type Recording,
   type ReplayStep,
   PRESET_ANSWERS,
+  answerWithFormulas,
   type PresetAnswer,
   fitChoices,
   isDrySample,
@@ -383,6 +384,7 @@ function beginStep(placed: { readonly state: SystemState; readonly warnings: rea
   pendingAdds = [];
   doneRecord = null;
   presetAnswer = null;
+  presetAnswerFormulas = [];
   fixes = labFixes(params);
   if (document.querySelector('#add summary')) buildAdd();
   acc = 0;
@@ -987,6 +989,9 @@ function goOnByItself() {
 }
 
 /** A ready-made experiment whose plan is done: answer its question from what happened (may re-run in the mind). */
+/** The formulas the answer applied (a theory the run is compared with): «Пояснити» tells about them too. */
+let presetAnswerFormulas: readonly string[] = [];
+
 function answerPreset() {
   const answerOf = preset ? PRESET_ANSWERS[preset.id] : undefined;
   if (!answerOf) return;
@@ -1000,7 +1005,8 @@ function answerPreset() {
   const asides = preset?.asides ?? [];
   const aside = asides.length ? asides[Math.floor(Math.random() * asides.length)] : undefined;
   window.setTimeout(() => {
-    const a = answerOf({ steps, simulation, readings });
+    const { answer: a, formulas } = answerWithFormulas(answerOf, { steps, simulation, readings });
+    presetAnswerFormulas = formulas;
     presetAside = aside;
     presetAnswer = a;
     render();
@@ -3837,7 +3843,7 @@ function explain() {
     // too, for a module that does not record all of its own yet; a test keeps it within the run's for the others.)
     // (The whole run's log at once, as for the readings: a line of the board may need those of earlier steps.)
     const applied = measuredFormulas([...history.map((h) => h.result.log), session.result().log].flat(), locale);
-    const ids = [...new Set([...applied.board, ...(preset?.formulas ?? []), ...applied.run])];
+    const ids = [...new Set([...applied.board, ...presetAnswerFormulas, ...(preset?.formulas ?? []), ...applied.run])];
     const formulas = ids.map((id) => LAB_KNOWLEDGE.formulas.find((f) => f.id === id)).filter((f): f is NonNullable<typeof f> => !!f);
     $('#report').innerHTML = renderHtml(
       buildMeasuredReport({
@@ -5054,6 +5060,7 @@ function resetExperiment() {
   planTotal = plan.length;
   prediction = null;
   presetAnswer = null;
+  presetAnswerFormulas = [];
   goOnReset();
   newSession();
   presetSetup();

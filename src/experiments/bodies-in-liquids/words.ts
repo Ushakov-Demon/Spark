@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -39,7 +40,7 @@ export function board(c: SinkCommand, trace: readonly MeasurementRecord[], { ind
   const cmT = (m: number) => `${Math.round(m * 100)} ${t(locale, 'unit-sym-cm')}`;
   out.push({ id: `st:${i}`, title: t(locale, 'bodies-in-liquids-board-title', { what }), formula: times.map((x) => `${cmT(x.inputs?.['mark'] ?? 0)} — ${formatMeasured('time', x.value, 0.01, locale)}`).join('; ') });
   const s = last.inputs?.['mark'] ?? 0;
-  const v = s / last.value!;
+  const v = apply('mechanics.speed', s, last.value!);
   out.push({ id: `${bubble ? 'bv' : 'kv'}:${i}`, title: t(locale, 'bodies-in-liquids-board-title-2', { what }), formula: 'v = l / t', numbers: `${n(s * 100)} ${t(locale, 'unit-sym-cm')} / ${formatMeasured('time', last.value, 0.01, locale)} ≈ ${v < 0.1 ? `${n(v * 100, 2)} ${t(locale, 'unit-sym-cm-per-s')}` : `${n(v, 2)} ${t(locale, 'unit-sym-m-per-s')}`}` });
   return out;
 }

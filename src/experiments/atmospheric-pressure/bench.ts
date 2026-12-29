@@ -6,7 +6,7 @@ import { SCALES, scaleReading } from '../../equipment/scales.js';
 import type { LocalizedText, Locale } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
-import { isothermalPressure, pressureForce, prismSide } from '../../domains/mechanics/formulas.js';
+import { apply } from '../../domains/apply.js';
 
 /**
  * Measuring the atmospheric pressure (grade 7, «вимірювання й визначення атмосферного тиску»): a 1 mL syringe, its
@@ -46,14 +46,14 @@ export const atmCommand: CommandHandler<AtmCommand> = {
     if (c.step === 'scale') return done({ kind: 'measurement', instrument: 'ruler', quantity: 'length', value: Math.round(l / RULER) * RULER, exact: l, entities: [], inputs: { volume: 1e-6, division: RULER } });
     if (c.step === 'barometer') return done({ kind: 'measurement', instrument: 'barometer', quantity: 'pressure', value: Math.round(c.air / BAROMETER_DIVISION) * BAROMETER_DIVISION, exact: c.air, entities: [], inputs: { division: BAROMETER_DIVISION } });
     const dyn = SCALES.dynamometer;
-    const S = prismSide(1e-6, l);
+    const S = apply('mechanics.prism-side', 1e-6, l);
     // The open syringe: air comes in after the plunger, the pressures alike on both sides (friction left out).
     if (c.step === 'open') return done({ kind: 'measurement', instrument: 'dynamometer', quantity: 'force', value: 0, exact: 0, entities: [], inputs: { pulled: MAX_PULL, sealed: 0, area: S } });
     if (!(c.pulled > 0 && c.pulled <= MAX_PULL)) return err(msg('atmospheric-pressure-atm-command-apply-2'));
     const V0 = ATM_DEAD.value;
     const V = c.pulled * 1e-6;
-    const inside = isothermalPressure(c.air, V0, V0 + V);
-    const F = pressureForce(c.air - inside, S);
+    const inside = apply('mechanics.isothermal-pressure', c.air, V0, V0 + V);
+    const F = apply('mechanics.pressure-force', c.air - inside, S);
     return done({ kind: 'measurement', instrument: 'dynamometer', quantity: 'force', value: scaleReading(dyn, F), exact: F, entities: [], inputs: { pulled: c.pulled, sealed: 1, area: S, inside, air: c.air } });
   },
 };

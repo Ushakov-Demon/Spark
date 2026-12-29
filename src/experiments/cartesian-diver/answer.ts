@@ -1,4 +1,3 @@
-import { density } from '../../domains/mechanics/formulas.js';
 import { sig } from '../../explain/format.js';
 import type { Locale } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -6,6 +5,7 @@ import { formatMeasured } from '../../scenarios/measuring.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 import { both } from '../../scenarios/preset-kit.js';
 import { COMPONENTS } from '../../components/index.js';
+import { apply } from '../../domains/apply.js';
 
 export const answer_cartesian_diver = (run: PresetRun): PresetAnswer => {
   const R = (run.readings ?? []).filter((x) => x.command.type === 'lab.diver' && x.record.value !== null);
@@ -15,7 +15,7 @@ export const answer_cartesian_diver = (run: PresetRun): PresetAnswer => {
     const r = x.record;
     const d = r.inputs?.['tube'] ?? 0.004;
     const dV = Math.PI * (d / 2) ** 2 * r.value!;
-    return { step: String(x.command['step']), press: r.inputs?.['press'] ?? 0, extra: r.inputs?.['extra'] ?? 0, h: r.value!, dV, rho: V - dV > 0 ? density(m, V - dV) : 0, sinks: r.inputs?.['sinks'] === 1 };
+    return { step: String(x.command['step']), press: r.inputs?.['press'] ?? 0, extra: r.inputs?.['extra'] ?? 0, h: r.value!, dV, rho: V - dV > 0 ? apply('mechanics.density', m, V - dV) : 0, sinks: r.inputs?.['sinks'] === 1 };
   });
   const water = R.find((x) => x.record.inputs?.['water'])?.record.inputs?.['water'] ?? COMPONENTS.water.phases.liquid!.density!.value;
   const hard = moves.find((x) => x.step === 'squeeze' && x.sinks);
@@ -24,7 +24,7 @@ export const answer_cartesian_diver = (run: PresetRun): PresetAnswer => {
   const kPa = (x: number, l: Locale) => `${sig(x / 1000, 2, l)} ${t(l, 'unit-sym-kPa')}`;
   const mm = (x: number, l: Locale) => `${Math.round(x * 1000)} ${t(l, 'unit-sym-mm')}`;
   const mL = (x: number, l: Locale, k = 2) => `${sig(x * 1e6, k, l)} ${t(l, 'unit-sym-mL')}`;
-  const rho0 = V ? density(m, V) : 0;
+  const rho0 = V ? apply('mechanics.density', m, V) : 0;
   const what = (x: (typeof moves)[number], l: Locale) => {
     const act = x.step === 'release' ? t(l, 'cartesian-diver-what-act') : x.press < 8000 ? (t(l, 'cartesian-diver-what-act-2') + kPa(x.press, l) + ')') : t(l, 'cartesian-diver-what-act-3') + kPa(x.press, l) + ')';
     return t(l, 'cartesian-diver-answer-what-5', { act, h: mm(x.h, l), dV: mL(x.dV, l), value: formatMeasured('mass', m, 0.00001, l), V: mL(V - x.dV, l, 3), rho: g(x.rho, l), value2: x.sinks ? (x.step === 'release' ? t(l, 'cartesian-diver-answer-what') : t(l, 'cartesian-diver-answer-what-2')) : x.step === 'release' ? t(l, 'cartesian-diver-answer-what-3') : t(l, 'cartesian-diver-answer-what-4') });

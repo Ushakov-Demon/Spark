@@ -6,8 +6,8 @@ import type { LocalizedText } from '../../knowledge/i18n.js';
 import { msg } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
 import { parsePlace, type Place } from '../../scenarios/place.js';
-import { barometricPressure } from '../../domains/mechanics/formulas.js';
 import { G } from '../../domains/mechanics/constants.js';
+import { apply } from '../../domains/apply.js';
 
 /**
  * Gravity holds the air (grade 7): a phone's barometer read on the ground floor of a block of flats in a town, then
@@ -20,7 +20,7 @@ import { G } from '../../domains/mechanics/constants.js';
  */
 
 /** The pressure at a height above the sea, Pa. */
-export const airPressure = (h: number): number => barometricPressure(h);
+export const airPressure = (h: number): number => apply('mechanics.barometric', h);
 
 /** Without a place: Kyiv, 179 m above the sea (Вікіпедія). */
 const KYIV: Place = { name: 'Київ', lat: 50.45, lon: 30.5233, elevation: 179, zone: 'Europe/Kyiv' };

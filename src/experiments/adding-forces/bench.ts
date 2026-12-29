@@ -3,12 +3,12 @@ import { err, ok } from '../../core/result.js';
 import type { MeasurementRecord } from '../../core/trace.js';
 import { cite, sv } from '../../components/sourced.js';
 import { G } from '../../domains/mechanics/constants.js';
-import { weight } from '../../domains/mechanics/formulas.js';
 import { SCALES } from '../../equipment/scales.js';
 import type { LocalizedText, Locale } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
 import { BENCH_WEIGHT, forceDivision } from '../../scenarios/bench-kit.js';
+import { apply } from '../../domains/apply.js';
 
 /**
  * Adding forces along one line (grade 7): one load — weights on a light ruler — held by one dynamometer,
@@ -43,7 +43,7 @@ export interface ForcesCommand {
   readonly again?: boolean;
 }
 
-export const forcesLoad = (mass: number = FORCES_MASS): { readonly weights: number; readonly ruler: number } => ({ weights: weight(mass, G), ruler: weight(FORCES_RULER.mass.value, G) });
+export const forcesLoad = (mass: number = FORCES_MASS): { readonly weights: number; readonly ruler: number } => ({ weights: apply('mechanics.weight', mass, G), ruler: apply('mechanics.weight', FORCES_RULER.mass.value, G) });
 
 /**
  * How two dynamometers share the load, the weights `at` metres from the left end. Moments about the right end give the

@@ -1,4 +1,5 @@
 import type { CommandHandler } from '../../core/commands.js';
+import { apply } from '../../domains/apply.js';
 import { err, ok } from '../../core/result.js';
 import type { MeasurementRecord } from '../../core/trace.js';
 import { cite, sv } from '../../components/sourced.js';
@@ -55,7 +56,7 @@ export const dynoCommand: CommandHandler<DynoCommand> = {
       case 'apple':
       case 'egg': {
         const m = c.step === 'apple' ? APPLE.value : EGG.value;
-        const F = m * G;
+        const F = apply('mechanics.weight', m, G);
         // Read on our own scale: the pointer's place in the scale's newtons.
         const read = pointerAt(F) / newtonLength();
         return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [{ kind: 'measurement', instrument: 'dynamometer-diy', quantity: 'force', value: Math.round(read / DYNO_DIVISION) * DYNO_DIVISION, exact: F, entities: [], inputs: { mass: m, g: G, pointer: pointerAt(F), division: DYNO_DIVISION } }] });

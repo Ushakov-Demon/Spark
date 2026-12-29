@@ -1,9 +1,9 @@
 import type { CommandHandler } from '../../core/commands.js';
 import { err, ok } from '../../core/result.js';
-import { gearDirection, gearTurns } from '../../domains/mechanics/formulas.js';
 import type { LocalizedText, Locale } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
 import { measured } from '../../scenarios/bench-kit.js';
+import { apply } from '../../domains/apply.js';
 
 /**
  * A gear train (grade 7, «зміни швидкості й напряму руху ведучої частини механізму, що містить зубчасту передачу»;
@@ -26,7 +26,7 @@ export const gearCommand: CommandHandler<GearCommand> = {
     if (c.step === 'count') return ok({ state, kind: 'measurement', externalEnergy: 0, trace: GEAR_SET.map((z, k) => measured('eye', 'ratio', z, z, { which: k, teeth: z })) });
     if (!(c.train.length >= 2 && c.train.length <= 4 && c.train.every((z) => (GEAR_SET as readonly number[]).includes(z)))) return err(msg('gear-train-command-apply'));
     if (!(c.turns > 0 && c.turns <= 10)) return err(msg('gear-train-command-apply-2'));
-    const out = { turns: gearTurns(c.turns, c.train[0]!, c.train[c.train.length - 1]!), sameDirection: gearDirection(c.train.length) === 1 };
+    const out = { turns: apply('mechanics.gear-ratio', c.turns, c.train[0]!, c.train[c.train.length - 1]!), sameDirection: apply('mechanics.gear-direction', c.train.length) === 1 };
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [measured('eye', 'turns', Math.round(out.turns / QUARTER) * QUARTER, out.turns, { driver: c.turns, first: c.train[0]!, last: c.train[c.train.length - 1]!, gears: c.train.length, same: out.sameDirection ? 1 : 0 })] });
   },
 };

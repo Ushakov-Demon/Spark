@@ -4,9 +4,9 @@ import type { MeasurementRecord } from '../../core/trace.js';
 import { msg, t } from '../../knowledge/messages.js';
 import { SYRINGE_LARGE, SYRINGE_SMALL } from '../../scenarios/bench-kit.js';
 import { G } from '../../domains/mechanics/constants.js';
-import { hydraulicForce } from '../../domains/mechanics/formulas.js';
 import { SCALES, scaleReading } from '../../equipment/scales.js';
 import type { LocalizedText, Locale } from '../../knowledge/i18n.js';
+import { apply } from '../../domains/apply.js';
 
 /**
  * A model of a hydraulic machine (grade 7, «Закон Паскаля. Гідравлічна машина»): two syringes, a narrow and a wide
@@ -41,7 +41,7 @@ export const pressCommand: CommandHandler<PressCommand> = {
     if (c.step === 'diameters') return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [ruler(d1, 1), ruler(d2, 2)] });
     if (!(Number.isInteger(c.weights) && c.weights >= 1 && c.weights <= 8)) return err(msg('hydraulic-press-command-apply'));
     const F2 = c.weights * WEIGHT * G;
-    const F1 = hydraulicForce(F2, area(d2), area(d1));
+    const F1 = apply('mechanics.hydraulic', F2, area(d2), area(d1));
     if (c.step === 'lift') {
       const dyn = SCALES.dynamometer;
       const record: MeasurementRecord = { kind: 'measurement', instrument: 'dynamometer', quantity: 'force', value: scaleReading(dyn, F1), exact: F1, entities: [], inputs: { weights: c.weights, load: F2, g: G } };

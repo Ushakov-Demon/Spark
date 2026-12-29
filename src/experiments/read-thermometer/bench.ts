@@ -4,11 +4,10 @@ import type { CommandHandler } from '../../core/commands.js';
 import { err, ok } from '../../core/result.js';
 import type { MeasurementRecord } from '../../core/trace.js';
 import { celsius, heatCapacity, kilograms, meters, seconds, specificHeat, squareMeters, thermalConductivity, ZERO_CELSIUS_IN_KELVIN } from '../../core/units.js';
-import { scaleDivision } from '../../domains/mechanics/formulas.js';
-import { conductionConductance, convectionConductance, heatCapacityOf, newtonCooling, seriesConductance, timeConstant } from '../../domains/thermal/formulas.js';
 import { CONVECTION } from '../../domains/thermal/materials.js';
 import { msg } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
+import { apply } from '../../domains/apply.js';
 
 /**
  * Reading a thermometer (grade 7, the introduction: «вимірювання … температури»). A thermometer shows its own
@@ -38,7 +37,7 @@ export type ThermometerCommand =
   | { readonly type: 'lab.thermometer'; readonly step: 'dip'; readonly room: number; readonly water: number; readonly t: number; readonly stir?: boolean };
 
 /** The division: two numbered marks and the divisions between them, c = (a − b)/n. */
-export const division = (): number => scaleDivision(SCALE_NUMBERED, 0, SCALE_MARKS_BETWEEN);
+export const division = (): number => apply('mechanics.scale-division', SCALE_NUMBERED, 0, SCALE_MARKS_BETWEEN);
 
 /** The bulb's time constant τ = C/G in still or stirred water, s; with its parts for the answer. */
 export function bulb(stir = false) {
@@ -51,13 +50,13 @@ export function bulb(stir = false) {
   const inside = Math.PI * ((d - 2 * w) / 2) ** 2 * (L - w);
   const shell = Math.PI * (d / 2) ** 2 * L - inside;
   const area = squareMeters(Math.PI * d * L + Math.PI * (d / 2) ** 2);
-  const C = heatCapacity(heatCapacityOf(kilograms(inside * alcohol.density!.value), specificHeat(alcohol.specificHeat!.value)) + heatCapacityOf(kilograms(shell * glass.density!.value), specificHeat(glass.specificHeat!.value)));
-  const G = seriesConductance(conductionConductance(thermalConductivity(glass.conductivity!.value), area, meters(w)), convectionConductance((stir ? CONVECTION.stirredWater : CONVECTION.stillWater).value, area));
-  return { C, G, tau: timeConstant(C, G) as number };
+  const C = heatCapacity(apply('thermal.heat-capacity', kilograms(inside * alcohol.density!.value), specificHeat(alcohol.specificHeat!.value)) + apply('thermal.heat-capacity', kilograms(shell * glass.density!.value), specificHeat(glass.specificHeat!.value)));
+  const G = apply('thermal.series-conductance', apply('thermal.conduction-conductance', thermalConductivity(glass.conductivity!.value), area, meters(w)), apply('thermal.convection-conductance', (stir ? CONVECTION.stirredWater : CONVECTION.stillWater).value, area));
+  return { C, G, tau: apply('thermal.time-constant', C, G) as number };
 }
 
 /** What the bulb is at, °C, `t` s after going from the room into the water. */
-export const bulbAt = (room: number, water: number, t: number, stir = false): number => newtonCooling(celsius(room), celsius(water), seconds(bulb(stir).tau), seconds(t)) - ZERO_CELSIUS_IN_KELVIN;
+export const bulbAt = (room: number, water: number, t: number, stir = false): number => apply('thermal.newton-cooling', celsius(room), celsius(water), seconds(bulb(stir).tau), seconds(t)) - ZERO_CELSIUS_IN_KELVIN;
 
 export const thermometerCommand: CommandHandler<ThermometerCommand> = {
   type: 'lab.thermometer',

@@ -6,7 +6,7 @@ import type { BoardLine } from '../../scenarios/lab-board.js';
 import { formatMeasured } from '../../scenarios/measuring.js';
 import type { BoardAt, StepText } from '../types.js';
 import { clockText, equalShadowsNoon, GNOMON_HEIGHT, GNOMON_TEXT, type GnomonCommand, latitudeFrom, sunOf } from './bench.js';
-import { shadowAltitude } from '../../domains/mechanics/formulas.js';
+import { apply } from '../../domains/apply.js';
 
 
 export const text = (c: GnomonCommand): StepText => GNOMON_TEXT['lab.gnomon'](c);
@@ -41,7 +41,7 @@ export function board(c: GnomonCommand, trace: readonly MeasurementRecord[], { i
     out.push({ id: `gn:${i}`, title: t(locale, 'solar-noon-board-title-2', { length: n(p0.length, 3), m }), formula: 't₀ = (t₁ + t₂) / 2', numbers: `(${clockText(p0.t1)} + ${clockText(p0.t2)}) / 2 ≈ ${clockText((p0.t1 + p0.t2) / 2)}${found.pairs.length > 1 ? (t(locale, 'solar-noon-board-numbers', { pairs: String(found.pairs.length), noon: clockText(found.noon) })) : ''}` });
   }
   const L = Math.min(...shadows.map((x) => x.length));
-  const h = shadowAltitude(GNOMON_HEIGHT, L);
+  const h = apply('mechanics.shadow-altitude', GNOMON_HEIGHT, L);
   const zone = recs[0]?.inputs?.['zone'] ?? 2;
   const south = recs[0]?.inputs?.['south'] === 1;
   const d = sunOf(found?.noon ?? 720, zone).decl;

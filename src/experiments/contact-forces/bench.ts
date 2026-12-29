@@ -4,7 +4,6 @@ import type { MeasurementRecord } from '../../core/trace.js';
 import { cite, sv } from '../../components/sourced.js';
 import { barMagnetPullOnBall, CARBON_STEEL_MU } from '../../domains/electrical/magnet.js';
 import { G } from '../../domains/mechanics/constants.js';
-import { slidingFriction, weight } from '../../domains/mechanics/formulas.js';
 import { SCALES, scaleReading } from '../../equipment/scales.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
@@ -14,6 +13,7 @@ import { BAR_MAGNET, blockMass, forceDivision, measured, NEODYMIUM_REMANENCE, PA
 import { formatMeasured } from '../../scenarios/measuring.js';
 import { mgInstrument } from '../mass-gravity/bench.js';
 import { gapText, type TouchMagnet } from './shared.js';
+import { apply } from '../../domains/apply.js';
 
 /**
  * Contact and non-contact forces (grade 7; «контактних і безконтактних сил»), each one measured. A bar magnet stands
@@ -77,21 +77,21 @@ export const touchCommand: CommandHandler<TouchCommand> = {
     if (c.case === 'comb') {
       const bit = PAPER_AREAL.value * PAPER_BIT.value ** 2;
       const pile = toDivision(bit * BITS_WEIGHED);
-      return done(measured('lab-balance', 'mass', pile, bit * BITS_WEIGHED, { ...flags(true, false), count: BITS_WEIGHED, bit: pile / BITS_WEIGHED, bitWeight: weight(pile / BITS_WEIGHED, G), division, g: G }));
+      return done(measured('lab-balance', 'mass', pile, bit * BITS_WEIGHED, { ...flags(true, false), count: BITS_WEIGHED, bit: pile / BITS_WEIGHED, bitWeight: apply('mechanics.weight', pile / BITS_WEIGHED, G), division, g: G }));
     }
     const dyn = SCALES.dynamometer;
     if (c.case === 'table') {
-      const F = slidingFriction(WOOD_ON_WOOD.value, weight(blockMass(), G));
+      const F = apply('mechanics.friction', WOOD_ON_WOOD.value, apply('mechanics.weight', blockMass(), G));
       return done(measured('dynamometer', 'force', scaleReading(dyn, F), F, { ...flags(true, true), division: dyn.spec.resolution.value }));
     }
     // Hung, the block feels no friction: only the thread's slight pull back, below what the dynamometer shows.
     if (c.case === 'lifted') {
-      const back = (weight(blockMass(), G) * HANG_ASIDE) / HANG_LENGTH;
+      const back = (apply('mechanics.weight', blockMass(), G) * HANG_ASIDE) / HANG_LENGTH;
       return done(measured('dynamometer', 'force', scaleReading(dyn, back), 0, { ...flags(false, false), division: dyn.spec.resolution.value }));
     }
     const mass = c.mass ?? TOUCH_MASS;
     if (!(mass > 0 && Number.isFinite(mass))) return err(msg('contact-forces-bad-mass'));
-    const F = weight(mass, G);
+    const F = apply('mechanics.weight', mass, G);
     const d = forceDivision(F);
     return done(measured(mgInstrument(F), 'force', Math.round(F / d) * d, F, { ...flags(true, false), mass, g: G, division: d }));
   },

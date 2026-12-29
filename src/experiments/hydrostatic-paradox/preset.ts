@@ -17,7 +17,7 @@ export const preset_hydrostatic_paradox: Preset = varied(
     choicesAt: 'end',
     answerOnBoard: ['vF:'],
     asides: [msg('hydrostatic-paradox-aside-pascal-barrel')],
-    formulas: ['mechanics.bottom-force', 'mechanics.hydrostatic-pressure'],
+    formulas: ['mechanics.bottom-force', 'mechanics.hydrostatic-pressure', 'mechanics.density-mass', 'mechanics.weight'],
     programs: [{ program: 'ua-nus-2023-holovko', grade: 7, topic: 'Тема 3. Тиск твердих тіл, рідин і газів', match: 'same', quote: 'Тиск рідин і газів. Закон Паскаля. Гідростатичний тиск.' }],
     expect: 'reached',
   },

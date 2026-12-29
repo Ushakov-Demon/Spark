@@ -2,14 +2,13 @@ import type { CommandHandler } from '../../core/commands.js';
 import { err, ok } from '../../core/result.js';
 import { COMPONENTS, molarMassOfComponent } from '../../components/index.js';
 import { G, STANDARD_ATMOSPHERE } from '../../domains/mechanics/constants.js';
-import { liftingForce } from '../../domains/mechanics/formulas.js';
 import { GAS_CONSTANT } from '../../domains/thermal/evaporation.js';
-import { idealGasDensity } from '../../domains/thermal/formulas.js';
 import { SCALES } from '../../equipment/scales.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { localized, msg } from '../../knowledge/messages.js';
 import { measured } from '../../scenarios/bench-kit.js';
 import { sizeText } from './shared.js';
+import { apply } from '../../domains/apply.js';
 export { sizeText, massText } from './shared.js';
 
 /**
@@ -39,7 +38,7 @@ const read = (x: number, d: number) => Math.round(x / d) * d;
 export const gasDensity = (gas: LiftGas, hotC: number): number => {
   const c = gas === 'helium' ? COMPONENTS.helium : gas === 'hydrogen' ? COMPONENTS.hydrogen : COMPONENTS.air;
   const T = gas === 'hot-air' ? hotC + 273.15 : AIR_T;
-  return idealGasDensity(STANDARD_ATMOSPHERE.value, molarMassOfComponent(c)!, T, GAS_CONSTANT.value);
+  return apply('thermal.gas-density', STANDARD_ATMOSPHERE.value, molarMassOfComponent(c)!, T, GAS_CONSTANT.value);
 };
 export const airDensity = (): number => gasDensity('air', 20);
 export const ballVolume = (d: number): number => (Math.PI / 6) * d ** 3;
@@ -61,7 +60,7 @@ export const liftCommand: CommandHandler<LiftCommand> = {
     const V = ballVolume(c.diameter);
     const rhoAir = airDensity();
     const rhoGas = gasDensity(c.gas, c.hot);
-    const F = liftingForce(rhoAir, rhoGas, G, V, c.shell);
+    const F = apply('mechanics.lifting-force', rhoAir, rhoGas, G, V, c.shell);
     // A small force — the balance under the weight, read as a change of mass; a big one — the force gauge on the tether.
     const onBalance = Math.abs(F / G) <= SCALES['lab-balance'].spec.capacity.value;
     const division = onBalance ? SCALES['lab-balance'].spec.resolution.value * G : gaugeDivision(F);

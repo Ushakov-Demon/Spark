@@ -1,8 +1,8 @@
 import { cite, sv } from '../../components/sourced.js';
+import { apply } from '../../domains/apply.js';
 import type { CommandHandler } from '../../core/commands.js';
 import { err, ok } from '../../core/result.js';
 import type { MeasurementRecord } from '../../core/trace.js';
-import { averageSpeed } from '../../domains/mechanics/formulas.js';
 import { sig } from '../../explain/format.js';
 import { msg, t } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
@@ -51,7 +51,7 @@ export const plantCommand: CommandHandler<PlantCommand> = {
     const frames = Math.round(TRAP_CLOSE.value * c.fps);
     if (frames < 1) return err(msg('plant-motion-too-slow-camera', { t: (l) => `${sig(TRAP_CLOSE.value, 2, l)} ${t(l, 'unit-sym-s')}`, fps: (l) => sig(c.fps, 3, l) }));
     const time = frames / c.fps;
-    const record: MeasurementRecord = { kind: 'measurement', instrument: 'camera', quantity: 'time', value: time, exact: TRAP_CLOSE.value, entities: [], inputs: { frames, fps: c.fps, division: 1 / c.fps, path: TRAP_EDGE_PATH.value, v: averageSpeed(TRAP_EDGE_PATH.value, time) } };
+    const record: MeasurementRecord = { kind: 'measurement', instrument: 'camera', quantity: 'time', value: time, exact: TRAP_CLOSE.value, entities: [], inputs: { frames, fps: c.fps, division: 1 / c.fps, path: TRAP_EDGE_PATH.value, v: apply('mechanics.average-speed', TRAP_EDGE_PATH.value, time) } };
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [record] });
   },
 };

@@ -3,13 +3,13 @@ import { err, ok } from '../../core/result.js';
 import type { MeasurementRecord } from '../../core/trace.js';
 import { cite, sv } from '../../components/sourced.js';
 import { G } from '../../domains/mechanics/constants.js';
-import { moment, slidingFriction, weight } from '../../domains/mechanics/formulas.js';
 import { msg, t } from '../../knowledge/messages.js';
 import { WOOD_ON_WOOD } from '../../scenarios/bench-kit.js';
 import { SCALES, scaleReading } from '../../equipment/scales.js';
 import type { LocalizedText, Locale } from '../../knowledge/i18n.js';
 import type { SourcedValue } from '../../knowledge/types.js';
 import { SLOPE_WEIGHTS, slopeLoad } from './shared.js';
+import { apply } from '../../domains/apply.js';
 export { SLOPE_WEIGHTS, slopeLoad } from './shared.js';
 
 /**
@@ -38,8 +38,8 @@ export const leverCommand: CommandHandler<LeverCommand> = {
   apply(state, c) {
     if (!onLever(c.left.at) || !onLever(c.right.at)) return err(msg('lever-moments-command-apply'));
     if (!(Number.isInteger(c.left.weights) && c.left.weights >= 1 && c.left.weights <= 4)) return err(msg('lever-moments-command-apply-2'));
-    const F1 = weight(c.left.weights * LEVER_WEIGHT, G);
-    const M1 = moment(F1, c.left.at);
+    const F1 = apply('mechanics.weight', c.left.weights * LEVER_WEIGHT, G);
+    const M1 = apply('mechanics.moment', F1, c.left.at);
     if ('dynamometer' in c.right) {
       // The force that balances: F₂ = M₁ / l₂ — the dynamometer shows it to its division.
       const F2 = M1 / c.right.at;
@@ -47,8 +47,8 @@ export const leverCommand: CommandHandler<LeverCommand> = {
       return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [{ kind: 'measurement', instrument: 'dynamometer', quantity: 'force', value: scaleReading(dyn, F2), exact: F2, entities: [], inputs: { F1, l1: c.left.at, l2: c.right.at, balanced: 1 } } satisfies MeasurementRecord] });
     }
     // Weights on both sides: it balances or tips to the side with the larger moment.
-    const F2 = weight(c.right.weights * LEVER_WEIGHT, G);
-    const M2 = moment(F2, c.right.at);
+    const F2 = apply('mechanics.weight', c.right.weights * LEVER_WEIGHT, G);
+    const M2 = apply('mechanics.moment', F2, c.right.at);
     const tip = Math.abs(M1 - M2) < 1e-9 ? 0 : M1 > M2 ? -1 : 1;
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [{ kind: 'measurement', instrument: 'lever', quantity: 'force', value: F2, exact: F2, entities: [], inputs: { F1, l1: c.left.at, l2: c.right.at, balanced: tip === 0 ? 1 : 0, tip } } satisfies MeasurementRecord] });
   },
@@ -74,11 +74,11 @@ export const slopeCommand: CommandHandler<SlopeCommand> = {
   apply(state, c) {
     const l = SLOPE_LENGTH.value;
     if (!(c.height > 0 && c.height < l)) return err(msg('lever-moments-slope-command-apply'));
-    const P = weight(slopeLoad(c.weights), G);
+    const P = apply('mechanics.weight', slopeLoad(c.weights), G);
     const sin = c.height / l;
     const cos = Math.sqrt(1 - sin * sin);
     // Along the board: the share of gravity pulling down the slope, and friction against the normal force P·cos α.
-    const F = P * sin + slidingFriction(WOOD_ON_WOOD.value, P * cos);
+    const F = P * sin + apply('mechanics.friction', WOOD_ON_WOOD.value, P * cos);
     const dyn = SCALES.dynamometer;
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [{ kind: 'measurement', instrument: 'dynamometer', quantity: 'force', value: scaleReading(dyn, F), exact: F, entities: [], inputs: { h: c.height, l, P, mu: WOOD_ON_WOOD.value, weights: c.weights ?? SLOPE_WEIGHTS } } satisfies MeasurementRecord] });
   },

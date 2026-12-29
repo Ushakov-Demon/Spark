@@ -2,12 +2,12 @@ import { cite, sv } from '../../components/sourced.js';
 import type { CommandHandler } from '../../core/commands.js';
 import { err, ok } from '../../core/result.js';
 import type { MeasurementRecord } from '../../core/trace.js';
-import { isotropicIntensity, pointIlluminance } from '../../domains/optics/formulas.js';
 import type { LampKind } from '../../equipment/lamps.js';
 import { msg } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
 import { lengthText } from './words.js';
 import { lampFlux } from './shared.js';
+import { apply } from '../../domains/apply.js';
 export { lampFlux } from './shared.js';
 
 /**
@@ -30,7 +30,7 @@ export type LuxmeterCommand = { readonly type: 'lab.luxmeter'; readonly lamp: La
 export const meterDivision = (E: number): number => (E > 0 ? 10 ** (Math.floor(Math.log10(E)) - (METER_FIGURES - 1)) : 1);
 
 /** What falls on the meter, lx. */
-export const illuminanceAt = (flux: number, r: number, tilt = 0): number => pointIlluminance(isotropicIntensity(flux), r, (tilt * Math.PI) / 180);
+export const illuminanceAt = (flux: number, r: number, tilt = 0): number => apply('optics.point-illuminance', apply('optics.isotropic-intensity', flux), r, (tilt * Math.PI) / 180);
 
 export const luxmeterCommand: CommandHandler<LuxmeterCommand> = {
   type: 'lab.luxmeter',
@@ -43,7 +43,7 @@ export const luxmeterCommand: CommandHandler<LuxmeterCommand> = {
     if (!(tilt >= 0 && tilt < 90)) return err(msg('light-meter-bad-tilt'));
     const E = illuminanceAt(flux, c.r, tilt);
     const d = meterDivision(E);
-    const record: MeasurementRecord = { kind: 'measurement', instrument: 'luxmeter', quantity: 'illuminance', value: Math.round(E / d) * d, exact: E, entities: [], inputs: { division: d, flux, power: c.power, r: c.r, tilt, I: isotropicIntensity(flux) } };
+    const record: MeasurementRecord = { kind: 'measurement', instrument: 'luxmeter', quantity: 'illuminance', value: Math.round(E / d) * d, exact: E, entities: [], inputs: { division: d, flux, power: c.power, r: c.r, tilt, I: apply('optics.isotropic-intensity', flux) } };
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [record] });
   },
 };

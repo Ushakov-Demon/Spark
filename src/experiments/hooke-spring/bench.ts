@@ -2,10 +2,10 @@ import type { CommandHandler } from '../../core/commands.js';
 import { err, ok } from '../../core/result.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { G } from '../../domains/mechanics/constants.js';
-import { weight } from '../../domains/mechanics/formulas.js';
 import { msg, t } from '../../knowledge/messages.js';
 import { massText } from './shared.js';
 import { BENCH_SPRING_K, BENCH_SPRING_L0, BENCH_SPRING_LONGEST, BENCH_WEIGHT, measured, ruler, RULER_DIVISION, SPRING_SET } from '../../scenarios/bench-kit.js';
+import { apply } from '../../domains/apply.js';
 
 /** Hooke's law (grade 7): a spring on a stand with slotted weights and a ruler. */
 
@@ -27,7 +27,7 @@ export const stretchCommand: CommandHandler<StretchCommand> = {
     if (!SPRING_SET.includes(k)) return err(msg('hooke-spring-stretch-command-apply-2'));
     const mass = c.mass ?? BENCH_WEIGHT.value;
     if (!(mass > 0)) return err(msg('hooke-spring-bad-mass'));
-    const F = weight(c.weights * mass, G);
+    const F = apply('mechanics.weight', c.weights * mass, G);
     const x = F / k;
     const l = BENCH_SPRING_L0 + x;
     if (l > BENCH_SPRING_LONGEST.value + 1e-9) return err(msg('hooke-spring-too-long'));

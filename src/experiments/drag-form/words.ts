@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import { tr, type Locale, type LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t as tl } from '../../knowledge/messages.js';
@@ -38,7 +39,7 @@ export function board(c: DragCommand, trace: readonly MeasurementRecord[], { ind
   const air = c.medium === 'air';
   const t = formatMeasured('time', r.value, 0.01, locale);
   out.push({ id: `dt:${i}`, title: tl(locale, 'drag-form-board-title-3', { shape, frames: framesText(frames, locale), value: air ? tl(locale, 'drag-form-board-title') : tl(locale, 'drag-form-board-title-2') }), formula: `t = ${frames} / ${fps} ${tl(locale, 'unit-sym-s')} ≈ ${t}` });
-  out.push({ id: `dv:${i}`, title: tl(locale, 'drag-form-board-title-4'), formula: 'v = s / t', numbers: `${n(track, 2)} ${tl(locale, 'unit-sym-m')} / ${t} ≈ ${n(track / r.value!, 2)} ${tl(locale, 'unit-sym-m-per-s')}` });
+  out.push({ id: `dv:${i}`, title: tl(locale, 'drag-form-board-title-4'), formula: 'v = s / t', numbers: `${n(track, 2)} ${tl(locale, 'unit-sym-m')} / ${t} ≈ ${n(apply('mechanics.speed', track, r.value!), 2)} ${tl(locale, 'unit-sym-m-per-s')}` });
   if (c.shape === 'ball' && !air) {
     const { volume } = dragBody('ball');
     const rho = r.inputs?.['rho'] ?? COMPONENTS.water.phases.liquid!.density!.value;

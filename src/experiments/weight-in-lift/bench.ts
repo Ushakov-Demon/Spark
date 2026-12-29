@@ -1,4 +1,5 @@
 import type { CommandHandler } from '../../core/commands.js';
+import { apply } from '../../domains/apply.js';
 import { ok } from '../../core/result.js';
 import type { MeasurementRecord } from '../../core/trace.js';
 import { cite, sv } from '../../components/sourced.js';
@@ -41,8 +42,8 @@ export const liftCommand: CommandHandler<LiftCommand> = {
   apply(state, c) {
     const m = LIFT_WEIGHTS * BENCH_WEIGHT.value;
     const a = liftAcceleration(c.phase);
-    // The spring holds the load and gives it its acceleration: F = m·(g + a).
-    const F = Math.max(0, m * (G + a));
+    // The spring holds the load and gives it its acceleration: its weight is m·(g + a).
+    const F = Math.max(0, apply('mechanics.weight', m, G + a));
     const record: MeasurementRecord = { kind: 'measurement', instrument: 'dynamometer', quantity: 'force', value: scaleReading(SCALES.dynamometer, F), exact: F, entities: [], inputs: { a, mass: m } };
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [record] });
   },

@@ -1,4 +1,5 @@
 import type { CommandHandler } from '../../core/commands.js';
+import { apply } from '../../domains/apply.js';
 import { err, ok } from '../../core/result.js';
 import type { MeasurementRecord } from '../../core/trace.js';
 import { cite, sv } from '../../components/sourced.js';
@@ -40,8 +41,8 @@ export function coinShift(pull: CoinPull): { shift: number; slipped: boolean; ti
   const a = COIN_FRICTION.value * G;
   const l = COIN_CARD;
   // Smoothly drawn, or too slow to slip: the coin rides on the card all the way (the card is pulled 15 cm).
-  if (pull === 'slow' || v * v <= a * l) return { shift: 2 * l, slipped: false, time: (2 * l) / v };
-  const t = l / v;
+  if (pull === 'slow' || v * v <= a * l) return { shift: 2 * l, slipped: false, time: apply('mechanics.travel-time', 2 * l, v) };
+  const t = apply('mechanics.travel-time', l, v);
   return { shift: (a * t * t) / 2, slipped: true, time: t };
 }
 

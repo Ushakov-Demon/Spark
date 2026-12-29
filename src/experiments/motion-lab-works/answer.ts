@@ -1,4 +1,5 @@
 import { msg, t as tl } from '../../knowledge/messages.js';
+import { apply } from '../../domains/apply.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 import { both, times } from '../../scenarios/preset-kit.js';
 import { G } from '../../domains/mechanics/constants.js';
@@ -61,7 +62,7 @@ export const answer_pendulum = (run: PresetRun): PresetAnswer => {
     say: msg('motion-lab-works-answer-pendulum-say'),
     text: both((l) =>
       ok
-          ? tl(l, 'motion-lab-works-answer-pendulum-text', { T: sT(base!.T, l), T2: sT(wide!.T, l), T3: sT(heavy!.T, l), T4: sT(short!.T, l), value: sT(2 * Math.PI * Math.sqrt(base!.L / G), l), L: pendulumLength(base!.L, l), a1: pendulumLength(base!.A, l), a2: pendulumLength(wide!.A, l), m2: massText(heavy!.m, l), short: pendulumLength(short!.L, l) })
+          ? tl(l, 'motion-lab-works-answer-pendulum-text', { T: sT(base!.T, l), T2: sT(wide!.T, l), T3: sT(heavy!.T, l), T4: sT(short!.T, l), value: sT(apply('mechanics.pendulum', base!.L, G), l), L: pendulumLength(base!.L, l), a1: pendulumLength(base!.A, l), a2: pendulumLength(wide!.A, l), m2: massText(heavy!.m, l), short: pendulumLength(short!.L, l) })
           : tl(l, 'motion-lab-works-answer-pendulum-text-2'),
     ),
   };

@@ -1,4 +1,5 @@
 import type { CommandHandler } from '../core/commands.js';
+import { apply } from '../domains/apply.js';
 import { err, ok } from '../core/result.js';
 import type { MeasurementRecord } from '../core/trace.js';
 import { ZERO_CELSIUS_IN_KELVIN } from '../core/units.js';
@@ -27,7 +28,7 @@ export const MULTIMETER = {
 /** Copper's temperature coefficient of resistance, 1/K (the component's data). */
 const alpha = () => COMPONENTS.copper.electrical?.temperatureCoefficient?.value ?? 0;
 /** The coil's resistance at t °C. */
-export const coilResistance = (t: number): number => COIL_R20.value * (1 + alpha() * (t - 20));
+export const coilResistance = (t: number): number => apply('electrical.resistance-temperature', COIL_R20.value, alpha(), t - 20);
 
 /** Read the coil's resistance on the multimeter (the water's temperature on the thermometer beside it). */
 export interface OhmCommand {

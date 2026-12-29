@@ -1,9 +1,9 @@
-import { riseHeight } from '../../domains/mechanics/formulas.js';
 import { sig } from '../../explain/format.js';
 import type { Locale } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 import { both, stepLine, STEPS_END } from '../../scenarios/preset-kit.js';
+import { apply } from '../../domains/apply.js';
 
 export const answer_fountain_model = (run: PresetRun): PresetAnswer => {
   const R = (run.readings ?? []).filter((x) => x.command.type === 'lab.fountain' && x.record.value !== null);
@@ -26,7 +26,7 @@ export const answer_fountain_model = (run: PresetRun): PresetAnswer => {
       const list = jets.map((x) => t(l, 'fountain-model-text-list', { head: String(cm(x.head)), jet: String(cm(x.jet)) })).map(stepLine).join(';') + STEPS_END;
       const lost = jets.map((x) => `${cm(x.head - x.jet)} ${u(l)}`).join(', ');
       const tail = last
-        ? t(l, 'fountain-model-text-tail', { head: String(cm(last.head)), ideal: ms(last.ideal, l), speed: ms(last.speed, l), speed2: sig(riseHeight(last.speed, last.g) * 100, 3, l), loss: sig(last.loss * 100, 2, l), re: String(Math.round(last.re)) })
+        ? t(l, 'fountain-model-text-tail', { head: String(cm(last.head)), ideal: ms(last.ideal, l), speed: ms(last.speed, l), speed2: sig(apply('mechanics.rise-height', last.speed, last.g) * 100, 3, l), loss: sig(last.loss * 100, 2, l), re: String(Math.round(last.re)) })
         : '';
       const head = t(l, 'fountain-model-text-head-2', { list, lost, value: below ? t(l, 'fountain-model-text-head') : '' });
       return `${head}${tail}${t(l, 'fountain-model-answer-text')}`;

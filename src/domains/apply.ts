@@ -14,8 +14,8 @@ export type FormulaId = keyof typeof COMPUTE;
  * Apply a domain formula by its id and record it in the run: an experiment calls `apply('mechanics.pressure', P, S)`
  * instead of `pressure(P, S)`, and «Пояснити» and the notebook sheet take the laws from what was applied.
  */
-export function apply<K extends FormulaId>(id: K, ...args: Parameters<(typeof COMPUTE)[K]>): number {
+export function apply<K extends FormulaId>(id: K, ...args: Parameters<(typeof COMPUTE)[K]>): ReturnType<(typeof COMPUTE)[K]> {
   const output = (COMPUTE[id] as (...a: unknown[]) => number)(...args);
   noteFormula({ kind: 'formula', formula: id, entities: [], args, output });
-  return output;
+  return output as ReturnType<(typeof COMPUTE)[K]>;
 }
