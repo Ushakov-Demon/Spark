@@ -6,6 +6,7 @@ import type { BoardLine } from '../../scenarios/lab-board.js';
 import { formatMeasured } from '../../scenarios/measuring.js';
 import type { BoardAt, StepText } from '../types.js';
 import { WINCH_TEXT, type WinchCommand } from './bench.js';
+import { woundLength, woundTurns } from '../../domains/mechanics/formulas.js';
 
 
 export const text = (c: WinchCommand): StepText => WINCH_TEXT['lab.winch'](c);
@@ -38,10 +39,10 @@ export function board(c: WinchCommand, trace: readonly MeasurementRecord[], { in
   const cm = (x: number) => `${n(x * 100, 3)} ${t(locale, 'unit-sym-cm')}`;
   if (c.mode === 'lower') {
     out.push({ id: `wm:${i}`, title: t(locale, 'windlass-board-title', { what, amount: cm(amount) }), formula: `n = ${formatMeasured('turns', r.value, 0.25, locale)}` });
-    out.push({ id: `wc:${i}`, title: t(locale, 'windlass-board-title-2'), formula: 'n = l / (π·d)', numbers: `${cm(amount)} / (3,14 · ${cm(d)}) ≈ ${n(amount / (Math.PI * d), 3)}`.replace('3,14', t(locale, 'windlass-board-numbers')) });
+    out.push({ id: `wc:${i}`, title: t(locale, 'windlass-board-title-2'), formula: 'n = l / (π·d)', numbers: `${cm(amount)} / (3,14 · ${cm(d)}) ≈ ${n(woundTurns(d, amount), 3)}`.replace('3,14', t(locale, 'windlass-board-numbers')) });
   } else {
     out.push({ id: `wm:${i}`, title: t(locale, 'windlass-board-title-3', { what, amount: String(amount) }), formula: `h = ${cm(r.value!)}` });
-    out.push({ id: `wc:${i}`, title: t(locale, 'windlass-board-title-2'), formula: 'l = π·d·n', numbers: `3,14 · ${cm(d)} · ${amount} ≈ ${cm(Math.PI * d * amount)}`.replace('3,14', t(locale, 'windlass-board-numbers')) });
+    out.push({ id: `wc:${i}`, title: t(locale, 'windlass-board-title-2'), formula: 'l = π·d·n', numbers: `3,14 · ${cm(d)} · ${amount} ≈ ${cm(woundLength(d, amount))}`.replace('3,14', t(locale, 'windlass-board-numbers')) });
   }
   return out;
 }

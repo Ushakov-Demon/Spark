@@ -10,3 +10,10 @@ formula-mechanics-density-explanation-school = The mass comes from the scales, t
 law-density = Density
 law-density-statement-novice = Density tells how much a piece of a substance of a certain size weighs. An iron cube is heavier than a wooden one of the same size — iron is denser.
 law-density-statement-school = Density is the mass of a substance per unit volume: ρ = m/V, in kg/m³ or g/cm³; 1 g/cm³ = 1000 kg/m³ (the density of water).
+
+formula-mechanics-density-mass = Mass from the density and the volume
+formula-mechanics-density-mass-rho-name = the substance’s density
+formula-mechanics-density-mass-v-name = the volume
+formula-mechanics-density-mass-m-name = the mass
+formula-mechanics-density-mass-explanation-novice = A litre of water weighs a kilogram, a litre of oil less: the mass depends both on the volume and on what is poured.
+formula-mechanics-density-mass-explanation-school = From the definition of density ρ = m/V, m = ρ·V: the same volume of different substances has different masses.

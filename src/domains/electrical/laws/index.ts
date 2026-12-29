@@ -12,13 +12,17 @@ import law_jouleLenz from './joule-lenz/law.js';
 import formula_jouleLenz_joulePower from './joule-lenz/joule-power.js';
 import law_ohm from './ohm/law.js';
 import formula_ohm_cellCurrent from './ohm/cell-current.js';
+import formula_ohm_ohmCurrent from './ohm/ohm-current.js';
 import formula_ohm_ohmResistance from './ohm/ohm-resistance.js';
+import formula_ohm_ohmVoltage from './ohm/ohm-voltage.js';
 import law_parallel from './parallel/law.js';
 import formula_parallel_parallelCurrent from './parallel/parallel-current.js';
+import formula_parallel_parallelResistance from './parallel/parallel-resistance.js';
 import law_resistance from './resistance/law.js';
 import formula_resistance_cellResistance from './resistance/cell-resistance.js';
 import formula_resistance_resistanceTemperature from './resistance/resistance-temperature.js';
 import law_series from './series/law.js';
+import formula_series_seriesResistance from './series/series-resistance.js';
 import formula_series_seriesVoltage from './series/series-voltage.js';
 
 export const ELECTRICAL_LAWS: readonly LawSpec[] = [
@@ -40,9 +44,13 @@ export const ELECTRICAL_FORMULAS: readonly FormulaSpec[] = [
   formula_faradayElectrolysis_faradayMoles,
   formula_jouleLenz_joulePower,
   formula_ohm_cellCurrent,
+  formula_ohm_ohmCurrent,
   formula_ohm_ohmResistance,
+  formula_ohm_ohmVoltage,
   formula_parallel_parallelCurrent,
+  formula_parallel_parallelResistance,
   formula_resistance_cellResistance,
   formula_resistance_resistanceTemperature,
+  formula_series_seriesResistance,
   formula_series_seriesVoltage,
 ];

@@ -25,3 +25,17 @@ law-ohm-story-school = The German physics teacher Georg Ohm closed a circuit wit
 law-ohm-story-advanced = As early as 1781 Henry Cavendish, experimenting with glass tubes of salt solution, came to a similar conclusion, but his notes were published by Maxwell only in 1879.
 law-ohm-limits-school = For a liquid under current Ohm’s law gets a little more complex: part of the voltage goes into splitting the liquid, and heating lowers its resistance.
 law-ohm-limits-advanced = Ohm’s law holds for metals and solutions at constant temperature. In a liquid under current a decomposition voltage adds up, and heating changes the resistance.
+
+formula-electrical-ohm-current = Ohm’s law for a part of a circuit
+formula-electrical-ohm-current-u-name = the voltage across the part
+formula-electrical-ohm-current-r-name = the part’s resistance
+formula-electrical-ohm-current-i-name = the current
+formula-electrical-ohm-current-explanation-novice = The higher the voltage, the stronger the current; the higher the resistance, the weaker.
+formula-electrical-ohm-current-explanation-school = The current in a part of a circuit is directly proportional to the voltage across it and inversely proportional to its resistance: I = U/R.
+
+formula-electrical-ohm-voltage = The voltage across a part of a circuit
+formula-electrical-ohm-voltage-i-name = the current
+formula-electrical-ohm-voltage-r-name = the part’s resistance
+formula-electrical-ohm-voltage-u-name = the voltage across the part
+formula-electrical-ohm-voltage-explanation-novice = The same current across a larger resistance drops a larger voltage: so the voltmeter across the larger resistor shows more.
+formula-electrical-ohm-voltage-explanation-school = From Ohm’s law U = I·R. In a series circuit the current is the same everywhere, so the voltage shares out between the resistors in proportion to their resistances.

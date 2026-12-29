@@ -11,3 +11,10 @@ law-parallel = Conductors in parallel
     .stems = conductors in parallel
 law-parallel-statement-novice = Conductors side by side, each on its own branch: the same voltage across them, the current splits.
 law-parallel-statement-school = In parallel the voltage is the same across all conductors: U = U₁ = U₂; the current in the main line is the sum of the branch currents: I = I₁ + I₂; the total resistance: 1/R = 1/R₁ + 1/R₂ — less than the smallest of them.
+
+formula-electrical-parallel-resistance = The resistance of a parallel connection
+formula-electrical-parallel-resistance-r-1-name = the first resistor’s resistance
+formula-electrical-parallel-resistance-r-2-name = the second resistor’s resistance
+formula-electrical-parallel-resistance-r-name = the total resistance
+formula-electrical-parallel-resistance-explanation-novice = Two resistors side by side: the current has two roads and goes easier — the pair’s resistance is smaller than either one’s.
+formula-electrical-parallel-resistance-explanation-school = In parallel the voltage is the same across both resistors, and the currents add: I = I₁ + I₂. Divided by U, 1/R = 1/R₁ + 1/R₂, that is R = R₁·R₂/(R₁ + R₂).

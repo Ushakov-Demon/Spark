@@ -24,6 +24,7 @@ import formula_boyleMariotte_isothermalPressure from './boyle-mariotte/isotherma
 import law_compressibility from './compressibility/law.js';
 import formula_compressibility_compressibility from './compressibility/compressibility.js';
 import law_density from './density/law.js';
+import formula_density_densityMass from './density/density-mass.js';
 import formula_density_density from './density/density.js';
 import law_efficiency from './efficiency/law.js';
 import formula_efficiency_efficiency from './efficiency/efficiency.js';
@@ -86,6 +87,7 @@ import law_torricelliOutflow from './torricelli-outflow/law.js';
 import formula_torricelliOutflow_torricelli from './torricelli-outflow/torricelli.js';
 import law_turningAndStraight from './turning-and-straight/law.js';
 import formula_turningAndStraight_woundLength from './turning-and-straight/wound-length.js';
+import formula_turningAndStraight_woundTurns from './turning-and-straight/wound-turns.js';
 import law_uniformMotion from './uniform-motion/law.js';
 import formula_uniformMotion_speed from './uniform-motion/speed.js';
 import law_universalGravitation from './universal-gravitation/law.js';
@@ -148,6 +150,7 @@ export const MECHANICS_FORMULAS: readonly FormulaSpec[] = [
   formula_boyleMariotte_boyle,
   formula_boyleMariotte_isothermalPressure,
   formula_compressibility_compressibility,
+  formula_density_densityMass,
   formula_density_density,
   formula_efficiency_efficiency,
   formula_friction_friction,
@@ -189,6 +192,7 @@ export const MECHANICS_FORMULAS: readonly FormulaSpec[] = [
   formula_sunAndTime_noonLatitude,
   formula_torricelliOutflow_torricelli,
   formula_turningAndStraight_woundLength,
+  formula_turningAndStraight_woundTurns,
   formula_uniformMotion_speed,
   formula_universalGravitation_circularSpeed,
   formula_universalGravitation_escapeSpeed,

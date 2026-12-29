@@ -11,3 +11,10 @@ law-parallel = Паралельне з’єднання провідників
     .stems = паралельн* з’єднання провідників
 law-parallel-statement-novice = Провідники поруч, кожен — своєю гілкою: напруга на них та сама, а струм розгалужується.
 law-parallel-statement-school = За паралельного з’єднання напруга однакова на всіх провідниках: U = U₁ = U₂; сила струму в нерозгалуженій частині дорівнює сумі струмів у гілках: I = I₁ + I₂; загальний опір: 1/R = 1/R₁ + 1/R₂ — менший за найменший із них.
+
+formula-electrical-parallel-resistance = Опір паралельного з’єднання
+formula-electrical-parallel-resistance-r-1-name = опір першого резистора
+formula-electrical-parallel-resistance-r-2-name = опір другого резистора
+formula-electrical-parallel-resistance-r-name = загальний опір
+formula-electrical-parallel-resistance-explanation-novice = Два резистори поруч — у струму дві дороги, і йому легше: опір пари менший за опір кожного.
+formula-electrical-parallel-resistance-explanation-school = За паралельного з’єднання напруга однакова на обох резисторах, а струми складаються: I = I₁ + I₂. Поділивши на U, маємо 1/R = 1/R₁ + 1/R₂, тобто R = R₁·R₂/(R₁ + R₂).

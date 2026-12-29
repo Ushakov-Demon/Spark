@@ -10,3 +10,10 @@ formula-mechanics-density-explanation-school = Масу знаходимо те�
 law-density = Густина речовини
 law-density-statement-novice = Густина показує, скільки важить шматочок речовини певного розміру. Залізний кубик важчий за дерев’яний такого самого розміру — у заліза більша густина.
 law-density-statement-school = Густина — маса речовини в одиниці об’єму: ρ = m/V. Її вимірюють у кг/м³ або г/см³; 1 г/см³ = 1000 кг/м³ (густина води).
+
+formula-mechanics-density-mass = Маса за густиною й об’ємом
+formula-mechanics-density-mass-rho-name = густина речовини
+formula-mechanics-density-mass-v-name = об’єм
+formula-mechanics-density-mass-m-name = маса
+formula-mechanics-density-mass-explanation-novice = Літр води важить кілограм, літр олії — менше: маса залежить і від об’єму, і від того, що налито.
+formula-mechanics-density-mass-explanation-school = З означення густини ρ = m/V маємо m = ρ·V: однаковий об’єм різних речовин має різну масу.

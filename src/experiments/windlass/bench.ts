@@ -3,6 +3,7 @@ import { err, ok } from '../../core/result.js';
 import type { MeasurementRecord } from '../../core/trace.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
+import { woundLength, woundTurns } from '../../domains/mechanics/formulas.js';
 
 /**
  * A mechanism turning straight motion into turning and back (grade 7, construction): a well's windlass made on a
@@ -33,12 +34,12 @@ export const winchCommand: CommandHandler<WinchCommand> = {
     const d = WINCH_SPOOLS[c.spool];
     if (c.mode === 'lower') {
       if (!(c.amount > 0 && c.amount <= 0.5)) return err(msg('windlass-winch-command-apply'));
-      const n = c.amount / (Math.PI * d);
+      const n = woundTurns(d, c.amount);
       const record: MeasurementRecord = { kind: 'measurement', instrument: 'eye', quantity: 'turns', value: Math.round(n / WINCH_TURN_DIVISION) * WINCH_TURN_DIVISION, exact: n, entities: [], inputs: { diameter: d, length: c.amount, division: WINCH_TURN_DIVISION } };
       return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [record] });
     }
     if (!(c.amount > 0 && c.amount <= 20)) return err(msg('windlass-winch-command-apply-2'));
-    const l = Math.PI * d * c.amount;
+    const l = woundLength(d, c.amount);
     const record: MeasurementRecord = { kind: 'measurement', instrument: 'ruler', quantity: 'length', value: Math.round(l / WINCH_DIVISION) * WINCH_DIVISION, exact: l, entities: [], inputs: { diameter: d, turns: c.amount, division: WINCH_DIVISION } };
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [record] });
   },

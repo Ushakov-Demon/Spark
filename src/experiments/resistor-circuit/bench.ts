@@ -5,6 +5,7 @@ import { cite, sv } from '../../components/sourced.js';
 import type { LocalizedText, Locale } from '../../knowledge/i18n.js';
 import { localized, msg, t } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
+import { ohmCurrent, ohmVoltage, parallelResistance, seriesResistance } from '../../domains/electrical/formulas.js';
 export { LAB_RESISTOR, SET_RESISTORS } from './shared.js';
 
 /**
@@ -42,9 +43,9 @@ export const circuitCommand: CommandHandler<CircuitCommand> = {
     if (!(c.source > 0 && c.source <= VOLTMETER.max.value)) return err(msg('resistor-circuit-command-apply'));
     if (!(c.resistor > 0)) return err(msg('resistor-circuit-command-apply-2'));
     // In series: the source drives the current through the resistor and the ammeter.
-    const I = c.source / (c.resistor + AMMETER.resistance.value);
+    const I = ohmCurrent(c.source, seriesResistance(c.resistor, AMMETER.resistance.value));
     if (I > AMMETER.max.value) return err(msg('resistor-circuit-command-apply-3'));
-    const U = I * c.resistor;
+    const U = ohmVoltage(I, c.resistor);
     const rec = (instrument: string, quantity: 'current' | 'voltage', exact: number, div: number): MeasurementRecord => ({ kind: 'measurement', instrument, quantity, value: read(exact, div), exact, entities: [], inputs: { source: c.source, resistor: c.resistor, division: div } });
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [rec('ammeter', 'current', I, AMMETER.division.value), rec('voltmeter', 'voltage', U, VOLTMETER.division.value)] });
   },
@@ -78,20 +79,19 @@ export const pairCommand: CommandHandler<PairCommand> = {
     let U: number;
     if (c.connection === 'series') {
       // One path: the same current everywhere; the ammeter is in it wherever it stands.
-      const i = c.source / (r1 + r2 + ra);
+      const i = ohmCurrent(c.source, seriesResistance(seriesResistance(r1, r2), ra));
       I = i;
-      U = c.at === 'r1' ? i * r1 : c.at === 'r2' ? i * r2 : i * (r1 + r2);
+      U = ohmVoltage(i, c.at === 'r1' ? r1 : c.at === 'r2' ? r2 : seriesResistance(r1, r2));
     } else if (c.at === 'both') {
       // The ammeter in the main line, before the fork.
-      const rp = (r1 * r2) / (r1 + r2);
-      I = c.source / (rp + ra);
-      U = I * rp;
+      const rp = parallelResistance(r1, r2);
+      I = ohmCurrent(c.source, seriesResistance(rp, ra));
+      U = ohmVoltage(I, rp);
     } else {
       // The ammeter in one branch: that branch is its resistor and the ammeter; the other branch is its resistor alone.
-      const [rm, ro] = c.at === 'r1' ? [r1 + ra, r2] : [r2 + ra, r1];
-      void ro;
-      I = c.source / rm;
-      U = I * (c.at === 'r1' ? r1 : r2);
+      const own = c.at === 'r1' ? r1 : r2;
+      I = ohmCurrent(c.source, seriesResistance(own, ra));
+      U = ohmVoltage(I, own);
     }
     if (I > AMMETER.max.value) return err(msg('resistor-circuit-command-apply-3'));
     const rec = (instrument: string, quantity: 'current' | 'voltage', exact: number, div: number): MeasurementRecord => ({ kind: 'measurement', instrument, quantity, value: read(exact, div), exact, entities: [], inputs: { source: c.source, division: div } });

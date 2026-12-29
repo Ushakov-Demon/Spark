@@ -25,3 +25,17 @@ law-ohm-story-school = Німецький учитель фізики Георг
 law-ohm-story-advanced = Ще в 1781 році Генрі Кавендіш, досліджуючи скляні трубки із соляним розчином, дійшов подібного висновку, але його записи опублікував Максвелл лише в 1879 році.
 law-ohm-limits-school = Для рідини під струмом закон Ома трохи ускладнюється: частина напруги йде на розклад рідини, а від нагрівання її опір зменшується.
 law-ohm-limits-advanced = Закон Ома виконується для металів і розчинів за сталої температури. У рідині під струмом додається напруга розкладу, а від нагрівання опір змінюється.
+
+formula-electrical-ohm-current = Закон Ома для ділянки кола
+formula-electrical-ohm-current-u-name = напруга на ділянці
+formula-electrical-ohm-current-r-name = опір ділянки
+formula-electrical-ohm-current-i-name = сила струму
+formula-electrical-ohm-current-explanation-novice = Що більша напруга, то сильніший струм; що більший опір, то слабший.
+formula-electrical-ohm-current-explanation-school = Сила струму на ділянці кола прямо пропорційна напрузі на її кінцях і обернено пропорційна її опору: I = U/R.
+
+formula-electrical-ohm-voltage = Напруга на ділянці кола
+formula-electrical-ohm-voltage-i-name = сила струму
+formula-electrical-ohm-voltage-r-name = опір ділянки
+formula-electrical-ohm-voltage-u-name = напруга на ділянці
+formula-electrical-ohm-voltage-explanation-novice = Той самий струм на більшому опорі «втрачає» більшу напругу — тому вольтметр на більшому резисторі показує більше.
+formula-electrical-ohm-voltage-explanation-school = З закону Ома U = I·R. У послідовному колі струм усюди однаковий, тож напруга розподіляється між резисторами пропорційно їхнім опорам.
