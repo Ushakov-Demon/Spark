@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -37,10 +38,10 @@ export function board(c: DepthCommand, trace: readonly MeasurementRecord[], { in
   const side = !!c.sideways;
   const rhoM = r.inputs?.['rhoManometer'] ?? COMPONENTS.water.phases.liquid!.density!.value;
   const g = r.inputs?.['g'] ?? 9.81;
-  const p = rhoM * g * r.value!;
+  const p = apply('mechanics.hydrostatic-pressure', rhoM, g, r.value!);
   const cmT = (m: number) => `${n(m * 100)} ${t(locale, 'unit-sym-cm')}`;
   const where = side ? t(locale, 'depth-pressure-board-where') : '';
   out.push({ id: `dp:${side ? 's' : ''}${Math.round(h * 1000)}`, title: t(locale, 'depth-pressure-board-title', { h: cmT(h), where }), formula: 'p = ρ_води·g·Δh', numbers: `${n(rhoM, 4)} · ${n(g)} · ${n(r.value!, 3)} ≈ ${n(p, 3)} ${t(locale, 'unit-sym-Pa')}` });
-  if (!side) out.push({ id: `rhoD:${Math.round(h * 1000)}`, title: t(locale, 'depth-pressure-board-title-2', { h: cmT(h) }), formula: 'ρ = p / (g·h)', numbers: `${n(p, 3)} / (${n(g)} · ${n(h)}) ≈ ${n(p / (g * h), 3)} ${t(locale, 'unit-sym-kg-per-m3')}` });
+  if (!side) out.push({ id: `rhoD:${Math.round(h * 1000)}`, title: t(locale, 'depth-pressure-board-title-2', { h: cmT(h) }), formula: 'ρ = p / (g·h)', numbers: `${n(p, 3)} / (${n(g)} · ${n(h)}) ≈ ${n(apply('mechanics.hydrostatic-density', p, g, h), 3)} ${t(locale, 'unit-sym-kg-per-m3')}` });
   return out;
 }

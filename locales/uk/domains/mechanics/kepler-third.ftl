@@ -19,3 +19,11 @@ law-kepler-third-statement-novice = Що далі планета від Сонц
 law-kepler-third-statement-school = Квадрат періоду обертання планети, поділений на куб її відстані від Сонця, однаковий для всіх планет: T²/a³ = const. У роках і відстанях Землі (астрономічних одиницях) ця стала дорівнює 1.
 law-kepler-third-history-when = 1619
 law-kepler-third-story-school = Йоганн Кеплер знайшов це правило, перебираючи спостереження планет, і опублікував його 1619 року в книзі «Гармонія світу» (Harmonice Mundi). Чому воно таке, пояснив лише закон всесвітнього тяжіння.
+
+formula-mechanics-orbit-perigee = Найнижча точка орбіти
+formula-mechanics-orbit-perigee-p-name = параметр орбіти (півширина в фокусі)
+formula-mechanics-orbit-perigee-e-name = ексцентриситет — наскільки орбіта витягнута
+formula-mechanics-orbit-perigee-r-name = найменша відстань від центра Землі
+formula-mechanics-orbit-perigee-beyond-curriculum = Форма орбіт (еліпси Кеплера) — поза шкільною програмою; у моделі гармати Ньютона нею перевіряють, чи ядро не зачепить Землю.
+formula-mechanics-orbit-perigee-explanation-novice = Повільне ядро летить по витягнутій орбіті й найближче підходить до центра Землі з протилежного боку. Якщо ця точка нижче поверхні — ядро впаде.
+formula-mechanics-orbit-perigee-explanation-school = Орбіта — конічний переріз r = p/(1 + e·cos φ). Найближче до центра (φ = 0) r_min = p/(1 + e). Для кругової орбіти e = 0 і r_min = p.

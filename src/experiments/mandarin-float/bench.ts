@@ -49,7 +49,7 @@ export type MandarinCommand =
   | { readonly type: 'lab.mandarin'; readonly step: 'peel'; readonly diameter: number; readonly peel: number }
   | { readonly type: 'lab.mandarin'; readonly step: 'dunk'; readonly part: MandarinPart; readonly diameter: number; readonly peel: number; readonly salt: number };
 
-const ball = (d: number) => (Math.PI / 6) * d ** 3;
+const ball = (d: number) => apply('mechanics.ball-volume', d);
 const water = () => COMPONENTS.water.phases.liquid!.density!.value;
 /** The flesh: its juice, a sugar solution (the thermal domain), kg/m³. */
 export const fleshDensity = (): number => solutionDensity(amountsOf(1 - MANDARIN_SUGAR.value, 0, [{ component: 'sucrose', mass: MANDARIN_SUGAR.value, crystals: 0 }]));
@@ -67,8 +67,8 @@ export const liquidDensity = (salt: number): number => {
 export function mandarinParts(diameter: number, peel: number): Record<MandarinPart, { volume: number; mass: number }> {
   const V = ball(diameter);
   const Vf = ball(diameter - 2 * peel);
-  const flesh = { volume: Vf, mass: Vf * fleshDensity() };
-  const skin = { volume: V - Vf, mass: (V - Vf) * PEEL_DENSITY.value };
+  const flesh = { volume: Vf, mass: apply('mechanics.density-mass', fleshDensity(), Vf) };
+  const skin = { volume: V - Vf, mass: apply('mechanics.density-mass', PEEL_DENSITY.value, V - Vf) };
   return { whole: { volume: V, mass: flesh.mass + skin.mass }, flesh, peel: skin };
 }
 
@@ -117,10 +117,10 @@ export const mandarinCommand: CommandHandler<MandarinCommand> = {
     const rho = liquidDensity(c.salt);
     const own = apply('mechanics.density', part.mass, part.volume);
     const beaker = beakerFor(part.volume);
-    const b = balanceFor(beaker.load + Math.max(part.mass, rho * part.volume));
-    const under = rho * part.volume;
+    const under = apply('mechanics.density-mass', rho, part.volume);
+    const b = balanceFor(beaker.load + Math.max(part.mass, under));
     const md = balanceFor(part.mass).division;
-    return done(measured(b.instrument, 'mass', read(under, b.division), under, { mass: read(part.mass, md), massDivision: md, liquid: rho, own, floats: own < rho ? 1 : 0, share: Math.min(1, own / rho), volume: part.volume, beaker: beaker.size, division: b.division }));
+    return done(measured(b.instrument, 'mass', read(under, b.division), under, { mass: read(part.mass, md), massDivision: md, liquid: rho, own, floats: own < rho ? 1 : 0, share: apply('mechanics.submerged-share', own, rho), volume: part.volume, beaker: beaker.size, division: b.division }));
   },
 };
 

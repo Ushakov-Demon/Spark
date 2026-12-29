@@ -1,4 +1,5 @@
 import type { CommandHandler } from '../../core/commands.js';
+import { apply } from '../../domains/apply.js';
 import { err, ok } from '../../core/result.js';
 import type { MeasurementRecord } from '../../core/trace.js';
 import { cite, sv } from '../../components/sourced.js';
@@ -68,7 +69,7 @@ export const sinkCommand: CommandHandler<SinkCommand> = {
     const div = STOPWATCH_DIVISION.value;
     const ruler: MeasurementRecord = { kind: 'measurement', instrument: 'ruler', quantity: 'length', value: Math.round(c.diameter * 1000) / 1000, exact: c.diameter, entities: [], inputs: { which: 0, division: 0.001 } };
     const laps: MeasurementRecord[] = c.marks.map((m) => {
-      const t = m / speed;
+      const t = apply('mechanics.travel-time', m, speed);
       return { kind: 'measurement', instrument: 'stopwatch', quantity: 'time', value: Math.round(t / div) * div, exact: t, entities: [], inputs: { mark: m, speed, reynolds, division: div, density: liquid.density, viscosity: liquid.viscosity } };
     });
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: c.body === 'bubble' ? [ruler, ...laps] : laps });

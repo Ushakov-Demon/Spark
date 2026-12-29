@@ -1,11 +1,12 @@
 // Made by `npx tsx scripts/domains.ts` from the folders beside it — do not edit by hand: add a law as a folder, a formula as a file in it.
-import { cellCurrentOhm, cellResistance, electricPower, emfFromCurrent, faradayMoles, fieldFromCompass, joulePower, ohmCurrent, ohmVoltage, parallelCurrent, parallelResistance, resistanceAtTemperature, resistanceFromReadings, seriesResistance, seriesVoltage } from './functions.js';
+import { cellCurrentOhm, cellResistance, electricPower, electrochemicalEquivalent, emfFromCurrent, faradayMoles, fieldFromCompass, joulePower, ohmCurrent, ohmVoltage, parallelCurrent, parallelResistance, resistanceAtTemperature, resistanceFromReadings, seriesResistance, seriesVoltage, temperatureCoefficient } from './functions.js';
 
 /** Each formula's function by the formula's id. */
 export const ELECTRICAL_COMPUTE = {
   'electrical.power': electricPower,
   'electrical.compass-field': fieldFromCompass,
   'electrical.induced-emf': emfFromCurrent,
+  'electrical.electrochemical-equivalent': electrochemicalEquivalent,
   'electrical.faraday-moles': faradayMoles,
   'electrical.joule-power': joulePower,
   'electrical.cell-current': cellCurrentOhm,
@@ -16,6 +17,7 @@ export const ELECTRICAL_COMPUTE = {
   'electrical.parallel-resistance': parallelResistance,
   'electrical.cell-resistance': cellResistance,
   'electrical.resistance-temperature': resistanceAtTemperature,
+  'electrical.temperature-coefficient': temperatureCoefficient,
   'electrical.series-resistance': seriesResistance,
   'electrical.series-voltage': seriesVoltage,
 } as const;

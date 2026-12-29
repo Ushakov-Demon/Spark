@@ -41,14 +41,14 @@ const water = () => COMPONENTS.water.phases.liquid!.density!.value;
 const P0 = () => STANDARD_ATMOSPHERE.value;
 export const diverMass = (): number => DIVER_GLASS.value + DIVER_CAP.value;
 /** The glass and the rubber: what is left of the diver without its air (each part's mass over its material's density). */
-export const diverSolid = (): number => DIVER_GLASS.value / COMPONENTS.glass.phases.solid!.density!.value + DIVER_CAP.value / COMPONENTS.rubber.phases.solid!.density!.value;
+export const diverSolid = (): number => apply('mechanics.density-volume', DIVER_GLASS.value, COMPONENTS.glass.phases.solid!.density!.value) + apply('mechanics.density-volume', DIVER_CAP.value, COMPONENTS.rubber.phases.solid!.density!.value);
 /** The air in the dropper as tuned, at the surface. */
-export const diverAir = (): number => DIVER_SPARE * (diverMass() / water() - diverSolid());
+export const diverAir = (): number => DIVER_SPARE * (apply('mechanics.density-volume', diverMass(), water()) - diverSolid());
 /** The air under so much more pressure than at the surface (squeezed, or at a depth): Boyle–Mariotte. */
 export const airUnder = (extra: number): number => apply('mechanics.boyle', diverAir(), P0(), P0() + extra);
 /** The diver's mean density: its mass over its glass, rubber and air. */
 export const diverDensity = (extra: number): number => apply('mechanics.density', diverMass(), diverSolid() + airUnder(extra));
-const tubeArea = () => Math.PI * (DIVER_TUBE.value / 2) ** 2;
+const tubeArea = () => apply('mechanics.circle-area', DIVER_TUBE.value);
 
 /**
  * What the step does: weigh the diver; take its volume in the cylinder; squeeze the bottle with so many pascals
@@ -80,7 +80,7 @@ export const diverCommand: CommandHandler<DiverCommand> = {
     const sankFirst = diverDensity(c.press) > water();
     const depth = c.step === 'release' && sankFirst ? BOTTLE_DEPTH.value : 0;
     const extra = c.step === 'squeeze' ? c.press : apply('mechanics.hydrostatic-pressure', water(), G, depth);
-    const rise = (diverAir() - airUnder(extra)) / tubeArea();
+    const rise = apply('mechanics.prism-side', diverAir() - airUnder(extra), tubeArea());
     const sinks = diverDensity(extra) > water() ? 1 : 0;
     return done({ kind: 'measurement', instrument: 'ruler', quantity: 'length', value: Math.round(rise / RULER) * RULER, exact: rise, entities: [], inputs: { press: c.step === 'squeeze' ? c.press : 0, extra, depth, sinks, tube: DIVER_TUBE.value, water: water(), division: RULER } });
   },

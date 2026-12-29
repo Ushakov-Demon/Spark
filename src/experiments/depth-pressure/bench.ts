@@ -41,7 +41,7 @@ export const depthCommand: CommandHandler<DepthCommand> = {
     if (!(c.depth > 0 && c.depth <= 0.3)) return err(msg('depth-pressure-command-apply-2'));
     const p = apply('mechanics.hydrostatic-pressure', rho, G, c.depth);
     const rhoM = SUBSTANCES.water.liquid.density.value;
-    const dh = p / (rhoM * G);
+    const dh = apply('mechanics.hydrostatic-depth', p, rhoM, G);
     const shown = Math.round(dh / MANOMETER_DIVISION) * MANOMETER_DIVISION;
     const record: MeasurementRecord = { kind: 'measurement', instrument: 'manometer', quantity: 'length', value: shown, exact: dh, entities: [], inputs: { depth: c.depth, rhoLiquid: rho, rhoManometer: rhoM, g: G, pressure: p, sideways: c.sideways ? 1 : 0, division: MANOMETER_DIVISION } };
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [record] });

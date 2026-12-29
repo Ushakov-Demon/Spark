@@ -1,4 +1,5 @@
 import { msg, t } from '../../knowledge/messages.js';
+import { apply } from '../../domains/apply.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 import { both, stepLine, STEPS_END } from '../../scenarios/preset-kit.js';
 import type { Locale } from '../../knowledge/i18n.js';
@@ -7,7 +8,7 @@ import { sig } from '../../explain/format.js';
 
 export const answer_lever_moments = (run: PresetRun): PresetAnswer => {
   const rows = (run.readings ?? []).filter((x) => x.command.type === 'lab.lever' && x.record.value !== null).map((x) => ({ F1: x.record.inputs?.['F1'] ?? 0, l1: x.record.inputs?.['l1'] ?? 0, F2: x.record.value!, l2: x.record.inputs?.['l2'] ?? 0, dyn: x.record.instrument === 'dynamometer', balanced: x.record.inputs?.['balanced'] === 1 }));
-  const M = (F: number, l: number) => F * l;
+  const M = (F: number, l: number) => apply('mechanics.moment', F, l);
   // Within what the dynamometer tells (half its 0.1 N division at that arm): the moments are equal.
   const equal = rows.every((x) => Math.abs(M(x.F1, x.l1) - M(x.F2, x.l2)) <= 0.05 * x.l2 + 1e-9);
   const forcesDiffer = rows.some((x) => Math.abs(x.F1 - x.F2) > 0.1);

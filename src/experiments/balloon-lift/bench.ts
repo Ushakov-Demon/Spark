@@ -41,7 +41,7 @@ export const gasDensity = (gas: LiftGas, hotC: number): number => {
   return apply('thermal.gas-density', STANDARD_ATMOSPHERE.value, molarMassOfComponent(c)!, T, GAS_CONSTANT.value);
 };
 export const airDensity = (): number => gasDensity('air', 20);
-export const ballVolume = (d: number): number => (Math.PI / 6) * d ** 3;
+export const ballVolume = (d: number): number => apply('mechanics.ball-volume', d);
 
 export const liftCommand: CommandHandler<LiftCommand> = {
   type: 'lab.balloon',

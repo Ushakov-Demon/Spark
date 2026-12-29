@@ -61,8 +61,8 @@ export function board(c: MotionCommand, trace: readonly MeasurementRecord[], { i
     const T = apply('mechanics.period', r.value!, N);
     const R = r.inputs?.['radius'] ?? 0.15;
     out.push({ id: `T:${i}`, title: t(locale, 'motion-lab-works-board-title-5', { thread: pendulumLength(c.thread, locale) }), formula: 'T = t / N', numbers: `${sec(r.value!)} / ${N} ≈ ${sec(T)}` });
-    out.push({ id: `n:${i}`, title: t(locale, 'motion-lab-works-board-title-6'), formula: 'n = N / t', numbers: `${N} / ${sec(r.value!)} ≈ ${n(N / r.value!, 2)} ${t(locale, 'motion-lab-works-board-numbers')}` });
-    out.push({ id: `vc:${i}`, title: t(locale, 'motion-lab-works-board-title-7'), formula: 'v = 2πR / T', numbers: `2π · ${n(R)} ${t(locale, 'unit-sym-m')} / ${sec(T)} ≈ ${n((2 * Math.PI * R) / T, 2)} ${t(locale, 'unit-sym-m-per-s')}` });
+    out.push({ id: `n:${i}`, title: t(locale, 'motion-lab-works-board-title-6'), formula: 'n = N / t', numbers: `${N} / ${sec(r.value!)} ≈ ${n(apply('mechanics.frequency', N, r.value!), 2)} ${t(locale, 'motion-lab-works-board-numbers')}` });
+    out.push({ id: `vc:${i}`, title: t(locale, 'motion-lab-works-board-title-7'), formula: 'v = 2πR / T', numbers: `2π · ${n(R)} ${t(locale, 'unit-sym-m')} / ${sec(T)} ≈ ${n(apply('mechanics.period-speed', R, T), 2)} ${t(locale, 'unit-sym-m-per-s')}` });
     return out;
   }
   if (c.type === 'lab.swing') {

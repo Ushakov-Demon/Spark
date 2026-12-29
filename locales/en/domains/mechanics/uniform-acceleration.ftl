@@ -21,3 +21,8 @@ formula-mechanics-accelerated-speed-v-name = the speed at the end
 formula-mechanics-accelerated-speed-beyond-curriculum = Uniformly accelerated motion is beyond the grade 7 programme; grade 7 only measures uneven motion (the average speed).
 formula-mechanics-accelerated-speed-explanation-novice = The longer the groove, the faster the ball leaves it — but a groove four times as long gives only twice the speed.
 formula-mechanics-accelerated-speed-explanation-school = From s = a·t²/2 and v = a·t, v² = 2·a·s, that is v = √(2·a·s).
+
+formula-mechanics-accelerated-time = Time of accelerated motion
+formula-mechanics-accelerated-time-beyond-curriculum = Uniformly accelerated motion is studied in grade 9; in grade 7 this time is only measured with a stopwatch.
+formula-mechanics-accelerated-time-explanation-novice = A body speeding up covers a path four times as long in only twice the time.
+formula-mechanics-accelerated-time-explanation-school = From s = a·t²/2 for a start from rest t = √(2s/a). The time grows as the root of the path: the first half of a groove takes longer than the second.

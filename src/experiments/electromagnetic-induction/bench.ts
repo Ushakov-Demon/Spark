@@ -1,4 +1,5 @@
 import type { CommandHandler } from '../../core/commands.js';
+import { apply } from '../../domains/apply.js';
 import { err, ok } from '../../core/result.js';
 import type { MeasurementRecord } from '../../core/trace.js';
 import { cite, sv } from '../../components/sourced.js';
@@ -60,7 +61,7 @@ export const inductCommand: CommandHandler<InductCommand> = {
     const emf = c.move === 'still' ? 0 : c.move === 'out' ? peakEmf(setup, 0, OUT, c.time) : peakEmf(setup, OUT, 0, c.time);
     const R = inductCoilResistance(c.turns) + ZERO_METER.resistance.value;
     // (The meter is joined so that the north pole going in swings its needle right: +.)
-    const I = -emf / R;
+    const I = apply('electrical.ohm-current', -emf, R);
     const div = ZERO_METER.division.value;
     const value = Math.abs(I) > ZERO_METER.max.value ? null : Math.round(I / div) * div + 0;
     const record: MeasurementRecord = { kind: 'measurement', instrument: 'milliammeter', quantity: 'current', value, exact: I, entities: [], inputs: { emf, resistance: R, coil: inductCoilResistance(c.turns), time: c.time, turns: c.turns, division: div } };

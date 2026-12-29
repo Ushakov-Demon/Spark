@@ -28,7 +28,7 @@ export const stretchCommand: CommandHandler<StretchCommand> = {
     const mass = c.mass ?? BENCH_WEIGHT.value;
     if (!(mass > 0)) return err(msg('hooke-spring-bad-mass'));
     const F = apply('mechanics.weight', c.weights * mass, G);
-    const x = F / k;
+    const x = apply('mechanics.stretch', F, k);
     const l = BENCH_SPRING_L0 + x;
     if (l > BENCH_SPRING_LONGEST.value + 1e-9) return err(msg('hooke-spring-too-long'));
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [measured('ruler', 'length', ruler(l), l, { weights: c.weights, F, k, l0: BENCH_SPRING_L0, mass, division: RULER_DIVISION })] });

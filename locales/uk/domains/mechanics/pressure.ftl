@@ -38,3 +38,12 @@ formula-mechanics-pressure-force-s-name = площа
 formula-mechanics-pressure-force-f-name = сила тиску
 formula-mechanics-pressure-force-explanation-novice = Той самий тиск тисне на більшу площу більшою силою: на долоню повітря тисне з силою близько тисячі ньютонів.
 formula-mechanics-pressure-force-explanation-school = Із p = F/S маємо F = p·S. Різниця тисків по обидва боки поршня, помножена на його площу, — сила, з якою його треба тягти.
+
+formula-mechanics-hydrostatic-density = Густина за гідростатичним тиском
+formula-mechanics-hydrostatic-density-explanation-novice = Що густіша рідина, то сильніше вона тисне на тій самій глибині. Тож за тиском і глибиною можна дізнатися густину.
+formula-mechanics-hydrostatic-density-explanation-school = З p = ρ·g·h густина ρ = p/(g·h). Так само за різницею тисків Δp на двох висотах, що різняться на Δh, знаходять густину повітря: ρ = Δp/(g·Δh).
+
+formula-mechanics-hydrostatic-depth = Висота стовпчика за тиском
+formula-mechanics-hydrostatic-depth-h-name = висота стовпчика рідини
+formula-mechanics-hydrostatic-depth-explanation-novice = Рідинний манометр показує тиск висотою води в трубці: що більший тиск, то вище піднімається вода.
+formula-mechanics-hydrostatic-depth-explanation-school = З p = ρ·g·h висота стовпчика h = p/(ρ·g). Тиск 1 кПа тримає стовпчик води близько 10 см; ртуть, у 13,6 раза густіша, — у 13,6 раза нижчий.

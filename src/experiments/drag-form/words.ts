@@ -41,10 +41,10 @@ export function board(c: DragCommand, trace: readonly MeasurementRecord[], { ind
   out.push({ id: `dt:${i}`, title: tl(locale, 'drag-form-board-title-3', { shape, frames: framesText(frames, locale), value: air ? tl(locale, 'drag-form-board-title') : tl(locale, 'drag-form-board-title-2') }), formula: `t = ${frames} / ${fps} ${tl(locale, 'unit-sym-s')} ≈ ${t}` });
   out.push({ id: `dv:${i}`, title: tl(locale, 'drag-form-board-title-4'), formula: 'v = s / t', numbers: `${n(track, 2)} ${tl(locale, 'unit-sym-m')} / ${t} ≈ ${n(apply('mechanics.speed', track, r.value!), 2)} ${tl(locale, 'unit-sym-m-per-s')}` });
   if (c.shape === 'ball' && !air) {
-    const { volume } = dragBody('ball');
+    const volume = r.inputs?.['volume'] ?? dragBody('ball').volume;
     const rho = r.inputs?.['rho'] ?? COMPONENTS.water.phases.liquid!.density!.value;
-    const P = DRAG_MASS * G;
-    const Fa = rho * G * volume;
+    const P = apply('mechanics.weight', DRAG_MASS, G);
+    const Fa = apply('mechanics.buoyant-force', rho, G, volume);
     out.push({ id: `df:${i}`, title: tl(locale, 'drag-form-board-title-5'), formula: tl(locale, 'drag-form-board-formula'), numbers: `${n(P, 2)} − ${n(Fa, 2)} ≈ ${n(P - Fa, 2)} ${tl(locale, 'unit-sym-N')}` });
   }
   return out;

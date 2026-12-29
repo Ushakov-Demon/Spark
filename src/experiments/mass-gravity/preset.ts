@@ -23,7 +23,7 @@ export const preset_mass_gravity: Preset = varied(
     choices: (['proportional', 'slower', 'same'] as const).map((id) => ch(id, msg(`mass-gravity-choice-${id}`))),
     answerOnBoard: ['mg-ratio:'],
     asides: [msg('mass-gravity-aside-newton'), msg('mass-gravity-aside-poles')],
-    formulas: ['mechanics.gravity-force'],
+    formulas: ['mechanics.gravity-force', 'mechanics.weight-per-mass'],
     programs: [
       { program: 'ua-nus-2023-holovko', grade: 7, topic: 'Тема 2. Взаємодія тіл. Сила', match: 'same', quote: 'Дослідження … між масою і силою тяжіння' },
       { program: 'ua-nus-2023-holovko', grade: 7, topic: 'Тема 2. Взаємодія тіл. Сила', match: 'same', quote: 'Зв’язок сили тяжіння і маси.' },

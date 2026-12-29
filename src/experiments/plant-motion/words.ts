@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import { NUMBER_LOCALE, type Locale, type LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -42,7 +43,7 @@ export function board(c: PlantCommand, recs: readonly MeasurementRecord[], { ind
     const path = r.inputs?.['path'] ?? 0;
     return [
       { id: `pm-trap-time:${i}`, title: t(locale, 'plant-motion-board-trap-time'), formula: 't = n / f', numbers: `${n} / ${sig(c.fps, 3, locale)} ≈ ${formatMeasured('time', r.value, r.inputs?.['division'] ?? 0.01, locale)}` },
-      { id: `pm-trap:${i}`, title: t(locale, 'plant-motion-board-trap'), formula: 'v = l / t', numbers: `${sig(path * 1000, 2, locale)}\u00a0${t(locale, 'unit-sym-mm')} / ${sig(r.value, 3, locale)}\u00a0${t(locale, 'unit-sym-s')} ≈ ${mmPerS(path / r.value, locale)}` },
+      { id: `pm-trap:${i}`, title: t(locale, 'plant-motion-board-trap'), formula: 'v = l / t', numbers: `${sig(path * 1000, 2, locale)}\u00a0${t(locale, 'unit-sym-mm')} / ${sig(r.value, 3, locale)}\u00a0${t(locale, 'unit-sym-s')} ≈ ${mmPerS(apply('mechanics.speed', path, r.value), locale)}` },
     ];
   }
   // The first photo is where the heights are counted from.
@@ -50,12 +51,13 @@ export function board(c: PlantCommand, recs: readonly MeasurementRecord[], { ind
   if (!first || first.value === null || !(c.t > (first.inputs?.['t'] ?? 0))) return [];
   const dt = c.t - (first.inputs?.['t'] ?? 0);
   const dh = r.value - first.value;
+  const v = apply('mechanics.average-speed', dh, dt);
   return [
     {
       id: `pm-shoot:${i}`,
       title: t(locale, 'plant-motion-board-shoot', { t: spanText(dt, locale) }),
       formula: 'v = Δh / Δt',
-      numbers: `(${heightText(r.value, locale, r.value >= 1)} − ${heightText(first.value, locale, r.value >= 1)}) / ${spanText(dt, locale)} ≈ ${sig((dh * 100) / (dt / HOUR), 3, locale)}\u00a0${t(locale, 'unit-sym-cm')}/${t(locale, 'unit-sym-h')} ≈ ${mmPerS(dh / dt, locale)}`,
+      numbers: `(${heightText(r.value, locale, r.value >= 1)} − ${heightText(first.value, locale, r.value >= 1)}) / ${spanText(dt, locale)} ≈ ${sig(v * 100 * HOUR, 3, locale)}\u00a0${t(locale, 'unit-sym-cm')}/${t(locale, 'unit-sym-h')} ≈ ${mmPerS(v, locale)}`,
     },
   ];
 }

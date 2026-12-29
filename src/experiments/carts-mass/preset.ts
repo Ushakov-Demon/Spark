@@ -21,7 +21,7 @@ export const preset_carts_mass: Preset = {
   choices: [ch('speeds', msg('carts-mass-choices')), ch('same', msg('carts-mass-choices-2')), ch('faster', msg('carts-mass-choices-3'))],
   answerOnBoard: ['cr:'],
   asides: [msg('carts-mass-aside-slammd')],
-  formulas: ['mechanics.speed', 'mechanics.weight'],
+  formulas: ['mechanics.speed', 'mechanics.weight', 'mechanics.mass-ratio'],
   programs: [
     { program: 'ua-nus-2023-holovko', grade: 7, topic: 'Тема 2. Взаємодія тіл. Сила', match: 'same', quote: 'залежності між масою тіла та його інертними та гравітаційними властивостями; … між масою і силою тяжіння' },
     { program: 'ua-nus-2023-kreminskyi', grade: 7, topic: 'Тема 3. Взаємодія тіл. Сили в природі', match: 'related', quote: 'Явище інерції. Інертність і маса тіла', textbook: { source: 'ua-textbook-2024-bariakhtar-physics-7', at: '§ 16 «Інертність тіла. Маса»: візки зі стиснутими пружинами, m₂ / m₁ = v₁ / v₂' } },

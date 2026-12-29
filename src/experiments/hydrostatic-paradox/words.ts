@@ -38,7 +38,7 @@ export function board(c: VesselCommand, trace: readonly MeasurementRecord[], { i
   if (!r) return out;
   const recs = trace;
   if (c.step === 'bottom') {
-    const vesselArea = Math.PI * (r.value! / 2) ** 2;
+    const vesselArea = apply('mechanics.circle-area', r.value!);
     out.push({ id: 'vS', title: t(locale, 'hydrostatic-paradox-v-s-title'), formula: 'S = π·d² / 4', numbers: `${n(Math.PI)} · (${n(r.value! * 100)} ${t(locale, 'unit-sym-cm')})² / 4 ≈ ${n(vesselArea * 1e4)} ${t(locale, 'unit-sym-cm2')}` });
     return out;
   }
@@ -51,7 +51,7 @@ export function board(c: VesselCommand, trace: readonly MeasurementRecord[], { i
   const earlier = (step: string) => before.flatMap((x) => (x.ok && x.command.type === c.type && (x.command as unknown as { step: string }).step === step ? x.trace : [])).find((x): x is MeasurementRecord => x.kind === 'measurement' && x.value !== null);
   // (The bottom measured first: its area.)
   const d = earlier('bottom')?.value;
-  const vesselArea = d ? Math.PI * (d / 2) ** 2 : null;
+  const vesselArea = d ? apply('mechanics.circle-area', d) : null;
   const what = { straight: t(locale, 'hydrostatic-paradox-what-straight'), wide: t(locale, 'hydrostatic-paradox-what-wide'), narrow: t(locale, 'hydrostatic-paradox-what-narrow') }[shape] ?? shape;
   out.push({ id: `vP:${shape}`, title: t(locale, 'hydrostatic-paradox-board-title', { what }), formula: 'P = ρ·g·V', numbers: `${n(rho, 4)} · ${n(g)} · ${n(V.value * 1e6)}·10⁻⁶ ≈ ${n(apply('mechanics.weight', apply('mechanics.density-mass', rho, V.value), g), 2)} ${t(locale, 'unit-sym-N')}` });
   if (vesselArea) out.push({ id: `vF:${shape}`, title: t(locale, 'hydrostatic-paradox-board-title-2', { what }), formula: 'F = ρ·g·Δh·S', numbers: `${n(rho, 4)} · ${n(g)} · ${n(M.value, 3)} · ${n(vesselArea * 1e4)}·10⁻⁴ ≈ ${n(apply('mechanics.bottom-force', rho, g, M.value, vesselArea), 2)} ${t(locale, 'unit-sym-N')}` });

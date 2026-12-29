@@ -27,3 +27,12 @@ formula-mechanics-stiffness-x-name = видовження
 formula-mechanics-stiffness-k-name = жорсткість
 formula-mechanics-stiffness-explanation-novice = Що більшу силу треба, щоб розтягнути гумку на ту саму довжину, то вона жорсткіша.
 formula-mechanics-stiffness-explanation-school = Із закону Гука F = k·x маємо k = F/x: жорсткість — сила, що розтягує тіло на 1 м (на ділі — на 1 см, помножена на 100).
+
+formula-mechanics-newton-length = Поділка шкали динамометра
+formula-mechanics-newton-length-l-name = довжина поділки 1 Н на шкалі
+formula-mechanics-newton-length-explanation-novice = Підвісь відомий вантаж і познач, на скільки розтяглася пружина. Поділи на силу — вийде відстань між рисками «1 Н».
+formula-mechanics-newton-length-explanation-school = За законом Гука x = F/k, тож видовження пропорційне силі, і шкала рівномірна: на кожен ньютон — l₁ = x/F = 1/k.
+
+formula-mechanics-stretch = Видовження пружини
+formula-mechanics-stretch-explanation-novice = Удвічі більший вантаж розтягує пружину вдвічі сильніше, а тугіша пружина розтягується менше.
+formula-mechanics-stretch-explanation-school = З закону Гука F = k·x видовження x = F/k: воно пропорційне силі й обернено пропорційне жорсткості. На цьому тримається рівномірна шкала динамометра.

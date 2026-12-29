@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -25,9 +26,9 @@ export function board(c: StrobeCommand, trace: readonly MeasurementRecord[], { i
   const out: BoardLine[] = [];
   const g = trace.map((x) => x.value!);
   const table = c.photo === 'table';
-  const cm = (x: number) => `${n(x * STROBE_SCALE * 100, 2)} ${t(locale, 'unit-sym-cm')}`;
+  const cm = (x: number) => `${n(apply('mechanics.map-scale', x, STROBE_SCALE) * 100, 2)} ${t(locale, 'unit-sym-cm')}`;
   const where = table ? t(locale, 'strobe-photo-board-where') : t(locale, 'strobe-photo-board-where-2');
   out.push({ id: `sg:${i}`, title: `${where}: ${g.map((x) => Math.round(x * 1000)).join(', ')} ${t(locale, 'strobe-photo-board-title')}`, formula: `l = ${STROBE_SCALE} · l_${t(locale, 'strobe-photo-board-formula')}`, numbers: g.map(cm).join(', ') });
-  out.push({ id: `sv:${i}`, title: t(locale, 'strobe-photo-board-title-2'), formula: 'v = l / t', numbers: g.map((x) => `${n((x * STROBE_SCALE) / STROBE_INTERVAL, 2)}`).join(', ') + t(locale, 'strobe-photo-board-numbers') });
+  out.push({ id: `sv:${i}`, title: t(locale, 'strobe-photo-board-title-2'), formula: 'v = l / t', numbers: g.map((x) => `${n(apply('mechanics.speed', apply('mechanics.map-scale', x, STROBE_SCALE), STROBE_INTERVAL), 2)}`).join(', ') + t(locale, 'strobe-photo-board-numbers') });
   return out;
 }

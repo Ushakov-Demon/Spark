@@ -28,7 +28,7 @@ export const SLOW_MOTION: SourcedValue = sv(240, '1/s', 'a phone’s slow-motion
 
 export type EnergyCommand = { readonly type: 'lab.energy'; readonly step: 'weigh' } | { readonly type: 'lab.energy'; readonly step: 'roll'; readonly height: number };
 
-const ballMass = () => COMPONENTS.steel.phases.solid!.density!.value * (Math.PI / 6) * ENERGY_BALL.value ** 3;
+const ballMass = () => apply('mechanics.density-mass', COMPONENTS.steel.phases.solid!.density!.value, apply('mechanics.ball-volume', ENERGY_BALL.value));
 
 export const energyCommand: CommandHandler<EnergyCommand> = {
   type: 'lab.energy',
@@ -39,7 +39,7 @@ export const energyCommand: CommandHandler<EnergyCommand> = {
     const v = apply('mechanics.rolling-speed', G, c.height, SOLID_BALL_INERTIA.value);
     // Between the marks: so many frames of the slow-motion video.
     const fps = SLOW_MOTION.value;
-    const t = ENERGY_PATH / v;
+    const t = apply('mechanics.travel-time', ENERGY_PATH, v);
     const frames = Math.round(t * fps);
     const inputs = { height: c.height, mass: m, speed: v, frames, fps, path: ENERGY_PATH, kinetic: apply('mechanics.kinetic-energy', m, v), potential: apply('mechanics.potential-energy', m, G, c.height), g: G };
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [measured('ruler', 'length', ruler(c.height), c.height, { ...inputs, which: 1, division: RULER_DIVISION }), measured('video', 'time', frames / fps, t, { ...inputs, which: 2, division: 1 / fps })] });

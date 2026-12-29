@@ -41,8 +41,8 @@ export const grainDensity = (s: BulkSubstance): number => COMPONENTS[s].phases.s
  */
 export function gapLiquid(s: BulkSubstance): 'water' | 'oil' {
   const V = POURED();
-  const water = (1 - POURED_PACKING.value) * V * COMPONENTS.water.phases.liquid!.density!.value;
-  const grains = POURED_PACKING.value * V * grainDensity(s);
+  const water = apply('mechanics.density-mass', COMPONENTS.water.phases.liquid!.density!.value, (1 - POURED_PACKING.value) * V);
+  const grains = apply('mechanics.density-mass', grainDensity(s), POURED_PACKING.value * V);
   const sol = solubilityAt(s, 20);
   const dissolves = Number.isFinite(sol) ? (sol / 100) * water : Infinity;
   return dissolves > 0.001 * grains ? 'oil' : 'water';
@@ -59,7 +59,7 @@ export const bulkCommand: CommandHandler<BulkCommand> = {
     const V = POURED();
     const rho = grainDensity(c.substance);
     // The grains poured to the mark: their mass on the balance (tared with the cylinder).
-    const m = POURED_PACKING.value * V * rho;
+    const m = apply('mechanics.density-mass', rho, POURED_PACKING.value * V);
     const d = m <= BAL().capacity.value ? BAL().resolution.value : SCALES['kitchen-scale'].spec.resolution.value;
     const mass = read(m, d);
     if (c.step === 'pour') return done(measured(m <= BAL().capacity.value ? 'lab-balance' : 'kitchen-scale', 'mass', mass, m, { volume: V, bulk: apply('mechanics.density', mass, V), division: d }));

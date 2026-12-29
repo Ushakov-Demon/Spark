@@ -38,3 +38,12 @@ formula-mechanics-pressure-force-s-name = the area
 formula-mechanics-pressure-force-f-name = the force of the pressure
 formula-mechanics-pressure-force-explanation-novice = The same pressure pushes on a larger area with a larger force: the air presses on a palm with about a thousand newtons.
 formula-mechanics-pressure-force-explanation-school = From p = F/S we get F = p·S. The difference of the pressures on the two sides of a piston, times its area, is the force needed to pull it.
+
+formula-mechanics-hydrostatic-density = Density from the hydrostatic pressure
+formula-mechanics-hydrostatic-density-explanation-novice = The denser a liquid, the harder it presses at the same depth. So the pressure and the depth tell the density.
+formula-mechanics-hydrostatic-density-explanation-school = From p = ρ·g·h the density is ρ = p/(g·h). In the same way the difference of pressures Δp at two heights Δh apart gives the density of air: ρ = Δp/(g·Δh).
+
+formula-mechanics-hydrostatic-depth = Height of a column from the pressure
+formula-mechanics-hydrostatic-depth-h-name = height of the column of liquid
+formula-mechanics-hydrostatic-depth-explanation-novice = A liquid manometer shows a pressure as the height of water in its tube: the more the pressure, the higher the water rises.
+formula-mechanics-hydrostatic-depth-explanation-school = From p = ρ·g·h the height of a column is h = p/(ρ·g). A pressure of 1 kPa holds about 10 cm of water; mercury, 13.6 times denser, a column 13.6 times lower.

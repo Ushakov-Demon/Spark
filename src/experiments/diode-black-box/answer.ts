@@ -1,4 +1,5 @@
 import { msg, t } from '../../knowledge/messages.js';
+import { apply } from '../../domains/apply.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 import { both } from '../../scenarios/preset-kit.js';
 import type { Locale } from '../../knowledge/i18n.js';
@@ -21,7 +22,7 @@ export const answer_diode_black_box = (run: PresetRun): PresetAnswer => {
   const hi = fwd[fwd.length - 1];
   const ratio = lo && hi && lo !== hi ? hi.I / lo.I : 0;
   const times = lo && hi && lo !== hi ? hi.U / lo.U : 0;
-  const list = (xs: typeof rows, l: Locale) => xs.map((x) => `${x.U} ${t(l, 'unit-sym-V')} — ${mA(x.I, l)}${x.I >= x.div ? ` (R ≈ ${Om(x.U / x.I, l)})` : ''}`).join(', ');
+  const list = (xs: typeof rows, l: Locale) => xs.map((x) => `${x.U} ${t(l, 'unit-sym-V')} — ${mA(x.I, l)}${x.I >= x.div ? ` (R ≈ ${Om(apply('electrical.ohm-resistance', x.U, x.I), l)})` : ''}`).join(', ');
   return {
     ...(correct ? { correct } : {}),
     why: msg('diode-black-box-answer-why'),

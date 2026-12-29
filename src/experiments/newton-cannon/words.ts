@@ -72,7 +72,7 @@ export function board(c: CannonCommand, recs: readonly MeasurementRecord[], { in
   if ((c.angle ?? 0) !== 0 && outcomeOf(r) !== 'escapes') {
     const p = r.inputs?.['p'] ?? 0;
     const e = r.inputs?.['e'] ?? 0;
-    lines.push({ id: `cn-low:${i}`, title: t(locale, 'newton-cannon-board-low', { v: speedText(c.v, locale) }), formula: 'r_min = p / (1 + e)', numbers: `${sci(p, locale)} / (1 + ${sig(e, 3, locale)}) ≈ ${kmText(p / (1 + e), locale)} ${p / (1 + e) < earthR() ? '<' : '>'} R = ${kmText(earthR(), locale)}` });
+    lines.push({ id: `cn-low:${i}`, title: t(locale, 'newton-cannon-board-low', { v: speedText(c.v, locale) }), formula: 'r_min = p / (1 + e)', numbers: `${sci(p, locale)} / (1 + ${sig(e, 3, locale)}) ≈ ${kmText(apply('mechanics.orbit-perigee', p, e), locale)} ${apply('mechanics.orbit-perigee', p, e) < earthR() ? '<' : '>'} R = ${kmText(earthR(), locale)}` });
   }
   const title = t(locale, 'newton-cannon-board-shot', { v: speedText(c.v, locale), outcome: outcomeOf(r), angle: degText(c.angle ?? 0, locale), level: (c.angle ?? 0) === 0 ? 'yes' : 'no' });
   if (outcomeOf(r) === 'lands' && r.value !== null) {

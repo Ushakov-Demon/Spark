@@ -5,7 +5,7 @@ import { t } from '../../knowledge/messages.js';
 import { luminousFlux } from '../../domains/optics/formulas.js';
 import { lampEfficacy, type LampKind } from '../../equipment/lamps.js';
 
-/** The lamp's luminous flux, lm. */
+/** The lamp's luminous flux, lm — for the card's question; the bench works it out by the formula's id (the run records it). */
 export const lampFlux = (lamp: LampKind, power: number): number => luminousFlux(lampEfficacy(lamp, power), power);
 
 export const fluxText = (lm: number, l: Locale): string => `${sig(lm, 3, l)}\u00a0${t(l, 'unit-sym-lm')}`;

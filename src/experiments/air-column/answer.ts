@@ -1,4 +1,5 @@
 import { msg, t } from '../../knowledge/messages.js';
+import { apply } from '../../domains/apply.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 import { both } from '../../scenarios/preset-kit.js';
 import { airPlace, AIRSHIP, type AirWhere } from './bench.js';
@@ -14,10 +15,11 @@ export const answer_air_column = (run: PresetRun): PresetAnswer => {
   const p3 = at('airship');
   const p4 = at('high');
   const g = p1?.inputs?.['g'] ?? 9.80665;
-  const m = p1 ? p1.value! / g : null;
+  // The air above one square metre: its weight is the pressure's force on that metre.
+  const m = p1 ? apply('mechanics.weight-mass', apply('mechanics.pressure-force', p1.value!, 1), g) : null;
   const correct = m === null ? undefined : m > 5000 ? 'tonnes' : m > 300 ? 'car' : 'nothing';
   const hPa = (x: number, l: Locale) => `${sig(x / 100, 6, l)} ${t(l, 'air-column-answer-h-pa')}`;
-  const rho = p1 && p2 ? (p1.value! - p2.value!) / (g * ((p2.inputs?.['height'] ?? 0) - (p1.inputs?.['height'] ?? 0))) : null;
+  const rho = p1 && p2 ? apply('mechanics.hydrostatic-density', p1.value! - p2.value!, g, (p2.inputs?.['height'] ?? 0) - (p1.inputs?.['height'] ?? 0)) : null;
   return {
     ...(correct ? { correct } : {}),
     why: msg('air-column-answer-why'),

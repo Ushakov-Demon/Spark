@@ -1,4 +1,5 @@
 import { localized, msg, t as tl } from '../../knowledge/messages.js';
+import { apply } from '../../domains/apply.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 import { both, stepLine, STEPS_END } from '../../scenarios/preset-kit.js';
 import { type Locale, tr } from '../../knowledge/i18n.js';
@@ -10,7 +11,7 @@ export const answer_bubble_speed = (run: PresetRun): PresetAnswer => {
   const sizes = [...new Set(R.map((x) => Number(x.command['diameter'])))].sort((a, b) => a - b);
   const per = sizes.map((d) => {
     const laps = R.filter((x) => Number(x.command['diameter']) === d && x.record.quantity === 'time').map((x) => ({ s: x.record.inputs?.['mark'] ?? 0, t: x.record.value! }));
-    const vs = laps.filter((x) => x.t > 0).map((x) => x.s / x.t);
+    const vs = laps.filter((x) => x.t > 0).map((x) => apply('mechanics.speed', x.s, x.t));
     const v = vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : 0;
     return { d, laps, v, spread: vs.length ? (Math.max(...vs) - Math.min(...vs)) / v : 0 };
   });
@@ -37,7 +38,7 @@ export const answer_ball_in_liquids = (run: PresetRun): PresetAnswer => {
   const per = liquids.flatMap((liquid) => {
     const laps = R.filter((x) => x.command['liquid'] === liquid).map((x) => ({ s: x.record.inputs?.['mark'] ?? 0, t: x.record.value!, rho: x.record.inputs?.['density'] ?? 0, mu: x.record.inputs?.['viscosity'] ?? 0 }));
     const last = laps[laps.length - 1];
-    return last && last.t > 0 ? [{ liquid, v: last.s / last.t, t: last.t, s: last.s, rho: last.rho, mu: last.mu }] : [];
+    return last && last.t > 0 ? [{ liquid, v: apply('mechanics.speed', last.s, last.t), t: last.t, s: last.s, rho: last.rho, mu: last.mu }] : [];
   });
   const slowest = [...per].sort((a, b) => a.v - b.v)[0];
   const correct = slowest?.liquid;

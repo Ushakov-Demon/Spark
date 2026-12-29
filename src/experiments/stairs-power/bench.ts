@@ -35,7 +35,7 @@ export const stairsCommand: CommandHandler<StairsCommand> = {
     if (c.step === 'weigh') return done(measured('floor-scales', 'mass', round(c.mass, FLOOR_SCALES), c.mass, { division: FLOOR_SCALES }));
     if (!(Number.isInteger(c.steps) && c.steps >= 3 && c.steps <= 100)) return err(msg('stairs-power-wrong-steps'));
     if (!(c.rise >= 0.1 && c.rise <= 0.22)) return err(msg('stairs-power-wrong-rise'));
-    const height = c.steps * c.rise;
+    const height = apply('mechanics.row-length', c.steps, c.rise);
     if (c.step === 'measure') return done(measured('ruler', 'length', ruler(c.rise), c.rise, { steps: c.steps, height, division: RULER_DIVISION }));
     if (!(c.time > 0.5 && c.time <= 600)) return err(msg('stairs-power-wrong-time'));
     // Lifting oneself: a force equal to one's weight, along the height (the steps forward need no work against it).

@@ -1,4 +1,5 @@
 import { msg, t } from '../../knowledge/messages.js';
+import { apply } from '../../domains/apply.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 import { both, stepLine, STEPS_END } from '../../scenarios/preset-kit.js';
 import { DRAG_COEFFICIENTS, DRAG_MASS, DRAG_START, DRAG_TRACK, dragBody, type DragShape, dragShapeName, framesText, mediumDensity } from './bench.js';
@@ -16,8 +17,8 @@ export const answer_drag_form = (run: PresetRun): PresetAnswer => {
   const fr = (r: { value: number | null; inputs?: Record<string, number> }, l: Locale) => `${framesText(r.inputs?.['frames'] ?? 0, l)} (${formatMeasured('time', r.value!, 0.01, l)}, v ≈ ${sig(DRAG_TRACK / r.value!, 2, l)} ${t(l, 'unit-sym-m-per-s')})`;
   const { volume } = dragBody('ball');
   const rhoW = mediumDensity('water');
-  const Fd = DRAG_MASS * G - rhoW * G * volume;
-  const free = Math.sqrt((2 * (DRAG_START + DRAG_TRACK)) / G) - Math.sqrt((2 * DRAG_START) / G);
+  const Fd = apply('mechanics.weight', DRAG_MASS, G) - apply('mechanics.buoyant-force', rhoW, G, volume);
+  const free = apply('mechanics.accelerated-time', DRAG_START + DRAG_TRACK, G) - apply('mechanics.accelerated-time', DRAG_START, G);
   const ratio = rhoW / mediumDensity('air');
   const cd = (s: DragShape, l: Locale) => sig(DRAG_COEFFICIENTS[s].value, 3, l);
   return {

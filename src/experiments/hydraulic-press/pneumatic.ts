@@ -1,9 +1,9 @@
 import type { CommandHandler } from '../../core/commands.js';
+import { apply } from '../../domains/apply.js';
 import { err, ok } from '../../core/result.js';
 import { COMPONENTS } from '../../components/index.js';
 import { cite, sv } from '../../components/sourced.js';
 import { G, STANDARD_ATMOSPHERE } from '../../domains/mechanics/constants.js';
-import { compressedVolume, isothermalVolume, pressure, weight } from '../../domains/mechanics/formulas.js';
 import type { LocalizedText, Locale } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
@@ -31,9 +31,9 @@ export type PneumaticCommand =
   | { readonly type: 'lab.pneumatic'; readonly step: 'diameters' }
   | { readonly type: 'lab.pneumatic'; readonly step: 'push'; readonly medium: PneumaticMedium; readonly weights: number };
 
-const area = (d: number) => Math.PI * (d / 2) ** 2;
+const area = (d: number) => apply('mechanics.circle-area', d);
 /** All the air (or water) shut in the machine. */
-export const pneumaticVolume = (): number => area(SYRINGE_SMALL.value) * PNEUMATIC_PUSH + PNEUMATIC_WIDE + area(PNEUMATIC_TUBE.value) * PNEUMATIC_TUBE_LENGTH;
+export const pneumaticVolume = (): number => apply('mechanics.prism-volume', area(SYRINGE_SMALL.value), PNEUMATIC_PUSH) + PNEUMATIC_WIDE + apply('mechanics.prism-volume', area(PNEUMATIC_TUBE.value), PNEUMATIC_TUBE_LENGTH);
 
 export const pneumaticCommand: CommandHandler<PneumaticCommand> = {
   type: 'lab.pneumatic',
@@ -45,15 +45,15 @@ export const pneumaticCommand: CommandHandler<PneumaticCommand> = {
     const S1 = area(d1);
     const S2 = area(d2);
     // The load holds the wide piston down until the pressure inside grows by its weight over the piston's area.
-    const F = weight(c.weights * BENCH_WEIGHT.value, G);
-    const extra = pressure(F, S2);
+    const F = apply('mechanics.weight', c.weights * BENCH_WEIGHT.value, G);
+    const extra = apply('mechanics.pressure', F, S2);
     const V = pneumaticVolume();
     const p0 = STANDARD_ATMOSPHERE.value;
-    const squeezed = c.medium === 'air' ? isothermalVolume(V, p0, p0 + extra) : compressedVolume(V, COMPONENTS.water.phases.liquid!.compressibility!.value, extra);
+    const squeezed = c.medium === 'air' ? apply('mechanics.boyle', V, p0, p0 + extra) : apply('mechanics.compressibility', V, COMPONENTS.water.phases.liquid!.compressibility!.value, extra);
     const lost = V - squeezed;
     // The narrow piston first only squeezes what is inside; the rest of its push goes under the wide piston.
-    const dead = Math.min(PNEUMATIC_PUSH, lost / S1);
-    const rise = Math.max(0, S1 * PNEUMATIC_PUSH - lost) / S2;
+    const dead = Math.min(PNEUMATIC_PUSH, apply('mechanics.prism-side', lost, S1));
+    const rise = apply('mechanics.prism-side', Math.max(0, apply('mechanics.prism-volume', S1, PNEUMATIC_PUSH) - lost), S2);
     const inputs = { medium: c.medium === 'air' ? 0 : 1, weights: c.weights, load: F, extra, volume: V, squeezed: lost, push: PNEUMATIC_PUSH, division: RULER_DIVISION };
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [measured('ruler', 'length', ruler(dead), dead, { ...inputs, which: 4 }), measured('ruler', 'length', ruler(rise), rise, { ...inputs, which: 3 })] });
   },

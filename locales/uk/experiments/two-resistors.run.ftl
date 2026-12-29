@@ -15,3 +15,4 @@ two-resistors-board-numbers = виміряно
 two-resistors-board-title-3 = сума струмів у гілках — і загальний струм
 two-resistors-pair-answer-say = Напруги склалися — струм той самий!
 two-resistors-pair-answer-say-2 = Струми склалися — напруга та сама!
+two-resistors-board-resistance = опір: { $place }

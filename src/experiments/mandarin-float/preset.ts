@@ -22,7 +22,7 @@ export const preset_mandarin_float: Preset = varied(
     // The densities are the answer: chalked in once a guess is made.
     answerOnBoard: ['md:'],
     asides: [msg('mandarin-float-asides')],
-    formulas: ['mechanics.density', 'mechanics.buoyant-force', 'mechanics.submerged-share'],
+    formulas: ['mechanics.density', 'mechanics.density-volume', 'mechanics.buoyant-force', 'mechanics.submerged-share'],
     programs: [{ program: 'ua-nus-2023-holovko', grade: 7, topic: 'Тема 3. Тиск твердих тіл, рідин і газів', match: 'same', quote: 'Робота в групі для розв’язання проблем … Чому не тоне мандарин із шкуринкою?' }],
     expect: 'reached',
   },

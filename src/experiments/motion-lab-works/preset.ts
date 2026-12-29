@@ -60,7 +60,7 @@ export const preset_rotation_period: Preset = varied(
     choices: [ch('shorter', msg('motion-lab-works-rotation-period-choices')), ch('longer', msg('motion-lab-works-rotation-period-choices-2')), ch('same', msg('motion-lab-works-rotation-period-choices-3'))],
     choicesAt: 'end',
     asides: [msg('motion-lab-works-aside-hooke-conical')],
-    formulas: ['mechanics.period'],
+    formulas: ['mechanics.period', 'mechanics.frequency', 'mechanics.period-speed'],
     programs: [{ program: 'ua-nus-2023-kreminskyi', grade: 7, item: 'ЛР № 2', topic: 'Тема 2. Механічний рух', match: 'same', quote: '№ 2. Визначення періоду обертання тіла.', textbook: { source: 'ua-textbook-2024-bariakhtar-physics-7', at: 'лабораторна робота № 2, с. 87' } }],
     expect: 'reached',
   },

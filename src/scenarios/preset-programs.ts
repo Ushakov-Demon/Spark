@@ -17,14 +17,21 @@ export function presetPrograms(p: Preset): PresetProgram[] {
       .map((c) => ({ program: c.program, grade: c.grade, match: 'same' as const, quote: c.quote })),
   );
   const out: PresetProgram[] = [];
+  // The quotes each chip is made of: a quote inside a longer one of the same programme is said once, by the longer.
+  const pieces = new Map<PresetProgram, string[]>();
   for (const x of [...fromFormulas, ...(p.programs ?? [])]) {
     if (!getCurriculum(x.program)) continue;
     const same = out.find((y) => y.program === x.program && y.grade === x.grade && y.item === x.item);
-    if (!same) out.push(x);
-    else {
+    if (!same) {
+      out.push(x);
+      pieces.set(x, [x.quote]);
+    } else {
       // The same programme and grade from two places (a formula's quote and the preset's own): one chip, keeping the topic and the textbook.
-      const quote = same.quote.includes(x.quote) ? same.quote : `${same.quote} ${x.quote}`;
-      out[out.indexOf(same)] = { ...x, ...same, quote, ...(same.topic ?? x.topic ? { topic: same.topic ?? x.topic! } : {}), ...(same.textbook ?? x.textbook ? { textbook: same.textbook ?? x.textbook! } : {}) };
+      const had = pieces.get(same)!;
+      const parts = had.some((q) => q.includes(x.quote)) ? had : [...had.filter((q) => !x.quote.includes(q)), x.quote];
+      const merged: PresetProgram = { ...x, ...same, quote: parts.join(' '), ...(same.topic ?? x.topic ? { topic: same.topic ?? x.topic! } : {}), ...(same.textbook ?? x.textbook ? { textbook: same.textbook ?? x.textbook! } : {}) };
+      out[out.indexOf(same)] = merged;
+      pieces.set(merged, parts);
     }
   }
   return out;

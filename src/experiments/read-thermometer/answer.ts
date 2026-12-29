@@ -1,5 +1,6 @@
 import { COMPONENTS } from '../../components/index.js';
-import { ZERO_CELSIUS_IN_KELVIN } from '../../core/units.js';
+import { apply } from '../../domains/apply.js';
+import { kilograms, specificHeat, ZERO_CELSIUS_IN_KELVIN } from '../../core/units.js';
 import { sig } from '../../explain/format.js';
 import { msg, NO_TEXT, t } from '../../knowledge/messages.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
@@ -25,7 +26,7 @@ export const answer_read_thermometer = (run: PresetRun): PresetAnswer => {
   // How long to wait: till the bulb's excess is within half a division; and how little the water gave away for it.
   const gap = Math.abs(water - roomT);
   const wait = gap > div / 2 ? tau * Math.log(gap / (div / 2)) : 0;
-  const water1 = GLASS_WATER.value * COMPONENTS.water.phases.liquid!.specificHeat!.value;
+  const water1 = apply('thermal.heat-capacity', kilograms(GLASS_WATER.value), specificHeat(COMPONENTS.water.phases.liquid!.specificHeat!.value));
   const lost = (C * gap) / water1;
   const reached = still.find((x) => Math.abs(deg(x) - water) <= div / 2);
   return {

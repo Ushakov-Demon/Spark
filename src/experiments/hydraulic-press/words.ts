@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -75,7 +76,7 @@ export function board(c: MachineCommand, trace: readonly MeasurementRecord[], { 
   if (c.step === 'diameters') {
     const d1 = recs.find((x) => x.inputs?.['which'] === 1)?.value ?? 0;
     const d2 = recs.find((x) => x.inputs?.['which'] === 2)?.value ?? 0;
-    const pressAreas = d1 > 0 ? (d2 / d1) ** 2 : null;
+    const pressAreas = d1 > 0 ? apply('mechanics.circle-area', d2) / apply('mechanics.circle-area', d1) : null;
     out.push({ id: 'pd', title: t(locale, 'hydraulic-press-pd-title'), formula: `d₁ = ${cmT(d1)}, d₂ = ${cmT(d2)}` });
     if (pressAreas) out.push({ id: 'pS', title: t(locale, 'hydraulic-press-p-s-title'), formula: 'S₂ / S₁ = (d₂ / d₁)²', numbers: `(${n(d2 * 100)} / ${n(d1 * 100)})² ≈ ${n(pressAreas, 2)}` });
     return out;

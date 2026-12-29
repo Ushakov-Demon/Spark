@@ -1,4 +1,5 @@
 import { recordFormulas, type MeasurementRecord } from '../core/trace.js';
+import { apply } from '../domains/apply.js';
 import { COMPONENTS, molarMass as molarMassOf, NACL_SOLUTE } from '../components/index.js';
 import type { Command } from '../core/commands.js';
 import type { ExperimentResult } from '../core/experiment.js';
@@ -164,7 +165,7 @@ const LOCAL_ANSWERS: Readonly<Record<string, (run: PresetRun) => PresetAnswer>> 
     const last = rows[rows.length - 1];
     const ok = !!first && !!last && last !== first && last.t > first.t + 1;
     // α from the first and the last reading: by what share the resistance grew per degree.
-    const alpha = ok ? (last!.R - first!.R) / (first!.R * (last!.t - first!.t)) : 0;
+    const alpha = ok ? apply('electrical.temperature-coefficient', last!.R, first!.R, last!.t - first!.t) : 0;
     const table = COMPONENTS.copper.electrical?.temperatureCoefficient?.value ?? 0.00393;
     const grew = ok && last!.R - first!.R > 2 * first!.div;
     const fell = ok && first!.R - last!.R > 2 * first!.div;

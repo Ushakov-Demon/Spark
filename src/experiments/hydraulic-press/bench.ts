@@ -21,7 +21,7 @@ export const PRESS_PUSH = 0.06;
 const WEIGHT = 0.1;
 const RULER = 0.001;
 const read = (x: number) => Math.round(x / RULER) * RULER;
-const area = (d: number) => Math.PI * (d / 2) ** 2;
+const area = (d: number) => apply('mechanics.circle-area', d);
 
 /**
  * What the step does: measure the pistons' diameters; or put so many weights on the wide piston and push the
@@ -40,7 +40,7 @@ export const pressCommand: CommandHandler<PressCommand> = {
     const ruler = (h: number, which: number, extra: Record<string, number> = {}): MeasurementRecord => ({ kind: 'measurement', instrument: 'ruler', quantity: 'length', value: read(h), exact: h, entities: [], inputs: { which, division: RULER, ...extra } });
     if (c.step === 'diameters') return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [ruler(d1, 1), ruler(d2, 2)] });
     if (!(Number.isInteger(c.weights) && c.weights >= 1 && c.weights <= 8)) return err(msg('hydraulic-press-command-apply'));
-    const F2 = c.weights * WEIGHT * G;
+    const F2 = apply('mechanics.weight', c.weights * WEIGHT, G);
     const F1 = apply('mechanics.hydraulic', F2, area(d2), area(d1));
     if (c.step === 'lift') {
       const dyn = SCALES.dynamometer;
@@ -48,7 +48,7 @@ export const pressCommand: CommandHandler<PressCommand> = {
       return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [record] });
     }
     // The water pushed out of the narrow syringe goes into the wide one: S₁·l₁ = S₂·l₂.
-    const rise = (PRESS_PUSH * area(d1)) / area(d2);
+    const rise = apply('mechanics.prism-side', apply('mechanics.prism-volume', area(d1), PRESS_PUSH), area(d2));
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [ruler(rise, 3, { push: PRESS_PUSH, weights: c.weights })] });
   },
 };

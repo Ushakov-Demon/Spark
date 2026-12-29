@@ -1,4 +1,5 @@
 import { msg, t } from '../../knowledge/messages.js';
+import { apply } from '../../domains/apply.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 import { both, stepLine, STEPS_END } from '../../scenarios/preset-kit.js';
 import { type Locale, tr } from '../../knowledge/i18n.js';
@@ -10,7 +11,7 @@ import { COMPONENTS } from '../../components/index.js';
 export const answer_hydrostatic_paradox = (run: PresetRun): PresetAnswer => {
   const R = (run.readings ?? []).filter((x) => x.command.type === 'lab.vessel' && x.record.value !== null);
   const d = R.find((x) => x.command['step'] === 'bottom')?.record.value ?? 0;
-  const S = Math.PI * (d / 2) ** 2;
+  const S = apply('mechanics.circle-area', d);
   const shapes = (['straight', 'wide', 'narrow'] as const).flatMap((shape) => {
     const recs = R.filter((x) => x.command['shape'] === shape);
     const V = recs.find((x) => x.record.quantity === 'volume')?.record;
@@ -18,7 +19,7 @@ export const answer_hydrostatic_paradox = (run: PresetRun): PresetAnswer => {
     if (!V || !M) return [];
     const rho = M.inputs?.['rho'] ?? COMPONENTS.water.phases.liquid!.density!.value;
     const g = M.inputs?.['g'] ?? 9.81;
-    return [{ shape, V: V.value!, dh: M.value!, F: rho * g * M.value! * S, P: rho * g * V.value! }];
+    return [{ shape, V: V.value!, dh: M.value!, F: apply('mechanics.bottom-force', rho, g, M.value!, S), P: apply('mechanics.weight', apply('mechanics.density-mass', rho, V.value!), g) }];
   });
   // Alike if the manometer's readings differ by no more than half its division.
   const dhs = shapes.map((x) => x.dh);

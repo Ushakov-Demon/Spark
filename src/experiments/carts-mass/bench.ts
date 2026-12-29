@@ -54,7 +54,7 @@ export const cartsCommand: CommandHandler<CartsCommand> = {
     const { m1, m2, v1, v2 } = cartSpeeds(c.weights);
     if (c.mode === 'push') {
       const mm = (x: number) => Math.round(x / CART_DIVISION) * CART_DIVISION;
-      const trace: MeasurementRecord[] = [v1, v2].map((v, k) => ({ kind: 'measurement', instrument: 'ruler', quantity: 'length', value: mm(v * CART_TIME), exact: v * CART_TIME, entities: [], inputs: { which: k, time: CART_TIME, m1, m2, division: CART_DIVISION } }));
+      const trace: MeasurementRecord[] = [v1, v2].map((v, k) => ({ kind: 'measurement', instrument: 'ruler', quantity: 'length', value: mm(apply('mechanics.uniform-path', v, CART_TIME)), exact: apply('mechanics.uniform-path', v, CART_TIME), entities: [], inputs: { which: k, time: CART_TIME, m1, m2, division: CART_DIVISION } }));
       return ok({ state, kind: 'measurement', externalEnergy: 0, trace });
     }
     const m = c.cart === 2 ? m2 : m1;

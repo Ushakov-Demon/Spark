@@ -14,3 +14,10 @@ law-faraday-electrolysis = Faraday’s law of electrolysis
 law-faraday-electrolysis-statement-novice = A current can split liquids. The more charge passes, the more substance forms at the electrodes.
 law-faraday-electrolysis-statement-school = The mass of a substance released at an electrode in electrolysis is proportional to the charge passed through the electrolyte: m = k·q.
 law-faraday-electrolysis-story-school = Michael Faraday published the laws of electrolysis in 1833–1834. He also introduced the words we still use: electrolysis, electrode, electrolyte, anode, cathode, anion and cation. Splitting water by current into hydrogen and oxygen was first achieved by Nicholson and Carlisle back in 1800.
+
+formula-electrical-electrochemical-equivalent = Electrochemical equivalent
+formula-electrical-electrochemical-equivalent-m-name = mass of the substance put on the electrode
+formula-electrical-electrochemical-equivalent-t-name = time of the electrolysis
+formula-electrical-electrochemical-equivalent-k-name = electrochemical equivalent
+formula-electrical-electrochemical-equivalent-explanation-novice = The longer and stronger the current, the more copper settles on the electrode. Divide the copper’s mass by the current and the time: that is how much copper each coulomb brings.
+formula-electrical-electrochemical-equivalent-explanation-school = By Faraday’s first law m = k·I·t, so k = Δm/(I·t). For copper k ≈ 0.33 mg/C: each Cu²⁺ ion carries two electron charges.

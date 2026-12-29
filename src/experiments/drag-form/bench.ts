@@ -1,4 +1,5 @@
 import type { CommandHandler } from '../../core/commands.js';
+import { apply } from '../../domains/apply.js';
 import { err, ok } from '../../core/result.js';
 import type { MeasurementRecord } from '../../core/trace.js';
 import { cite, sv } from '../../components/sourced.js';
@@ -52,17 +53,17 @@ export const mediumDensity = (m: DragMedium): number => (m === 'air' ? AIR_DENSI
 
 /** The body's size across (m) and the area it shows to the flow (m²), moulded from the plasticine. */
 export function dragBody(shape: DragShape): { across: number; area: number; volume: number } {
-  const volume = DRAG_MASS / PLASTICINE_DENSITY.value;
+  const volume = apply('mechanics.density-volume', DRAG_MASS, PLASTICINE_DENSITY.value);
   if (shape === 'ball') {
     const d = Math.cbrt((6 * volume) / Math.PI);
-    return { across: d, area: (Math.PI * d * d) / 4, volume };
+    return { across: d, area: apply('mechanics.circle-area', d), volume };
   }
   if (shape === 'cube') {
     const a = Math.cbrt(volume);
-    return { across: a, area: a * a, volume };
+    return { across: a, area: apply('mechanics.rectangle-area', a, a), volume };
   }
   const side = Math.sqrt(volume / DRAG_PLATE);
-  return { across: side, area: side * side, volume };
+  return { across: side, area: apply('mechanics.rectangle-area', side, side), volume };
 }
 
 /** Falling from rest: how far in t seconds; the time to x; the steady speed (m/s) — all with quadratic drag. */
@@ -88,7 +89,7 @@ export const dragCommand: CommandHandler<DragCommand> = {
     const t = f.timeTo(DRAG_START + DRAG_TRACK) - f.timeTo(DRAG_START);
     // (Counted in frames: the time is a whole number of 1/30 s.)
     const frames = Math.round(t * DRAG_FPS);
-    const record: MeasurementRecord = { kind: 'measurement', instrument: 'video', quantity: 'time', value: frames / DRAG_FPS, exact: t, entities: [], inputs: { frames, fps: DRAG_FPS, track: DRAG_TRACK, steady: f.steady, area: dragBody(c.shape).area, cd: DRAG_COEFFICIENTS[c.shape].value, rho: mediumDensity(c.medium) } };
+    const record: MeasurementRecord = { kind: 'measurement', instrument: 'video', quantity: 'time', value: apply('mechanics.count-time', frames, DRAG_FPS), exact: t, entities: [], inputs: { frames, fps: DRAG_FPS, track: DRAG_TRACK, steady: f.steady, area: dragBody(c.shape).area, volume: dragBody(c.shape).volume, cd: DRAG_COEFFICIENTS[c.shape].value, rho: mediumDensity(c.medium) } };
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [record] });
   },
 };

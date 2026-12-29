@@ -1,4 +1,5 @@
 import { sig } from '../../explain/format.js';
+import { apply } from '../../domains/apply.js';
 import type { Locale } from '../../knowledge/i18n.js';
 import { msg, t, t as tl } from '../../knowledge/messages.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
@@ -10,7 +11,7 @@ export const answer_gear_train = (run: PresetRun): PresetAnswer => {
     const i = x.record.inputs ?? {};
     return { train: (x.command['train'] as number[]) ?? [], n1: i['driver'] ?? 1, n2: x.record.value!, z1: i['first'] ?? 0, z2: i['last'] ?? 0, same: i['same'] === 1 };
   });
-  const fits = rows.every((x) => Math.abs(x.n2 / x.n1 - x.z1 / x.z2) < 0.05);
+  const fits = rows.every((x) => Math.abs(x.n2 / x.n1 - apply('mechanics.gear-ratio', 1, x.z1, x.z2)) < 0.05);
   const pairsReverse = rows.filter((x) => x.train.length === 2).every((x) => !x.same);
   const correct = !rows.length ? undefined : fits && pairsReverse ? 'teeth' : 'same';
   const way = (same: boolean, l: Locale) => ((same ? tl(l, 'gear-train-way') : tl(l, 'gear-train-answer-way')));

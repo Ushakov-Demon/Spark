@@ -32,3 +32,15 @@ formula-mechanics-prism-side-h-name = the column’s height (or the base’s are
 formula-mechanics-prism-side-mechanics-formulas-beyond-curriculum = The volume of a column, V = S·h, comes from mathematics; grade 7 physics uses it to find a syringe’s piston area from its scale, or the height of a liquid column.
 formula-mechanics-prism-side-explanation-novice = Pour 10 mL into a narrow tube and the column is tall, into a wide one and it is low: the same volume spreads over the base.
 formula-mechanics-prism-side-explanation-school = The volume of a straight column (a prism, a cylinder) is V = S·h. So h = V/S, and likewise S = V/h: a syringe’s 1 mL scale of length l gives its piston’s area S = 1 mL / l.
+
+formula-mechanics-ball-volume = Volume of a ball
+formula-mechanics-ball-volume-d-name = diameter of the ball
+formula-mechanics-ball-volume-v-name = volume of the ball
+formula-mechanics-ball-volume-beyond-curriculum = The volume of a ball comes from geometry; in grade 7 physics it gives the volume of a bead, a balloon or a mandarin from its diameter.
+formula-mechanics-ball-volume-explanation-novice = A ball twice as wide holds eight times as much: the volume grows as the cube of the diameter.
+formula-mechanics-ball-volume-explanation-school = The volume of a ball is V = 4/3·π·r³ = π·D³/6. Because of the cube an error in the diameter is three times larger in the volume: 2 % in the diameter is 6 % in the volume.
+
+formula-mechanics-prism-volume = Volume of a column
+formula-mechanics-prism-volume-beyond-curriculum = The volume of a column V = S·h comes from mathematics; in grade 7 physics it tells how much water went into a tube.
+formula-mechanics-prism-volume-explanation-novice = A column of liquid in a tube is its cross-section times its height.
+formula-mechanics-prism-volume-explanation-school = The volume of an upright column (a prism, a cylinder) is V = S·h. For a tube of diameter d the cross-section is S = π·d²/4, so a rise Δh is ΔV = π·d²/4·Δh.

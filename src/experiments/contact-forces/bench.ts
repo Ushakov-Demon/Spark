@@ -45,7 +45,7 @@ const remanence = (m: TouchMagnet) => (m === 'neodymium' ? NEODYMIUM_REMANENCE :
 /** The pull between the magnet and the ball at a gap, N. */
 export const magnetPull = (gap: number, m: TouchMagnet): number => barMagnetPullOnBall(remanence(m), BAR_MAGNET.length.value, BAR_MAGNET.radius.value, gap, TOUCH_BALL.value, CARBON_STEEL_MU.value);
 /** How much lighter the magnet is on the scales, to their division, kg. */
-export const magnetLoss = (gap: number, m: TouchMagnet): number => toDivision(magnetPull(gap, m) / G);
+export const magnetLoss = (gap: number, m: TouchMagnet): number => toDivision(apply('mechanics.weight-mass', magnetPull(gap, m), G));
 
 export type TouchCase = 'magnet' | 'card' | 'comb' | 'table' | 'lifted' | 'fall';
 
@@ -72,7 +72,7 @@ export const touchCommand: CommandHandler<TouchCommand> = {
       const gap = c.gap ?? TOUCH_GAP;
       if (!(gap >= TOUCH_GAP_MIN)) return err(msg('contact-forces-bad-gap'));
       const F = magnetPull(gap, c.magnet ?? 'ferrite');
-      return done(measured('lab-balance', 'mass', toDivision(F / G), F / G, { ...flags(true, false), gap, division, g: G }));
+      return done(measured('lab-balance', 'mass', toDivision(apply('mechanics.weight-mass', F, G)), apply('mechanics.weight-mass', F, G), { ...flags(true, false), gap, division, g: G }));
     }
     if (c.case === 'comb') {
       const bit = PAPER_AREAL.value * PAPER_BIT.value ** 2;

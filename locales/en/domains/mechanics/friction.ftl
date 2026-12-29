@@ -13,3 +13,7 @@ law-friction-statement-novice = The harder a body is pressed to its support, the
 law-friction-statement-school = The force of sliding friction is directly proportional to the normal force: F = μ·N — and does not depend on the area with which the body touches its support.
 law-friction-story-school = Leonardo da Vinci described these rules as early as 1493, but his notes stayed unknown. The French physicist Guillaume Amontons rediscovered them in 1699, and Charles Coulomb studied friction further in 1785.
 law-friction-limits-school = It is an approximate law: μ depends on the state of the surfaces (wet, oiled, polished), and on very smooth or very soft surfaces the proportionality breaks down.
+
+formula-mechanics-friction-coefficient = Friction coefficient from a measurement
+formula-mechanics-friction-coefficient-explanation-novice = Pull the block steadily and read the dynamometer: that is the friction. Divide it by the force the block presses on the table with.
+formula-mechanics-friction-coefficient-explanation-school = From F = μ·N the coefficient is μ = F/N. When the block moves steadily the pull equals the friction; on a level table N equals the weight of the block with its weights.

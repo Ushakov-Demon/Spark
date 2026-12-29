@@ -32,3 +32,15 @@ formula-mechanics-prism-side-h-name = висота стовпчика (або п
 formula-mechanics-prism-side-mechanics-formulas-beyond-curriculum = Об’єм стовпчика V = S·h — з математики; у фізиці 7 класу ним знаходять площу поршня шприца за його шкалою чи висоту стовпчика рідини.
 formula-mechanics-prism-side-explanation-novice = Налий 10 мл у вузьку трубку — стовпчик буде високим, у широку — низьким: той самий об’єм розподіляється по площі основи.
 formula-mechanics-prism-side-explanation-school = Об’єм прямого стовпчика (призми, циліндра) V = S·h. Звідси h = V/S, а так само S = V/h: шкала шприца на 1 мл завдовжки l дає площу його поршня S = 1 мл / l.
+
+formula-mechanics-ball-volume = Об’єм кулі
+formula-mechanics-ball-volume-d-name = діаметр кулі
+formula-mechanics-ball-volume-v-name = об’єм кулі
+formula-mechanics-ball-volume-beyond-curriculum = Об’єм кулі — з геометрії; у фізиці 7 класу ним знаходять об’єм кульки, повітряної кулі чи мандарина за їхнім діаметром.
+formula-mechanics-ball-volume-explanation-novice = Удвічі більша куля вміщує у вісім разів більше: об’єм росте як куб діаметра.
+formula-mechanics-ball-volume-explanation-school = Об’єм кулі V = 4/3·π·r³ = π·D³/6. Через куб похибка діаметра втроє більша в об’ємі: 2 % у діаметрі — 6 % в об’ємі.
+
+formula-mechanics-prism-volume = Об’єм стовпчика
+formula-mechanics-prism-volume-beyond-curriculum = Об’єм стовпчика V = S·h — з математики; у фізиці 7 класу ним знаходять, скільки води ввійшло в трубку.
+formula-mechanics-prism-volume-explanation-novice = Стовпчик рідини в трубці — це площа її перерізу, помножена на висоту.
+formula-mechanics-prism-volume-explanation-school = Об’єм прямого стовпчика (призми, циліндра) V = S·h. Для трубки діаметра d переріз S = π·d²/4, тож підйом на Δh — це ΔV = π·d²/4·Δh.

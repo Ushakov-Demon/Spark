@@ -17,3 +17,7 @@ formula-mechanics-density-mass-v-name = об’єм
 formula-mechanics-density-mass-m-name = маса
 formula-mechanics-density-mass-explanation-novice = Літр води важить кілограм, літр олії — менше: маса залежить і від об’єму, і від того, що налито.
 formula-mechanics-density-mass-explanation-school = З означення густини ρ = m/V маємо m = ρ·V: однаковий об’єм різних речовин має різну масу.
+
+formula-mechanics-density-volume = Об’єм за масою й густиною
+formula-mechanics-density-volume-explanation-novice = Кожен грам води займає один кубічний сантиметр. Тож скільки грамів води витіснило тіло, стільки кубічних сантиметрів і його об’єм.
+formula-mechanics-density-volume-explanation-school = З ρ = m/V об’єм V = m/ρ. Так знаходять об’єм тіла неправильної форми: за масою витісненої рідини, поділеною на її густину.

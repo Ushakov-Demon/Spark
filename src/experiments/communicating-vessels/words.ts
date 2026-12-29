@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { G } from '../../domains/mechanics/constants.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -47,6 +48,8 @@ export function board(c: UtubeCommand, trace: readonly MeasurementRecord[], { in
   const hW = recs.find((x) => x.inputs?.['which'] === 0)?.value ?? 0;
   const rhoW = r.inputs?.['rhoWater'] ?? 0;
   out.push({ id: `uh:${ml}`, title: t(locale, 'communicating-vessels-board-title', { ml: String(ml) }), formula: `h_${t(locale, 'communicating-vessels-board-formula')} = ${cmT(hO)}, h_${t(locale, 'communicating-vessels-board-formula-2')} = ${cmT(hW)}` });
+  // The oil column balances the water's: both press on the boundary's level with the same p = ρ·g·h.
+  if (hO > 0) out.push({ id: `pU:${ml}`, title: t(locale, 'communicating-vessels-board-pressure', { ml: String(ml) }), formula: 'p = ρ_води·g·h_води', numbers: `${n(rhoW, 4)} · ${n(G, 3)} · ${n(hW, 3)} ≈ ${n(apply('mechanics.hydrostatic-pressure', rhoW, G, hW), 3)} ${t(locale, 'unit-sym-Pa')}` });
   if (hO > 0) out.push({ id: `rhoU:${ml}`, title: t(locale, 'communicating-vessels-board-title-2', { ml: String(ml) }), formula: t(locale, 'communicating-vessels-board-formula-3'), numbers: `${n(rhoW, 4)} · ${n(hW * 100)} / ${n(hO * 100)} ≈ ${n(apply('mechanics.communicating-vessels', rhoW, hW, hO), 3)} ${t(locale, 'unit-sym-kg-per-m3')}` });
   return out;
 }

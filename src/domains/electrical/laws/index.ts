@@ -7,6 +7,7 @@ import formula_electromagnet_compassField from './electromagnet/compass-field.js
 import law_electromagneticInduction from './electromagnetic-induction/law.js';
 import formula_electromagneticInduction_inducedEmf from './electromagnetic-induction/induced-emf.js';
 import law_faradayElectrolysis from './faraday-electrolysis/law.js';
+import formula_faradayElectrolysis_electrochemicalEquivalent from './faraday-electrolysis/electrochemical-equivalent.js';
 import formula_faradayElectrolysis_faradayMoles from './faraday-electrolysis/faraday-moles.js';
 import law_jouleLenz from './joule-lenz/law.js';
 import formula_jouleLenz_joulePower from './joule-lenz/joule-power.js';
@@ -21,6 +22,7 @@ import formula_parallel_parallelResistance from './parallel/parallel-resistance.
 import law_resistance from './resistance/law.js';
 import formula_resistance_cellResistance from './resistance/cell-resistance.js';
 import formula_resistance_resistanceTemperature from './resistance/resistance-temperature.js';
+import formula_resistance_temperatureCoefficient from './resistance/temperature-coefficient.js';
 import law_series from './series/law.js';
 import formula_series_seriesResistance from './series/series-resistance.js';
 import formula_series_seriesVoltage from './series/series-voltage.js';
@@ -41,6 +43,7 @@ export const ELECTRICAL_FORMULAS: readonly FormulaSpec[] = [
   formula_electricPower_power,
   formula_electromagnet_compassField,
   formula_electromagneticInduction_inducedEmf,
+  formula_faradayElectrolysis_electrochemicalEquivalent,
   formula_faradayElectrolysis_faradayMoles,
   formula_jouleLenz_joulePower,
   formula_ohm_cellCurrent,
@@ -51,6 +54,7 @@ export const ELECTRICAL_FORMULAS: readonly FormulaSpec[] = [
   formula_parallel_parallelResistance,
   formula_resistance_cellResistance,
   formula_resistance_resistanceTemperature,
+  formula_resistance_temperatureCoefficient,
   formula_series_seriesResistance,
   formula_series_seriesVoltage,
 ];

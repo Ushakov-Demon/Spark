@@ -1,4 +1,5 @@
 import { t, t as tl } from '../../knowledge/messages.js';
+import { apply } from '../../domains/apply.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 import { both, stepLine, STEPS_END } from '../../scenarios/preset-kit.js';
 import type { Locale } from '../../knowledge/i18n.js';
@@ -11,7 +12,7 @@ export const answer_hydraulic_press = (run: PresetRun): PresetAnswer => {
   const d2 = R.find((x) => x.record.inputs?.['which'] === 2)?.record.value ?? 0;
   const lifts = R.filter((x) => x.command['step'] === 'lift').map((x) => ({ n: Number(x.command['weights']), F1: x.record.value!, F2: x.record.inputs?.['load'] ?? 0 }));
   const travel = R.find((x) => x.command['step'] === 'travel')?.record;
-  const areas = d1 > 0 ? (d2 / d1) ** 2 : 0;
+  const areas = d1 > 0 ? apply('mechanics.circle-area', d2) / apply('mechanics.circle-area', d1) : 0;
   const diam = d1 > 0 ? d2 / d1 : 0;
   const gains = lifts.filter((x) => x.F1 > 0).map((x) => x.F2 / x.F1);
   const gain = gains.length ? gains.reduce((a, b) => a + b, 0) / gains.length : 0;

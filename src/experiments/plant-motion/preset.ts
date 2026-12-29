@@ -23,7 +23,7 @@ export const preset_plant_motion: Preset = varied(
     choices: (['snail', 'bamboo', 'same'] as const).map((id) => ch(id, msg(`plant-motion-choice-${id}`))),
     answerOnBoard: ['pm-shoot:', 'pm-trap:'],
     asides: [msg('plant-motion-aside-darwin')],
-    formulas: ['mechanics.average-speed'],
+    formulas: ['mechanics.average-speed', 'mechanics.speed'],
     programs: [{ program: 'ua-nus-2023-holovko', grade: 7, topic: 'Тема 1. Механічний рух', match: 'same', quote: 'моделювання: відносності руху; реальних природних рухів; рухів тварин і рослин' }],
     expect: 'reached',
   },

@@ -50,7 +50,7 @@ export const plantCommand: CommandHandler<PlantCommand> = {
     // The frames from the first move to shut: the time to a frame.
     const frames = Math.round(TRAP_CLOSE.value * c.fps);
     if (frames < 1) return err(msg('plant-motion-too-slow-camera', { t: (l) => `${sig(TRAP_CLOSE.value, 2, l)} ${t(l, 'unit-sym-s')}`, fps: (l) => sig(c.fps, 3, l) }));
-    const time = frames / c.fps;
+    const time = apply('mechanics.count-time', frames, c.fps);
     const record: MeasurementRecord = { kind: 'measurement', instrument: 'camera', quantity: 'time', value: time, exact: TRAP_CLOSE.value, entities: [], inputs: { frames, fps: c.fps, division: 1 / c.fps, path: TRAP_EDGE_PATH.value, v: apply('mechanics.average-speed', TRAP_EDGE_PATH.value, time) } };
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [record] });
   },

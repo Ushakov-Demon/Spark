@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { sig } from '../../explain/format.js';
 import { apply } from '../../domains/apply.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -48,6 +49,7 @@ export function board(c: PairCommand, trace: readonly MeasurementRecord[], { ind
   const sub = at === 'r1' ? '₁' : at === 'r2' ? '₂' : '';
   const place = at === 'both' ? (series ? t(locale, 'two-resistors-board-place') : t(locale, 'two-resistors-board-place-2')) : t(locale, 'two-resistors-board-place-3', { value: at === 'r1' ? 1 : 2 });
   out.push({ id: `pair:${i}`, title: t(locale, 'two-resistors-board-title', { place }), formula: series ? `I = ${A(I)}, U${sub} = ${V(U)}` : `I${sub} = ${A(I)}, U = ${V(U)}` });
+  if (I > 0) out.push({ id: `R:${i}`, title: t(locale, 'two-resistors-board-resistance', { place }), formula: 'R = U / I', numbers: `${V(U)} / ${A(I)} ≈ ${sig(apply('electrical.ohm-resistance', U, I), 2, locale)} ${t(locale, 'unit-sym-ohm')}` });
   const { r1, r2, both } = pair;
   if (r1 && r2 && both) {
     out.push(series

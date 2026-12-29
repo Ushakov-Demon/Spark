@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -44,7 +45,7 @@ export function board(c: LeverCommand, trace: readonly MeasurementRecord[], { in
   const dyn = r.instrument === 'dynamometer';
   const F2s = dyn ? formatMeasured('force', r.value, 0.1, locale) : F2(r.value!);
   const Nm = t(locale, 'unit-sym-N-m');
-  out.push({ id: `M1:${i}`, title: t(locale, 'lever-moments-board-title', { F1: F2(F1), l1: cm(l1) }), formula: 'M₁ = F₁·l₁', numbers: `${F2(F1)} · ${n(l1)} ${t(locale, 'unit-sym-m')} ≈ ${n(F1 * l1, 3)} ${Nm}` });
-  out.push({ id: `M2:${i}`, title: dyn ? (t(locale, 'lever-moments-board-title-2', { l2: cm(l2) })) : t(locale, 'lever-moments-board-title-3', { F2s, l2: cm(l2) }), formula: 'M₂ = F₂·l₂', numbers: `${F2s} · ${n(l2)} ${t(locale, 'unit-sym-m')} ≈ ${n(r.value! * l2, 3)} ${Nm}` });
+  out.push({ id: `M1:${i}`, title: t(locale, 'lever-moments-board-title', { F1: F2(F1), l1: cm(l1) }), formula: 'M₁ = F₁·l₁', numbers: `${F2(F1)} · ${n(l1)} ${t(locale, 'unit-sym-m')} ≈ ${n(apply('mechanics.moment', F1, l1), 3)} ${Nm}` });
+  out.push({ id: `M2:${i}`, title: dyn ? (t(locale, 'lever-moments-board-title-2', { l2: cm(l2) })) : t(locale, 'lever-moments-board-title-3', { F2s, l2: cm(l2) }), formula: 'M₂ = F₂·l₂', numbers: `${F2s} · ${n(l2)} ${t(locale, 'unit-sym-m')} ≈ ${n(apply('mechanics.moment', r.value!, l2), 3)} ${Nm}` });
   return out;
 }

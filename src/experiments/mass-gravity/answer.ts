@@ -1,4 +1,5 @@
 import { sig } from '../../explain/format.js';
+import { apply } from '../../domains/apply.js';
 import { tr, type Locale } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
@@ -12,12 +13,12 @@ export const answer_mass_gravity = (run: PresetRun): PresetAnswer => {
   const bodies = R.filter((x) => x.c.body === 'weights');
   const block = R.find((x) => x.c.body !== 'weights');
   // The force on each kilogram, from the readings: the same for every body — within what the instruments can tell.
-  const ratios = bodies.map((x) => x.F / x.c.mass);
+  const ratios = bodies.map((x) => apply('mechanics.weight-per-mass', x.F, x.c.mass));
   const mean = ratios.reduce((a, b) => a + b, 0) / Math.max(1, ratios.length);
   const slack = Math.max(0.05, ...bodies.map((x) => x.division / 2 / x.F)) * 2;
   const same = ratios.every((r) => Math.abs(r - mean) <= slack * mean);
   // (Else: does the force per kilogram fall or rise with the mass?)
-  const byMass = [...bodies].sort((a, b) => a.c.mass - b.c.mass).map((x) => x.F / x.c.mass);
+  const byMass = [...bodies].sort((a, b) => a.c.mass - b.c.mass).map((x) => apply('mechanics.weight-per-mass', x.F, x.c.mass));
   const correct = same || byMass.length < 2 ? 'proportional' : byMass[byMass.length - 1]! < byMass[0]! ? 'slower' : 'proportional';
   const N = (x: { F: number; division: number }, l: Locale) => formatMeasured('force', x.F, x.division, l);
   const g = (l: Locale) => sig(mean, 2, l);

@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import { G } from '../../domains/mechanics/constants.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
@@ -32,7 +33,7 @@ export function board(c: TouchCommand, trace: readonly MeasurementRecord[], { in
   const title = t(l, `contact-forces-${c.case}-title`);
   const value = r.value ?? 0;
   const dm = `${t(l, 'contact-forces-board-loss')} · g`;
-  if (c.case === 'magnet' || c.case === 'card') return [{ id: `tc:${i}`, title, formula: `F = ${dm}`, numbers: value > 0 ? `${formatMeasured('mass', value, 1e-5, l)} · ${gText(l)} = ${forceText(value * G, l)}` : t(l, 'contact-forces-below-division') }];
+  if (c.case === 'magnet' || c.case === 'card') return [{ id: `tc:${i}`, title, formula: `F = ${dm}`, numbers: value > 0 ? `${formatMeasured('mass', value, 1e-5, l)} · ${gText(l)} = ${forceText(apply('mechanics.weight', value, G), l)}` : t(l, 'contact-forces-below-division') }];
   if (c.case === 'comb') {
     const bit = r.inputs?.['bit'] ?? 0;
     return [{ id: `tc:${i}`, title, formula: 'F > P = m · g', numbers: `${sig(bit * 1e6, 2, l)} ${t(l, 'unit-sym-mg')} · ${gText(l)} = ${forceText(r.inputs?.['bitWeight'] ?? 0, l)}` }];

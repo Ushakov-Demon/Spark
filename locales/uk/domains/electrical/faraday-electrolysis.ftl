@@ -14,3 +14,10 @@ law-faraday-electrolysis = Закон Фарадея для електроліз
 law-faraday-electrolysis-statement-novice = Струм може розкладати рідини. Що більше заряду пройшло, то більше речовини виділилося на електродах.
 law-faraday-electrolysis-statement-school = Маса речовини, що виділилася на електроді під час електролізу, прямо пропорційна заряду, який пройшов через електроліт: m = k·q.
 law-faraday-electrolysis-story-school = Майкл Фарадей опублікував закони електролізу в 1833–1834 роках. Він же ввів слова, якими ми користуємося досі: електроліз, електрод, електроліт, анод, катод, аніон і катіон. А розкласти воду струмом на водень і кисень уперше вдалося Ніколсону й Карлайлу ще в 1800 році.
+
+formula-electrical-electrochemical-equivalent = Електрохімічний еквівалент
+formula-electrical-electrochemical-equivalent-m-name = маса речовини, що виділилася на електроді
+formula-electrical-electrochemical-equivalent-t-name = час електролізу
+formula-electrical-electrochemical-equivalent-k-name = електрохімічний еквівалент
+formula-electrical-electrochemical-equivalent-explanation-novice = Що довше й сильніше йде струм, то більше міді осідає на електроді. Поділи масу міді на струм і час — вийде, скільки міді приносить кожен кулон.
+formula-electrical-electrochemical-equivalent-explanation-school = За першим законом Фарадея m = k·I·t, тож k = Δm/(I·t). Для міді k ≈ 0,33 мг/Кл: кожен іон Cu²⁺ несе два заряди електрона.

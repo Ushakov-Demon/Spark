@@ -17,7 +17,7 @@ export const preset_air_column: Preset = varied(
     choices: [ch('nothing', msg('air-column-choices')), ch('car', msg('air-column-choices-2')), ch('tonnes', msg('air-column-choices-3'))],
     answerOnBoard: ['am:'],
     asides: [msg('air-column-aside-everest')],
-    formulas: ['mechanics.pressure', 'mechanics.hydrostatic-pressure'],
+    formulas: ['mechanics.pressure-force', 'mechanics.weight-mass', 'mechanics.hydrostatic-density'],
     programs: [{ program: 'ua-nus-2023-holovko', grade: 7, topic: 'Тема 2. Взаємодія тіл. Сила', match: 'same', quote: 'впливу земного тяжіння на організми, газову оболонку Землі' }],
     expect: 'reached',
   },

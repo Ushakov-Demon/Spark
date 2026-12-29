@@ -17,3 +17,7 @@ formula-mechanics-density-mass-v-name = the volume
 formula-mechanics-density-mass-m-name = the mass
 formula-mechanics-density-mass-explanation-novice = A litre of water weighs a kilogram, a litre of oil less: the mass depends both on the volume and on what is poured.
 formula-mechanics-density-mass-explanation-school = From the definition of density ρ = m/V, m = ρ·V: the same volume of different substances has different masses.
+
+formula-mechanics-density-volume = Volume from the mass and the density
+formula-mechanics-density-volume-explanation-novice = Each gram of water takes one cubic centimetre. So as many grams of water as a body pushes aside, so many cubic centimetres is its volume.
+formula-mechanics-density-volume-explanation-school = From ρ = m/V the volume is V = m/ρ. This is how the volume of an odd-shaped body is found: from the mass of the liquid it pushes aside, divided by the liquid’s density.

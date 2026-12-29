@@ -1,4 +1,5 @@
 import type { ExperimentLogEntry } from '../../core/experiment.js';
+import { apply } from '../../domains/apply.js';
 import type { MeasurementRecord } from '../../core/trace.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
@@ -35,7 +36,7 @@ export function board(c: PullCommand, trace: readonly MeasurementRecord[], { ind
   void before;
   const N = r.inputs?.['N'] ?? 0;
   const how = c.face === 'narrow' ? t(locale, 'sliding-friction-board-how') : c.surface === 'paper' ? t(locale, 'sliding-friction-board-how-2') : '';
-  out.push({ id: `mu:${i}`, title: t(locale, 'sliding-friction-board-title-3', { how, value: c.weights === 0 ? t(locale, 'sliding-friction-board-title') : t(locale, 'sliding-friction-board-title-2', { weights: String(c.weights) }) }), formula: 'μ = F / N', numbers: `${formatMeasured('force', r.value!, 0.1, locale)} / ${F2(N)} ≈ ${n(r.value! / N, 2)}` });
+  out.push({ id: `mu:${i}`, title: t(locale, 'sliding-friction-board-title-3', { how, value: c.weights === 0 ? t(locale, 'sliding-friction-board-title') : t(locale, 'sliding-friction-board-title-2', { weights: String(c.weights) }) }), formula: 'μ = F / N', numbers: `${formatMeasured('force', r.value!, 0.1, locale)} / ${F2(N)} ≈ ${n(apply('mechanics.friction-coefficient', r.value!, N), 2)}` });
   return out;
   return out;
 }

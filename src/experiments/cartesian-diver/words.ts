@@ -65,7 +65,7 @@ export function board(c: DiverCommand, trace: readonly MeasurementRecord[], { in
   }
   // The water that came in took the place of so much air: a column of the tube, S·Δh.
   const d = r.inputs?.['tube'] ?? 0.004;
-  const dV = Math.PI * (d / 2) ** 2 * r.value;
+  const dV = apply('mechanics.prism-volume', apply('mechanics.circle-area', d), r.value);
   const V = reading(before, 'volume')?.value ?? null;
   const rho = r.inputs?.['water'] ?? COMPONENTS.water.phases.liquid!.density!.value;
   const what = c.step === 'release' ? t(locale, 'cartesian-diver-board-what') : lightSqueeze(c.press) ? t(locale, 'cartesian-diver-board-what-2') : t(locale, 'cartesian-diver-board-what-3');

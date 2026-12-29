@@ -1,4 +1,5 @@
 import { msg, t } from '../../knowledge/messages.js';
+import { apply } from '../../domains/apply.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 import { both, stepLine, STEPS_END } from '../../scenarios/preset-kit.js';
 import type { Locale } from '../../knowledge/i18n.js';
@@ -10,7 +11,7 @@ export const answer_hooke_spring = (run: PresetRun): PresetAnswer => {
   const r = (run.readings ?? []).filter((x) => x.command.type === 'lab.stretch' && x.record.value !== null);
   const l0 = r.find((x) => x.command['weights'] === 0)?.record.value ?? null;
   const rows = r.filter((x) => Number(x.command['weights']) > 0).map((x) => ({ n: Number(x.command['weights']), F: x.record.inputs?.['F'] ?? 0, x: x.record.value! - (l0 ?? 0) }));
-  const ks = rows.map((x) => x.F / x.x);
+  const ks = rows.map((x) => apply('mechanics.stiffness', x.F, x.x));
   const kMean = ks.reduce((a, b) => a + b, 0) / Math.max(1, ks.length);
   const spread = ks.length ? (Math.max(...ks) - Math.min(...ks)) / kMean : 0;
   const first = rows[0];

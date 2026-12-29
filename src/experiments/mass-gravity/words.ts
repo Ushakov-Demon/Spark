@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import { tr, type Locale, type LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -33,6 +34,6 @@ export function board(c: MgCommand, trace: readonly MeasurementRecord[], { index
   const m = `${sig(c.mass, 3, locale)} ${t(locale, 'unit-sym-kg')}`;
   return [
     { id: `mg:${i}`, title: what(c, locale), formula: `F = ${F}` },
-    { id: `mg-ratio:${i}`, title: t(locale, 'mass-gravity-board-ratio', { what: what(c, locale) }), formula: `F / m = ${F} / ${m} ≈ ${sig(r.value / c.mass, 2, locale)} ${t(locale, 'unit-sym-N-per-kg')}` },
+    { id: `mg-ratio:${i}`, title: t(locale, 'mass-gravity-board-ratio', { what: what(c, locale) }), formula: `F / m = ${F} / ${m} ≈ ${sig(apply('mechanics.weight-per-mass', r.value, c.mass), 2, locale)} ${t(locale, 'unit-sym-N-per-kg')}` },
   ];
 }

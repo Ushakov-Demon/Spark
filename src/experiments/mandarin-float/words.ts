@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import { tr, type Locale, type LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -15,9 +16,9 @@ export const busy = (c: MandarinCommand): LocalizedText => (c.step === 'peel' ? 
 
 const mass = (r: MeasurementRecord, l: Locale) => formatMeasured('mass', r.value, r.inputs?.['division'] ?? 1e-5, l);
 /** A body under the liquid: its volume from what the balance showed, mL. */
-export const volumeOf = (r: MeasurementRecord): number => (r.value ?? 0) / (r.inputs?.['liquid'] ?? COMPONENTS.water.phases.liquid!.density!.value);
+export const volumeOf = (r: MeasurementRecord): number => apply('mechanics.density-volume', r.value ?? 0, r.inputs?.['liquid'] ?? COMPONENTS.water.phases.liquid!.density!.value);
 /** Its density, from the readings: its mass over its volume, kg/m³. */
-export const densityOf = (r: MeasurementRecord): number => (r.inputs?.['mass'] ?? 0) / Math.max(1e-12, volumeOf(r));
+export const densityOf = (r: MeasurementRecord): number => apply('mechanics.density', r.inputs?.['mass'] ?? 0, Math.max(1e-12, volumeOf(r)));
 const mL = (V: number, l: Locale) => `${sig(V * 1e6, 3, l)} ${t(l, 'unit-sym-mL')}`;
 export const gcm3 = (rho: number, l: Locale) => `${sig(rho / 1000, 3, l)} ${t(l, 'unit-sym-g-per-cm3')}`;
 

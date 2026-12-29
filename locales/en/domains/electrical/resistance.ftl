@@ -20,3 +20,7 @@ law-resistance = Electrical resistance
 law-resistance-statement-novice = Resistance shows how much a material “gets in the way” of a current. A metal hardly does, salt water a little, pure water and oil a lot.
 law-resistance-statement-school = The resistance of a conductor is R = ρ·L/S: the longer the conductor and the smaller its cross-section, the larger the resistance; ρ is the resistivity of the material.
 law-resistance-story-school = This is the definition of a physical quantity; its unit is named after Georg Ohm.
+
+formula-electrical-temperature-coefficient = Temperature coefficient from a measurement
+formula-electrical-temperature-coefficient-explanation-novice = A warmed wire has more resistance. Divide the gain in resistance by the starting resistance and by how many degrees the wire warmed.
+formula-electrical-temperature-coefficient-explanation-school = From R = R₀(1 + α·Δt) the coefficient is α = (R − R₀)/(R₀·Δt): the share the resistance grows by for each degree. For copper α ≈ 0.0039 1/°C.

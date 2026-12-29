@@ -1,4 +1,5 @@
 import { msg, t } from '../../knowledge/messages.js';
+import { apply } from '../../domains/apply.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 import { both, stepLine, STEPS_END } from '../../scenarios/preset-kit.js';
 import type { Locale } from '../../knowledge/i18n.js';
@@ -28,7 +29,7 @@ export const answer_friction_factors = (run: PresetRun): PresetAnswer => {
 export const answer_friction_coefficient = (run: PresetRun): PresetAnswer => {
   const rows = (run.readings ?? []).filter((x) => x.command.type === 'lab.pull' && x.record.value !== null).map((x) => ({ n: Number(x.command['weights']), F: x.record.value!, N: x.record.inputs?.['N'] ?? 1 }));
   const P = (run.readings ?? []).find((x) => x.command.type === 'lab.hang')?.record.value ?? null;
-  const mus = rows.map((x) => x.F / x.N);
+  const mus = rows.map((x) => apply('mechanics.friction-coefficient', x.F, x.N));
   const mean = mus.reduce((a, b) => a + b, 0) / Math.max(1, mus.length);
   const trend = rows.length >= 2 ? (mus[mus.length - 1]! - mus[0]!) / mean : 0;
   const correct = rows.length < 2 ? undefined : Math.abs(trend) < 0.25 ? 'same' : trend > 0 ? 'grows' : 'falls';

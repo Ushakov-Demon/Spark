@@ -6,7 +6,7 @@ import type { LampKind } from '../../equipment/lamps.js';
 import { msg } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
 import { lengthText } from './words.js';
-import { lampFlux } from './shared.js';
+import { lampEfficacy } from '../../equipment/lamps.js';
 import { apply } from '../../domains/apply.js';
 export { lampFlux } from './shared.js';
 
@@ -36,7 +36,7 @@ export const luxmeterCommand: CommandHandler<LuxmeterCommand> = {
   type: 'lab.luxmeter',
   apply(state, c) {
     if (!(c.power > 0 && Number.isFinite(c.power))) return err(msg('light-meter-bad-power'));
-    const flux = lampFlux(c.lamp, c.power);
+    const flux = apply('optics.luminous-flux', lampEfficacy(c.lamp, c.power), c.power);
     // The meter cannot be inside the bulb; and turned edge-on (90°) or away it catches no light from it.
     if (!(c.r > BULB_RADIUS.value && Number.isFinite(c.r))) return err(msg('light-meter-bad-r', { min: (l) => lengthText(BULB_RADIUS.value, l) }));
     const tilt = c.tilt ?? 0;

@@ -17,7 +17,7 @@ export const preset_depth_pressure: Preset = varied(
     choicesAt: 'end',
     answerOnBoard: ['rhoD:'],
     asides: [msg('depth-pressure-aside-trieste')],
-    formulas: ['mechanics.hydrostatic-pressure'],
+    formulas: ['mechanics.hydrostatic-pressure', 'mechanics.hydrostatic-density'],
     programs: [{ program: 'ua-nus-2023-holovko', grade: 7, topic: 'Тема 3. Тиск твердих тіл, рідин і газів', match: 'same', quote: 'Дослідження: … зміни тиску в рідині з глибиною; … вимірювання й визначення: атмосферного й гідростатичного тиску' }],
     expect: 'reached',
   },

@@ -33,20 +33,14 @@ const NAMED_NOT_APPLIED: Readonly<Record<string, readonly string[]>> = {
   'lever-balance': ['mechanics.weight'],
   'liquid-tower': ['mechanics.density'],
   'roots-gravity': ['mechanics.density', 'mechanics.weight'],
-  'air-column': ['mechanics.pressure', 'mechanics.hydrostatic-pressure'],
   'scales-diy': ['mechanics.density', 'mechanics.weight'],
   'dyno-diy': ['mechanics.hooke'],
-  'communicating-vessels': ['mechanics.hydrostatic-pressure'],
   'fountain-model': ['mechanics.potential-energy'],
-  'hydraulic-press': ['mechanics.pressure', 'mechanics.boyle'],
   'atmospheric-pressure': ['mechanics.pressure'],
   'cartesian-diver': ['mechanics.buoyant-force', 'mechanics.submerged-share'],
   'balloon-lift': ['mechanics.buoyant-force', 'mechanics.density'],
   'paper-cups': ['mechanics.pressure', 'mechanics.moment'],
-  'mandarin-float': ['mechanics.buoyant-force', 'mechanics.submerged-share'],
-  'stairs-power': ['mechanics.potential-energy'],
-  'series-circuit': ['electrical.ohm-resistance'],
-  'parallel-circuit': ['electrical.ohm-resistance'],
+  'mandarin-float': ['mechanics.buoyant-force'],
 };
 
 describe('the laws of a run: what it applied, not a list beside it', () => {

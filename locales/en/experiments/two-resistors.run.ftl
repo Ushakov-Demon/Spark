@@ -15,3 +15,4 @@ two-resistors-board-numbers = measured
 two-resistors-board-title-3 = the branch currents added — and the total
 two-resistors-pair-answer-say = The voltages add up — the current is the same!
 two-resistors-pair-answer-say-2 = The currents add up — the voltage is the same!
+two-resistors-board-resistance = the resistance: { $place }

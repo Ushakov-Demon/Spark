@@ -1,6 +1,7 @@
 import type { ExperimentLogEntry } from '../../core/experiment.js';
+import { apply } from '../../domains/apply.js';
 import type { MeasurementRecord } from '../../core/trace.js';
-import { METRIC_HORSEPOWER } from '../../domains/mechanics/constants.js';
+import { G, METRIC_HORSEPOWER } from '../../domains/mechanics/constants.js';
 import { sig } from '../../explain/format.js';
 import { NUMBER_LOCALE, type Locale, type LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -54,7 +55,7 @@ export function board(c: StairsCommand, trace: readonly MeasurementRecord[], { i
   const pace = c.pace === 'run' ? t(locale, 'stairs-power-shown-2') : t(locale, 'stairs-power-shown-3');
   const N = inp['power'] ?? 0;
   return [
-    { id: `sA:${i}`, title: t(locale, 'stairs-power-board-title-3', { pace }), formula: 'A = m·g·h', numbers: `${sig(m, 3, locale)} · ${sig(inp['force'] && m ? inp['force'] / m : 9.81, 3, locale)} · ${sig(inp['height'] ?? 0, 3, locale)} ≈ ${J(inp['work'] ?? 0, locale)}` },
+    { id: `sA:${i}`, title: t(locale, 'stairs-power-board-title-3', { pace }), formula: 'A = m·g·h', numbers: `${sig(m, 3, locale)} · ${sig(G, 3, locale)} · ${sig(inp['height'] ?? 0, 3, locale)} ≈ ${J(apply('mechanics.potential-energy', m, G, inp['height'] ?? 0), locale)}` },
     { id: `sN:${i}`, title: t(locale, 'stairs-power-board-title-4', { pace, value: W(METRIC_HORSEPOWER.value, locale) }), formula: 'N = A / t', numbers: `${J(inp['work'] ?? 0, locale)} / ${s(r.value, locale)} ≈ ${W(N, locale)} ≈ ${sig(N / METRIC_HORSEPOWER.value, 2, locale)} ${t(locale, 'stairs-power-answer-hp-of')}` },
   ];
 }

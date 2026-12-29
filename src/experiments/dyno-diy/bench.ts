@@ -25,7 +25,7 @@ export const APPLE: SourcedValue = sv(0.1, 'kg', 'a small apple', 'single-source
 export const DYNO_RULER = 0.001;
 export const DYNO_DIVISION = 0.1;
 /** How far the pointer goes for a force, m. */
-export const pointerAt = (force: number): number => force / BENCH_SPRING_K.value;
+export const pointerAt = (force: number): number => apply('mechanics.stretch', force, BENCH_SPRING_K.value);
 
 export type DynoStep = 'marks' | 'scale' | 'apple' | 'egg';
 /** A step: the marks for 1, 2, 3 weights; the scale divided; the apple; the egg. */
@@ -39,7 +39,7 @@ const marks = (): number[] => [1, 2, 3].map((n) => Math.round(pointerAt(n * BENC
 /** The newton's length on the scale, from the marks (the mean of x/F), m — to a millimetre. */
 export const newtonLength = (): number => {
   const x = marks();
-  const per = x.reduce((s, v, i) => s + v / ((i + 1) * BENCH_WEIGHT.value * G), 0) / x.length;
+  const per = x.reduce((s, v, i) => s + apply('mechanics.newton-length', v, apply('mechanics.weight', (i + 1) * BENCH_WEIGHT.value, G)), 0) / x.length;
   return Math.round(per / DYNO_RULER) * DYNO_RULER;
 };
 

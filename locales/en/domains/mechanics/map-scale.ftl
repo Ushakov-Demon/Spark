@@ -20,3 +20,26 @@ law-map-scale = Scale
 law-map-scale-statement-novice = The scale tells how many times smaller everything on a map or a plan is than in reality.
 law-map-scale-statement-school = A scale of 1 : N is the ratio of a distance on the map to the distance on the ground. The bigger N, the smaller the scale and the fewer details (and the less precision) on the map.
 law-map-scale-story-school = This is a definition.
+
+formula-mechanics-model-scale = Scale of a model
+formula-mechanics-model-scale-d-name = size on the model
+formula-mechanics-model-scale-big-d-name = real size
+formula-mechanics-model-scale-k-name = scale of the model
+formula-mechanics-model-scale-beyond-curriculum = Scale comes from mathematics and geography; in grade 7 physics it builds a model of the Solar System.
+formula-mechanics-model-scale-explanation-novice = If a 20 cm ball is the Sun, divide 20 cm by the Sun’s real diameter: that is how many metres of the model each metre of the sky gets.
+formula-mechanics-model-scale-explanation-school = The scale k = d/D is the same for everything in a model: distances and the sizes of the planets are multiplied by the same k. On a map the scale is written 1 : N, where N = 1/k.
+
+formula-mechanics-model-length = A length on a model
+formula-mechanics-model-length-big-l-name = real length
+formula-mechanics-model-length-l-name = length on the model
+formula-mechanics-model-length-beyond-curriculum = Scale comes from mathematics and geography; in grade 7 physics it builds a model of the Solar System.
+formula-mechanics-model-length-explanation-novice = Multiply the real distance by the scale and you know where the planet stands in the model.
+formula-mechanics-model-length-explanation-school = A length on a model is l = k·L: the same as on a map, only backwards: on a map l gives L = l/k.
+
+formula-mechanics-arc-length = Length of an arc
+formula-mechanics-arc-length-r-name = radius of the circle (of the Earth)
+formula-mechanics-arc-length-theta-name = angle of the arc in radians
+formula-mechanics-arc-length-l-name = length of the arc
+formula-mechanics-arc-length-beyond-curriculum = The length of an arc comes from geometry; in Newton’s cannon it measures how far over the Earth the ball flew.
+formula-mechanics-arc-length-explanation-novice = The ball flies over a round Earth, not a flat one. The distance over its surface is a piece of a circle.
+formula-mechanics-arc-length-explanation-school = An arc of a circle of radius R with the angle θ (in radians) is l = R·θ long; the whole circle is 2πR, because the whole angle is 2π.

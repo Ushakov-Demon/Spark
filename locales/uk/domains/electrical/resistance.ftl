@@ -20,3 +20,7 @@ law-resistance = Електричний опір
 law-resistance-statement-novice = Опір показує, як сильно речовина «заважає» струму. Метал майже не заважає, солона вода — трохи, чиста вода й олія — дуже сильно.
 law-resistance-statement-school = Опір провідника R = ρ·L/S: що довший провідник і що менша площа його перерізу, то більший опір; ρ — питомий опір речовини.
 law-resistance-story-school = Це означення фізичної величини; одиницю опору назвали на честь Георга Ома.
+
+formula-electrical-temperature-coefficient = Температурний коефіцієнт опору за вимірюванням
+formula-electrical-temperature-coefficient-explanation-novice = Нагрітий дріт має більший опір. Поділи приріст опору на початковий опір і на те, на скільки градусів дріт нагрівся.
+formula-electrical-temperature-coefficient-explanation-school = З R = R₀(1 + α·Δt) коефіцієнт α = (R − R₀)/(R₀·Δt): частка, на яку зростає опір за кожен градус. Для міді α ≈ 0,0039 1/°C.

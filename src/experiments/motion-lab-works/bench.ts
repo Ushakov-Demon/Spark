@@ -84,7 +84,7 @@ export const rollCommand: CommandHandler<RollCommand> = {
     if (!(raise > 0 && raise <= 0.3)) return err(msg('motion-lab-works-roll-command-apply-2'));
     // From rest, at a steady acceleration: l = a·t²/2.
     const a = grooveAcceleration(raise);
-    const t = Math.sqrt((2 * c.path) / a);
+    const t = apply('mechanics.accelerated-time', c.path, a);
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [measured('stopwatch', 'time', stopwatch(t), t, { path: c.path, a, raise, division: STOPWATCH_DIVISION.value })] });
   },
 };

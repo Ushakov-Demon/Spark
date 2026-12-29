@@ -856,7 +856,7 @@ const LIST: readonly Preset[] = [
     choicesAt: 'end',
     answerOnBoard: ['alphaT:'],
     board: 'measurements',
-    formulas: ['electrical.resistance-temperature'],
+    formulas: ['electrical.resistance-temperature', 'electrical.temperature-coefficient'],
     programs: [{ program: 'ua-nus-2023-kreminskyi', grade: 9, item: 'ЛР № 1', topic: 'Тема 1. Електричний струм у різних середовищах', match: 'same', quote: '№ 1. Дослідження залежності електричного опору провідника від температури.' }],
     expect: 'reached',
   },

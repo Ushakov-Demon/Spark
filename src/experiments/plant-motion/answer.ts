@@ -1,4 +1,5 @@
 import { sig } from '../../explain/format.js';
+import { apply } from '../../domains/apply.js';
 import type { Locale } from '../../knowledge/i18n.js';
 import { msg, NO_TEXT, t } from '../../knowledge/messages.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
@@ -23,10 +24,10 @@ export const answer_plant_motion = (run: PresetRun): PresetAnswer => {
   const tOf = (x: (typeof R)[number]) => x.record.inputs?.['t'] ?? 0;
   // The shoot's speed over all the photos, by the pole's readings.
   const dt = tOf(last) - tOf(first);
-  const v = dt > 0 ? ((last.record.value ?? 0) - (first.record.value ?? 0)) / dt : 0;
+  const v = dt > 0 ? apply('mechanics.average-speed', (last.record.value ?? 0) - (first.record.value ?? 0), dt) : 0;
   const ratio = v > 0 ? snail / v : Infinity;
   const correct = Math.abs(ratio - 1) <= SAME ? 'same' : ratio > 1 ? 'snail' : 'bamboo';
-  const trapV = trap ? (trap.record.inputs?.['path'] ?? 0) / (trap.record.value || 1) : 0;
+  const trapV = trap ? apply('mechanics.speed', trap.record.inputs?.['path'] ?? 0, trap.record.value || 1) : 0;
   const times = (x: number, l: Locale) => sig(x, 2, l);
   return {
     correct,

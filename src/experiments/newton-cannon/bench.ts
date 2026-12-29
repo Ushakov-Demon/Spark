@@ -1,4 +1,5 @@
 import type { CommandHandler } from '../../core/commands.js';
+import { apply } from '../../domains/apply.js';
 import { err, ok } from '../../core/result.js';
 import type { MeasurementRecord } from '../../core/trace.js';
 import { EARTH_GM, EARTH_MEAN_RADIUS } from '../../domains/mechanics/constants.js';
@@ -38,13 +39,17 @@ export const cannonCommand: CommandHandler<CannonCommand> = {
     const { p, e } = conic(mu(), earthR() + c.h, c.v, gamma);
     const base = { h: c.h, v: c.v, p, e, angle };
     if (f.outcome === 'lands') {
-      const d = threeFigures(f.range);
-      const record: MeasurementRecord = { kind: 'measurement', instrument: 'tracker', quantity: 'length', value: Math.round(f.range / d) * d, exact: f.range, entities: [], inputs: { ...base, outcome: OUTCOME.lands, division: d, angle: f.angle, time: f.time } };
+      // Over the round Earth: an arc of its circle, R·θ.
+      const range = apply('mechanics.arc-length', earthR(), f.angle);
+      const d = threeFigures(range);
+      const record: MeasurementRecord = { kind: 'measurement', instrument: 'tracker', quantity: 'length', value: Math.round(range / d) * d, exact: range, entities: [], inputs: { ...base, outcome: OUTCOME.lands, division: d, angle: f.angle, time: f.time } };
       return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [record] });
     }
     if (f.outcome === 'orbits') {
-      const d = threeFigures(f.period);
-      const record: MeasurementRecord = { kind: 'measurement', instrument: 'tracker', quantity: 'time', value: Math.round(f.period / d) * d, exact: f.period, entities: [], inputs: { ...base, outcome: OUTCOME.orbits, division: d, near: f.near, far: f.far, a: p / (1 - e * e) } };
+      const a = p / (1 - e * e);
+      const period = apply('mechanics.orbit-period', mu(), a);
+      const d = threeFigures(period);
+      const record: MeasurementRecord = { kind: 'measurement', instrument: 'tracker', quantity: 'time', value: Math.round(period / d) * d, exact: period, entities: [], inputs: { ...base, outcome: OUTCOME.orbits, division: d, near: f.near, far: f.far, a } };
       return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [record] });
     }
     // Away for good: it never comes back — no time to read (a period without end).

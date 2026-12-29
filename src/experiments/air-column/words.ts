@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import { tr, type Locale, type LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -40,11 +41,11 @@ export function board(c: AirCommand, trace: readonly MeasurementRecord[], { inde
   const hPa = (x: number) => `${n(x / 100, 6)} ${t(locale, 'air-column-answer-h-pa')}`;
     out.push({ id: `ap:${i}`, title: t(locale, 'air-column-board-title', { where: tr(airPlaceName(where as AirWhere), locale), h: String(Math.round(h)) }), formula: `p = ${hPa(r.value!)}` });
   const ground = baro['ground'];
-  if (where === 'ground') out.push({ id: `am:${i}`, title: t(locale, 'air-column-board-title-2'), formula: 'm = p·S / g', numbers: `${n(r.value!, 5)} ${t(locale, 'unit-sym-Pa')} · 1 ${t(locale, 'unit-sym-m2')} / ${n(g, 3)} ≈ ${n(r.value! / g, 3)} ${t(locale, 'unit-sym-kg')}` });
+  if (where === 'ground') out.push({ id: `am:${i}`, title: t(locale, 'air-column-board-title-2'), formula: 'm = p·S / g', numbers: `${n(r.value!, 5)} ${t(locale, 'unit-sym-Pa')} · 1 ${t(locale, 'unit-sym-m2')} / ${n(g, 3)} ≈ ${n(apply('mechanics.weight-mass', apply('mechanics.pressure-force', r.value!, 1), g), 3)} ${t(locale, 'unit-sym-kg')}` });
   if (where === 'ninth' && ground) {
     const dp = ground.p - r.value!;
     const dh = h - ground.h;
-    out.push({ id: `ad:${i}`, title: t(locale, 'air-column-board-title-3', { dh: n(dh, 3), dp: n(dp / 100, 3) }), formula: 'ρ = Δp / (g·Δh)', numbers: `${n(dp, 3)} ${t(locale, 'unit-sym-Pa')} / (${n(g, 3)} · ${n(dh, 3)} ${t(locale, 'unit-sym-m')}) ≈ ${n(dp / (g * dh), 3)} ${t(locale, 'unit-sym-kg-per-m3')}` });
+    out.push({ id: `ad:${i}`, title: t(locale, 'air-column-board-title-3', { dh: n(dh, 3), dp: n(dp / 100, 3) }), formula: 'ρ = Δp / (g·Δh)', numbers: `${n(dp, 3)} ${t(locale, 'unit-sym-Pa')} / (${n(g, 3)} · ${n(dh, 3)} ${t(locale, 'unit-sym-m')}) ≈ ${n(apply('mechanics.hydrostatic-density', dp, g, dh), 3)} ${t(locale, 'unit-sym-kg-per-m3')}` });
   }
   if (where === 'high' && ground) out.push({ id: `ah:${i}`, title: t(locale, 'air-column-board-title-4'), formula: '(p₁ − p) / p₁', numbers: `(${hPa(ground.p)} − ${hPa(r.value!)}) / ${hPa(ground.p)} ≈ ${n(((ground.p - r.value!) / ground.p) * 100, 2)} %` });
   return out;

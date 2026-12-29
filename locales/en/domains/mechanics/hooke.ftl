@@ -27,3 +27,12 @@ formula-mechanics-stiffness-x-name = the extension
 formula-mechanics-stiffness-k-name = the stiffness
 formula-mechanics-stiffness-explanation-novice = The more force it takes to stretch a band by the same length, the stiffer it is.
 formula-mechanics-stiffness-explanation-school = From Hooke’s law F = k·x, k = F/x: the stiffness is the force that stretches the body by 1 m (in practice — by 1 cm, times 100).
+
+formula-mechanics-newton-length = A dynamometer’s scale division
+formula-mechanics-newton-length-l-name = length of a 1 N division on the scale
+formula-mechanics-newton-length-explanation-novice = Hang a known load and mark how far the spring stretched. Divide by the force: that is the distance between the «1 N» marks.
+formula-mechanics-newton-length-explanation-school = By Hooke’s law x = F/k, so the stretch is proportional to the force and the scale is even: each newton takes l₁ = x/F = 1/k.
+
+formula-mechanics-stretch = A spring’s stretch
+formula-mechanics-stretch-explanation-novice = A load twice as heavy stretches a spring twice as far, and a stiffer spring stretches less.
+formula-mechanics-stretch-explanation-school = From Hooke’s law F = k·x the stretch is x = F/k: proportional to the force and inversely proportional to the stiffness. This is what keeps a dynamometer’s scale even.

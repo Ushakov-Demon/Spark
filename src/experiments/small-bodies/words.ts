@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { tr, type Locale, type LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
 import type { BoardLine } from '../../scenarios/lab-board.js';
@@ -33,6 +34,6 @@ export function board(c: RowsCommand, trace: readonly MeasurementRecord[], { ind
     out.push({ id: `r1:${i}`, title: t(locale, 'small-bodies-board-title'), formula: `d = ${L} ± 0,5 ${t(locale, 'unit-sym-mm')}`.replace('0,5', t(locale, 'small-bodies-board-formula')) });
     return out;
   }
-  out.push({ id: `rw:${i}`, title: t(locale, 'small-bodies-board-title-4', { N: String(N), what, L, value: body === 'thread' ? t(locale, 'small-bodies-board-title-2') : t(locale, 'small-bodies-board-title-3') }), formula: 'd = L / N', numbers: `${L} / ${N} ≈ ${(r.value! / N * 1000).toFixed(2).replace('.', t(locale, 'small-bodies-answer-d2'))} ${t(locale, 'unit-sym-mm')}` });
+  out.push({ id: `rw:${i}`, title: t(locale, 'small-bodies-board-title-4', { N: String(N), what, L, value: body === 'thread' ? t(locale, 'small-bodies-board-title-2') : t(locale, 'small-bodies-board-title-3') }), formula: 'd = L / N', numbers: `${L} / ${N} ≈ ${(apply('mechanics.row-size', r.value!, N) * 1000).toFixed(2).replace('.', t(locale, 'small-bodies-answer-d2'))} ${t(locale, 'unit-sym-mm')}` });
   return out;
 }

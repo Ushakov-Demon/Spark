@@ -19,3 +19,11 @@ law-kepler-third-statement-novice = The further a planet is from the Sun, the lo
 law-kepler-third-statement-school = The square of a planet’s period divided by the cube of its distance from the Sun is the same for all the planets: T²/a³ = const. In the Earth’s years and distances (astronomical units) the constant is 1.
 law-kepler-third-history-when = 1619
 law-kepler-third-story-school = Johannes Kepler found the rule sifting through observations of the planets and published it in 1619 in his book Harmonice Mundi. Why it holds was explained only by the law of universal gravitation.
+
+formula-mechanics-orbit-perigee = The lowest point of an orbit
+formula-mechanics-orbit-perigee-p-name = parameter of the orbit (its half-width at the focus)
+formula-mechanics-orbit-perigee-e-name = eccentricity: how stretched the orbit is
+formula-mechanics-orbit-perigee-r-name = least distance from the Earth’s centre
+formula-mechanics-orbit-perigee-beyond-curriculum = The shape of orbits (Kepler’s ellipses) is beyond the school programme; in Newton’s cannon it checks whether the ball clears the Earth.
+formula-mechanics-orbit-perigee-explanation-novice = A slow ball flies on a stretched orbit and comes nearest to the Earth’s centre on the far side. If that point is below the surface, the ball falls.
+formula-mechanics-orbit-perigee-explanation-school = An orbit is a conic section r = p/(1 + e·cos φ). Nearest the centre (φ = 0) r_min = p/(1 + e). For a circular orbit e = 0 and r_min = p.

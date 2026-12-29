@@ -1,4 +1,5 @@
 import { msg, t } from '../../knowledge/messages.js';
+import { apply } from '../../domains/apply.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 import { both, stepLine, STEPS_END } from '../../scenarios/preset-kit.js';
 import type { Locale } from '../../knowledge/i18n.js';
@@ -10,7 +11,7 @@ export const answer_depth_pressure = (run: PresetRun): PresetAnswer => {
   const rows = (run.readings ?? []).filter((x) => x.command.type === 'lab.depth' && x.record.value !== null).map((x) => ({ h: Number(x.command['depth']), side: !!x.command['sideways'], dh: x.record.value!, rhoM: x.record.inputs?.['rhoManometer'] ?? COMPONENTS.water.phases.liquid!.density!.value, rhoL: x.record.inputs?.['rhoLiquid'] ?? COMPONENTS.water.phases.liquid!.density!.value, g: x.record.inputs?.['g'] ?? G }));
   const down = rows.filter((x) => !x.side);
   const side = rows.find((x) => x.side);
-  const p = (x: (typeof rows)[number]) => x.rhoM * x.g * x.dh;
+  const p = (x: (typeof rows)[number]) => apply('mechanics.hydrostatic-pressure', x.rhoM, x.g, x.dh);
   // Proportional: p / h the same at every depth, within the manometer's millimetre (half of it, relative to Δh).
   const k = down.map((x) => p(x) / x.h);
   const mean = k.reduce((a, b) => a + b, 0) / Math.max(1, k.length);
@@ -19,7 +20,7 @@ export const answer_depth_pressure = (run: PresetRun): PresetAnswer => {
   const first = down[0];
   const last = down[down.length - 1];
   const correct = down.length < 2 ? undefined : spread <= err + 0.01 ? 'proportional' : last && first && p(last) > p(first) ? 'slower' : 'same';
-  const rho = first ? mean / first.g : 0;
+  const rho = down.length ? down.reduce((a, x) => a + apply('mechanics.hydrostatic-density', p(x), x.g, x.h), 0) / down.length : 0;
   const table = first?.rhoL ?? 0;
   const cm = (m: number, l: Locale) => `${sig(m * 100, 3, l)} ${t(l, 'unit-sym-cm')}`;
   const Pa = (x: number, l: Locale) => `${sig(x, 3, l)} ${t(l, 'unit-sym-Pa')}`;

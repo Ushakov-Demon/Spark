@@ -21,3 +21,8 @@ formula-mechanics-accelerated-speed-v-name = швидкість наприкін
 formula-mechanics-accelerated-speed-beyond-curriculum = Рівноприскорений рух — поза програмою 7 класу; у 7 класі нерівномірний рух лише вимірюють (середня швидкість).
 formula-mechanics-accelerated-speed-explanation-novice = Що довший жолоб, то швидше кулька з нього вилітає — але вчетверо довший жолоб дає лише вдвічі більшу швидкість.
 formula-mechanics-accelerated-speed-explanation-school = Із s = a·t²/2 і v = a·t маємо v² = 2·a·s, тобто v = √(2·a·s).
+
+formula-mechanics-accelerated-time = Час рівноприскореного руху
+formula-mechanics-accelerated-time-beyond-curriculum = Рівноприскорений рух вивчають у 9 класі; у 7 класі цей час лише вимірюють секундоміром.
+formula-mechanics-accelerated-time-explanation-novice = Тіло, що розганяється, учетверо довший шлях проходить лише вдвічі довше.
+formula-mechanics-accelerated-time-explanation-school = З s = a·t²/2 для руху зі спокою t = √(2s/a). Час росте як корінь шляху: перша половина жолоба займає більше часу, ніж друга.

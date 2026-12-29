@@ -11,7 +11,7 @@ export const answer_rolling_energy = (run: PresetRun): PresetAnswer => {
   const rolls = R.filter((x) => x.record.inputs?.['which'] === 2).map((x) => {
     const i = x.record.inputs ?? {};
     const h = R.find((y) => y.record.inputs?.['which'] === 1 && y.record.inputs?.['height'] === i['height'])?.record.value ?? i['height'] ?? 0;
-    const v = (i['path'] ?? 0.5) / x.record.value!;
+    const v = apply('mechanics.speed', i['path'] ?? 0.5, x.record.value!);
     const Ek = apply('mechanics.kinetic-energy', m, v);
     const Ep = apply('mechanics.potential-energy', m, i['g'] ?? 9.81, h);
     return { h, v, Ek, Ep, share: Ep > 0 ? Ek / Ep : 0, frames: i['frames'] ?? 0 };

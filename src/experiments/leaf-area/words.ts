@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -32,7 +33,7 @@ function numbers(c: AreaCommand, recs: readonly MeasurementRecord[], l: Locale) 
   if (c.step === 'card') {
     const b = recs[1];
     if (!b || b.value === null) return null;
-    return { step: 'card' as const, a: cm(r.value, l), b: cm(b.value, l), S: cm2(r.value * b.value, l) };
+    return { step: 'card' as const, a: cm(r.value, l), b: cm(b.value, l), S: cm2(apply('mechanics.rectangle-area', r.value, b.value), l) };
   }
   const i = r.inputs ?? {};
   return { step: 'palette' as const, whole: i['whole'] ?? 0, cut: i['cut'] ?? 0, square: cm2(i['square'] ?? 0, l), S: formatMeasured('area', r.value, i['division'] ?? 1e-4, l), side: sideText(c.side, l) };

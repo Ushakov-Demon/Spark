@@ -9,9 +9,11 @@ import formula_archimedes_buoyantForce from './archimedes/buoyant-force.js';
 import formula_archimedes_liftingForce from './archimedes/lifting-force.js';
 import formula_archimedes_submergedShare from './archimedes/submerged-share.js';
 import law_area from './area/law.js';
+import formula_area_ballVolume from './area/ball-volume.js';
 import formula_area_circleArea from './area/circle-area.js';
 import formula_area_paletteArea from './area/palette-area.js';
 import formula_area_prismSide from './area/prism-side.js';
+import formula_area_prismVolume from './area/prism-volume.js';
 import formula_area_rectangleArea from './area/rectangle-area.js';
 import law_atmosphericPressure from './atmospheric-pressure/law.js';
 import formula_atmosphericPressure_atmosphereSyringe from './atmospheric-pressure/atmosphere-syringe.js';
@@ -25,10 +27,12 @@ import law_compressibility from './compressibility/law.js';
 import formula_compressibility_compressibility from './compressibility/compressibility.js';
 import law_density from './density/law.js';
 import formula_density_densityMass from './density/density-mass.js';
+import formula_density_densityVolume from './density/density-volume.js';
 import formula_density_density from './density/density.js';
 import law_efficiency from './efficiency/law.js';
 import formula_efficiency_efficiency from './efficiency/efficiency.js';
 import law_friction from './friction/law.js';
+import formula_friction_frictionCoefficient from './friction/friction-coefficient.js';
 import formula_friction_friction from './friction/friction.js';
 import law_gearTransmission from './gear-transmission/law.js';
 import formula_gearTransmission_gearDirection from './gear-transmission/gear-direction.js';
@@ -40,18 +44,26 @@ import formula_hagenPoiseuille_reynolds from './hagen-poiseuille/reynolds.js';
 import law_hooke from './hooke/law.js';
 import formula_hooke_elasticEnergy from './hooke/elastic-energy.js';
 import formula_hooke_hooke from './hooke/hooke.js';
+import formula_hooke_newtonLength from './hooke/newton-length.js';
 import formula_hooke_stiffness from './hooke/stiffness.js';
+import formula_hooke_stretch from './hooke/stretch.js';
 import law_hydrostaticParadox from './hydrostatic-paradox/law.js';
 import formula_hydrostaticParadox_bottomForce from './hydrostatic-paradox/bottom-force.js';
+import law_inertia from './inertia/law.js';
+import formula_inertia_massRatio from './inertia/mass-ratio.js';
 import law_keplerThird from './kepler-third/law.js';
 import formula_keplerThird_keplerThird from './kepler-third/kepler-third.js';
+import formula_keplerThird_orbitPerigee from './kepler-third/orbit-perigee.js';
 import formula_keplerThird_orbitPeriod from './kepler-third/orbit-period.js';
 import law_lever from './lever/law.js';
 import formula_lever_moment from './lever/moment.js';
 import formula_lever_supportForce from './lever/support-force.js';
 import law_mapScale from './map-scale/law.js';
+import formula_mapScale_arcLength from './map-scale/arc-length.js';
 import formula_mapScale_greatCircle from './map-scale/great-circle.js';
 import formula_mapScale_mapScale from './map-scale/map-scale.js';
+import formula_mapScale_modelLength from './map-scale/model-length.js';
+import formula_mapScale_modelScale from './map-scale/model-scale.js';
 import law_mechanicalEnergy from './mechanical-energy/law.js';
 import formula_mechanicalEnergy_kineticEnergy from './mechanical-energy/kinetic-energy.js';
 import formula_mechanicalEnergy_potentialEnergy from './mechanical-energy/potential-energy.js';
@@ -68,11 +80,16 @@ import formula_pendulum_conicalPeriod from './pendulum/conical-period.js';
 import formula_pendulum_pendulumPeriodAt from './pendulum/pendulum-period-at.js';
 import formula_pendulum_pendulum from './pendulum/pendulum.js';
 import law_period from './period/law.js';
+import formula_period_countTime from './period/count-time.js';
+import formula_period_frequency from './period/frequency.js';
+import formula_period_periodSpeed from './period/period-speed.js';
 import formula_period_period from './period/period.js';
 import formula_power_power from './power/power.js';
 import law_pressure from './pressure/law.js';
 import formula_pressure_balancedHeight from './pressure/balanced-height.js';
 import formula_pressure_communicatingVessels from './pressure/communicating-vessels.js';
+import formula_pressure_hydrostaticDensity from './pressure/hydrostatic-density.js';
+import formula_pressure_hydrostaticDepth from './pressure/hydrostatic-depth.js';
 import formula_pressure_hydrostaticPressure from './pressure/hydrostatic-pressure.js';
 import formula_pressure_pressureForce from './pressure/pressure-force.js';
 import formula_pressure_pressure from './pressure/pressure.js';
@@ -80,6 +97,7 @@ import law_pulley from './pulley/law.js';
 import formula_pulley_pulley from './pulley/pulley.js';
 import formula_pulley_ropeTravel from './pulley/rope-travel.js';
 import law_rowMethod from './row-method/law.js';
+import formula_rowMethod_rowLength from './row-method/row-length.js';
 import formula_rowMethod_rowSize from './row-method/row-size.js';
 import law_scaleDivision from './scale-division/law.js';
 import formula_scaleDivision_scaleDivision from './scale-division/scale-division.js';
@@ -103,6 +121,7 @@ import formula_turningAndStraight_woundTurns from './turning-and-straight/wound-
 import law_uniformAcceleration from './uniform-acceleration/law.js';
 import formula_uniformAcceleration_acceleratedPath from './uniform-acceleration/accelerated-path.js';
 import formula_uniformAcceleration_acceleratedSpeed from './uniform-acceleration/accelerated-speed.js';
+import formula_uniformAcceleration_acceleratedTime from './uniform-acceleration/accelerated-time.js';
 import law_uniformMotion from './uniform-motion/law.js';
 import formula_uniformMotion_crossedPath from './uniform-motion/crossed-path.js';
 import formula_uniformMotion_speed from './uniform-motion/speed.js';
@@ -114,6 +133,8 @@ import formula_universalGravitation_escapeSpeed from './universal-gravitation/es
 import formula_universalGravitation_gravityAt from './universal-gravitation/gravity-at.js';
 import formula_universalGravitation_gravityForce from './universal-gravitation/gravity-force.js';
 import law_weight from './weight/law.js';
+import formula_weight_weightMass from './weight/weight-mass.js';
+import formula_weight_weightPerMass from './weight/weight-per-mass.js';
 import formula_weight_weight from './weight/weight.js';
 
 export const MECHANICS_LAWS: readonly LawSpec[] = [
@@ -131,6 +152,7 @@ export const MECHANICS_LAWS: readonly LawSpec[] = [
   law_hagenPoiseuille,
   law_hooke,
   law_hydrostaticParadox,
+  law_inertia,
   law_keplerThird,
   law_lever,
   law_mapScale,
@@ -159,9 +181,11 @@ export const MECHANICS_FORMULAS: readonly FormulaSpec[] = [
   formula_archimedes_buoyantForce,
   formula_archimedes_liftingForce,
   formula_archimedes_submergedShare,
+  formula_area_ballVolume,
   formula_area_circleArea,
   formula_area_paletteArea,
   formula_area_prismSide,
+  formula_area_prismVolume,
   formula_area_rectangleArea,
   formula_atmosphericPressure_atmosphereSyringe,
   formula_atmosphericPressure_barometric,
@@ -170,8 +194,10 @@ export const MECHANICS_FORMULAS: readonly FormulaSpec[] = [
   formula_boyleMariotte_isothermalPressure,
   formula_compressibility_compressibility,
   formula_density_densityMass,
+  formula_density_densityVolume,
   formula_density_density,
   formula_efficiency_efficiency,
+  formula_friction_frictionCoefficient,
   formula_friction_friction,
   formula_gearTransmission_gearDirection,
   formula_gearTransmission_gearRatio,
@@ -180,14 +206,21 @@ export const MECHANICS_FORMULAS: readonly FormulaSpec[] = [
   formula_hagenPoiseuille_reynolds,
   formula_hooke_elasticEnergy,
   formula_hooke_hooke,
+  formula_hooke_newtonLength,
   formula_hooke_stiffness,
+  formula_hooke_stretch,
   formula_hydrostaticParadox_bottomForce,
+  formula_inertia_massRatio,
   formula_keplerThird_keplerThird,
+  formula_keplerThird_orbitPerigee,
   formula_keplerThird_orbitPeriod,
   formula_lever_moment,
   formula_lever_supportForce,
+  formula_mapScale_arcLength,
   formula_mapScale_greatCircle,
   formula_mapScale_mapScale,
+  formula_mapScale_modelLength,
+  formula_mapScale_modelScale,
   formula_mechanicalEnergy_kineticEnergy,
   formula_mechanicalEnergy_potentialEnergy,
   formula_mechanicalEnergy_riseHeight,
@@ -199,15 +232,21 @@ export const MECHANICS_FORMULAS: readonly FormulaSpec[] = [
   formula_pendulum_conicalPeriod,
   formula_pendulum_pendulumPeriodAt,
   formula_pendulum_pendulum,
+  formula_period_countTime,
+  formula_period_frequency,
+  formula_period_periodSpeed,
   formula_period_period,
   formula_power_power,
   formula_pressure_balancedHeight,
   formula_pressure_communicatingVessels,
+  formula_pressure_hydrostaticDensity,
+  formula_pressure_hydrostaticDepth,
   formula_pressure_hydrostaticPressure,
   formula_pressure_pressureForce,
   formula_pressure_pressure,
   formula_pulley_pulley,
   formula_pulley_ropeTravel,
+  formula_rowMethod_rowLength,
   formula_rowMethod_rowSize,
   formula_scaleDivision_scaleDivision,
   formula_sunAndTime_calendarDrift,
@@ -226,6 +265,7 @@ export const MECHANICS_FORMULAS: readonly FormulaSpec[] = [
   formula_turningAndStraight_woundTurns,
   formula_uniformAcceleration_acceleratedPath,
   formula_uniformAcceleration_acceleratedSpeed,
+  formula_uniformAcceleration_acceleratedTime,
   formula_uniformMotion_crossedPath,
   formula_uniformMotion_speed,
   formula_uniformMotion_travelTime,
@@ -234,5 +274,7 @@ export const MECHANICS_FORMULAS: readonly FormulaSpec[] = [
   formula_universalGravitation_escapeSpeed,
   formula_universalGravitation_gravityAt,
   formula_universalGravitation_gravityForce,
+  formula_weight_weightMass,
+  formula_weight_weightPerMass,
   formula_weight_weight,
 ];

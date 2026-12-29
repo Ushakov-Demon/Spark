@@ -42,9 +42,9 @@ export const SUN_BALL = 0.2;
 /** Voyager 1 on 14 February 1990: so many of the Earth's distances from the Earth. */
 export const VOYAGER_AU: SourcedValue = sv(40.5, 'AU', 'Voyager 1 from the Earth, Pale Blue Dot', 'single-source', 0, [cite('wikipedia-pale-blue-dot', 'over 6 billion kilometers (40.5 AU)', '14 February 1990', 40.5)]);
 /** The model's scale: metres of the model per metre of the sky. */
-export const modelScale = (): number => SUN_BALL / (2 * SUN_RADIUS.value * 1000);
+export const modelScale = (): number => apply('mechanics.model-scale', SUN_BALL, 2 * SUN_RADIUS.value * 1000);
 /** A planet in the model: its distance from the ball, m, and its size, m. */
-export const modelOf = (p: PlanetId): { distance: number; size: number } => ({ distance: modelScale() * PLANETS[p].distance.value * 1e9, size: modelScale() * PLANETS[p].diameter.value * 1000 });
+export const modelOf = (p: PlanetId): { distance: number; size: number } => ({ distance: apply('mechanics.model-length', modelScale(), PLANETS[p].distance.value * 1e9), size: apply('mechanics.model-length', modelScale(), PLANETS[p].diameter.value * 1000) });
 /** Kepler's T²/a³ in the Earth's year and distance. */
 export const keplerRatio = (p: PlanetId): number => apply('mechanics.kepler-third', PLANETS[p].period.value, PLANETS[p].distance.value) / apply('mechanics.kepler-third', PLANETS.earth.period.value, PLANETS.earth.distance.value);
 
@@ -72,7 +72,7 @@ export const planetsCommand: CommandHandler<PlanetsCommand> = {
       case 'kepler':
         return ok({ state, kind: 'measurement', externalEnergy: 0, trace: ids.map((p) => rec('ratio', keplerRatio(p), 0.001, { planet: ids.indexOf(p), a: PLANETS[p].distance.value / PLANETS.earth.distance.value, t: PLANETS[p].period.value / PLANETS.earth.period.value })) });
       case 'voyager': {
-        const d = modelScale() * VOYAGER_AU.value * PLANETS.earth.distance.value * 1e9;
+        const d = apply('mechanics.model-length', modelScale(), VOYAGER_AU.value * PLANETS.earth.distance.value * 1e9);
         return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [rec('length', d, TAPE, { au: VOYAGER_AU.value, earth: modelOf('earth').size })] });
       }
       default:
