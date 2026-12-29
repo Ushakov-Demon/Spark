@@ -81,7 +81,7 @@ function cardSvg(v: Extract<AreaView, { step: 'card' }>): string {
   const tick = (n: number, along: boolean) => Array.from({ length: n + 1 }, (_, i) => (along ? `<path d="M${x + (i * w) / n},${y + h + 4} v${i % 5 === 0 ? 7 : 4}" style="stroke:#3d3d3d;stroke-width:0.8"/>` : `<path d="M${x + w + 4},${y + (i * h) / n} h${i % 5 === 0 ? 7 : 4}" style="stroke:#3d3d3d;stroke-width:0.8"/>`)).join('');
   const along = laid > 0 ? `<g style="opacity:${Math.min(1, laid * 2)}"><rect x="${x - 4}" y="${y + h + 4}" width="${w + 8}" height="14" style="fill:rgba(241,227,184,0.95);stroke:#b39b5c"/>${tick(20, true)}</g>` : '';
   const across = laid > 0.5 ? `<g style="opacity:${Math.min(1, (laid - 0.5) * 2)}"><rect x="${x + w + 4}" y="${y - 4}" width="14" height="${h + 8}" style="fill:rgba(241,227,184,0.95);stroke:#b39b5c"/>${tick(10, false)}</g>` : '';
-  const read = v.read ? `${label(x + w / 2, y + h + 34, `a = ${v.read.a}`)}<g transform="translate(${x + w + 30} ${y + h / 2}) rotate(-90)">${label(0, 0, `b = ${v.read.b}`)}</g><text class="bench-reading" x="${(X0 + X1) / 2}" y="${Y0 + 20}" text-anchor="middle" style="fill:${ON_PAPER}">S = ${v.read.S}</text>` : '';
+  const read = v.read ? `${label(x + w / 2, y + h + 34, `a = ${v.read.a}`)}<g transform="translate(${x + w + 30} ${y + h / 2}) rotate(-90)">${label(0, 0, `b = ${v.read.b}`)}</g><text class="bench-reading" x="${(X0 + X1) / 2}" y="${Y0 + 20}" text-anchor="middle" style="fill:${ON_PAPER};stroke:none">S = ${v.read.S}</text>` : '';
   return `${card}${along}${across}${read}`;
 }
 
@@ -139,7 +139,7 @@ function leafSvg(v: Extract<AreaView, { step: 'palette' }>): string {
   const palette = `<g transform="translate(${shift} 0)"><rect x="${px0}" y="${py0}" width="${px1 - px0}" height="${py1 - py0}" style="fill:rgba(220,235,250,0.35);stroke:#6b8fb8;stroke-width:1"/>${cells}<path d="${lines}" style="stroke:#2c5d93;stroke-width:0.6;opacity:0.75;fill:none"/></g>`;
   const counter = v.read || v.counted !== undefined ? label(X0 + 10, Y0 + 12, `N = ${v.read?.whole ?? whole}, n = ${v.read ? v.read.cut : touched - whole}`, 'start') : '';
   const fine = s < 3 ? label(X1 - 4, Y1 - 10, t(v.locale, 'leaf-area-scene-fine', { side: v.sideText ?? '' }), 'end') : label(X1 - 4, Y0 + 26, v.sideText ?? '', 'end');
-  const read = v.read ? `<text class="bench-reading" x="${cx}" y="${Y0 + 13}" text-anchor="middle" style="fill:${ON_PAPER}">S ≈ ${v.read.S}</text>` : '';
+  const read = v.read ? `<text class="bench-reading" x="${cx}" y="${Y0 + 13}" text-anchor="middle" style="fill:${ON_PAPER};stroke:none">S ≈ ${v.read.S}</text>` : '';
   return `${leaf}${palette}${size}${fine}${counter}${read}`;
 }
 

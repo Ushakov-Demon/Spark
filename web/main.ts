@@ -744,7 +744,8 @@ if (savedVoice && (VOICE_IDS as string[]).includes(savedVoice)) setVoice(savedVo
 const voiceSel = $<HTMLSelectElement>('#voice');
 const renderVoice = () => {
   const u = t().voice;
-  $('#lbl-voice').textContent = u.label;
+  voiceSel.setAttribute('aria-label', tl(locale, 'ui-voice-aria'));
+  voiceSel.title = tl(locale, 'ui-voice-aria');
   // (Real speech: the voice it reads with — or that the browser lists none for this language.)
   const named = speechVoiceName(locale);
   const opts = VOICE_IDS.map((v) => `<option value="${v}"${v === currentVoice() ? ' selected' : ''}>${u.names[v] ?? v}${v === 'speech' ? (named ? ` — ${escAttr(named)}` : u.noSpeech) : ''}</option>`).join('');
@@ -782,6 +783,28 @@ const renderMusic = () => {
   b.setAttribute('aria-pressed', String(on));
 };
 $('#music').onclick = () => labSetting('music', !isOn('music'));
+// The theme: as chosen with its button (remembered), else the system's — followed when it changes — else light
+// (set before the page is drawn, in index.html).
+const theme = (): 'light' | 'dark' => (document.documentElement.dataset['theme'] === 'dark' ? 'dark' : 'light');
+const renderTheme = () => {
+  const b = $<HTMLButtonElement>('#theme');
+  const dark = theme() === 'dark';
+  b.textContent = dark ? '🌙' : '☀️';
+  b.title = dark ? t().sound.dark : t().sound.light;
+  b.setAttribute('aria-label', b.title);
+  b.setAttribute('aria-pressed', String(dark));
+};
+$('#theme').onclick = () => {
+  const next = theme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset['theme'] = next;
+  store.set('theme', next);
+  renderTheme();
+};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+  if (store.get('theme')) return;
+  document.documentElement.dataset['theme'] = e.matches ? 'dark' : 'light';
+  renderTheme();
+});
 // The newspaper on the table: read it any time (he also brings it himself when bored).
 const newsButton = el('button', { type: 'button', className: 'news-button' });
 const addOverButton = el('button', { type: 'button', className: 'news-button add-over' });
@@ -2284,7 +2307,8 @@ function render() {
   $('#rotate-text').textContent = tl(locale, 'main-rotate-text');
   $('#rotate-go').textContent = tl(locale, 'main-rotate-go');
   $('#title').textContent = u.title;
-  $('#lbl-language').textContent = u.language;
+  $('#language').setAttribute('aria-label', u.language);
+  $('#language').title = u.language;
   // A ready-made experiment is named: «2. Дослід: Як розтягується пружина?»
   $('#exp-title').textContent = preset ? `${u.experiment}: ${tr(preset.title, locale)}` : u.experiment;
   $('#top-exp').textContent = preset ? tr(preset.title, locale) : '';
@@ -2369,6 +2393,7 @@ function render() {
   $<HTMLButtonElement>('#read-level').textContent = u.measure.level;
   renderSound();
   renderMusic();
+  renderTheme();
   renderVoice();
   signedLabel(newsButton, u.byTheWay.button);
   signedLabel(addOverButton, `➕ ${u.choose.add}`);

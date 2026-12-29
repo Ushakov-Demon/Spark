@@ -111,7 +111,7 @@ export function createChooser(host: HTMLElement, words: () => { prev: string; ne
           const off = i - at;
           const far = Math.abs(off) > 1;
           b.style.transform = `translateX(calc(-50% + ${Math.max(-2, Math.min(2, off)) * 115}%)) scale(${off === 0 ? 1 : 0.62})`;
-          b.style.opacity = far ? '0' : off === 0 ? '1' : '0.55';
+          b.style.opacity = far ? '0' : off === 0 ? '1' : '0.72';
           b.classList.toggle('mid', off === 0);
           b.tabIndex = off === 0 ? 0 : -1;
           b.setAttribute('aria-hidden', String(far));

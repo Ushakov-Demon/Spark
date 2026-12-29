@@ -101,7 +101,7 @@ export interface UiText {
   renew: string;
   /** Going on with the vessel after a ready-made experiment's answer. */
   goOn: { title: string; now(action: string, will: string): string; first: string; change: string; repeatTitle: string; repeatText: string; repeat: string };
-  sound: { on: string; off: string; musicOn: string; musicOff: string };
+  sound: { on: string; off: string; musicOn: string; musicOff: string; light: string; dark: string };
   voice: { label: string; names: Readonly<Record<string, string>>; sample: string; noSpeech: string };
   dissolves: string;
   boardEmpty: string;
@@ -436,6 +436,8 @@ export const UI: Readonly<Record<Locale, UiText>> = byLocale((lang: Locale) => (
   off: tl(lang, 'ui-sound-off'),
   musicOn: tl(lang, 'ui-music-on'),
   musicOff: tl(lang, 'ui-music-off'),
+  light: tl(lang, 'ui-theme-light'),
+  dark: tl(lang, 'ui-theme-dark'),
 },
   voice: {
   label: tl(lang, 'ui-voice-label'),

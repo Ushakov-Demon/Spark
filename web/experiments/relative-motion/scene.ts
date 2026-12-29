@@ -42,9 +42,9 @@ function carrySvg(s: Sink, c: CarryView['carry']): string {
   const on = at !== undefined && at >= 0 && s?.turn === undefined;
   const start = on ? `<circle cx="${CARRY_X0}" cy="${zero}" r="3" style="fill:#c0392b"/>` : '';
   const trail = on ? `<path d="M${CARRY_X0},${zero} L${CARRY_X0 + dx},${zero - at * k}" style="stroke:#c0392b;stroke-width:2;stroke-dasharray:5 3"/>` : '';
-  const end = on && c?.path ? `<circle cx="${CARRY_X0 + dx}" cy="${zero - at * k}" r="3" style="fill:#c0392b"/><text class="bench-reading" x="${CARRY_X0 + dx / 2 - 8}" y="${zero - (at * k) / 2 + 16}" text-anchor="end" style="fill:#8e2b20">s = ${c.path}</text>` : '';
+  const end = on && c?.path ? `<circle cx="${CARRY_X0 + dx}" cy="${zero - at * k}" r="3" style="fill:#c0392b"/><text class="bench-reading" x="${CARRY_X0 + dx / 2 - 8}" y="${zero - (at * k) / 2 + 16}" text-anchor="end" style="fill:#ffb3a7">s = ${c.path}</text>` : '';
   // The bubble's own way, in the bottle: straight up from the zero mark.
-  const own = on ? `<path d="M${CARRY_X0 + dx - 14},${zero} V${zero - at * k}" style="stroke:#2d6a9f;stroke-width:1.6"/>${c?.rise ? `<text class="bench-reading" x="${CARRY_X0 + dx - 10}" y="${zero - (at * k) / 2 + 4}" style="fill:#1f4f7a">${c.rise}</text>` : ''}` : '';
+  const own = on ? `<path d="M${CARRY_X0 + dx - 14},${zero} V${zero - at * k}" style="stroke:#2d6a9f;stroke-width:1.6"/>${c?.rise ? `<text class="bench-reading" x="${CARRY_X0 + dx - 10}" y="${zero - (at * k) / 2 + 4}" style="fill:#a8d0ff">${c.rise}</text>` : ''}` : '';
   const arrow = c && c.speed > 0 ? `<path class="bench-arrow" d="M${CARRY_X0 + dx - 20},${bottom - 212} h40 m-6,-4 l6,4 l-6,4"/><text class="bench-label" x="${CARRY_X0 + dx}" y="${bottom - 220}" text-anchor="middle">u</text>` : '';
   return `${paper}${ruler}${start}${trail}<g transform="translate(${CARRY_X0 - 400 + dx},0)">${sinkSvg(s)}</g>${own}${end}${arrow}`;
 }

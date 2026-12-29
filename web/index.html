@@ -8,6 +8,15 @@
     <title>Spark</title>
     <!--/site:head-->
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232563eb'/%3E%3Cpath d='M16 6c3 5 6 8 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-8z' fill='%23fff'/%3E%3C/svg%3E" />
+    <!-- The theme before anything is drawn (no flash): the one chosen with its button, else the system's, else light. -->
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('spark.theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
@@ -23,10 +32,11 @@
       <span class="top-exp-tools"><button id="top-sheet" class="preset-more-btn" type="button" aria-haspopup="dialog" hidden>ⓘ</button><button id="top-share" class="preset-more-btn exp-share" type="button" hidden>🔗</button></span>
       <button id="shelf-jump" class="shelf-jump" type="button"></button>
       <div class="prefs">
-        <label><span id="lbl-language"></span><select id="language"></select></label>
+        <select id="language"></select>
         <button id="sound" class="sound-toggle" type="button"></button>
         <button id="music" class="sound-toggle" type="button"></button>
-        <label class="voice-pick"><span id="lbl-voice"></span><select id="voice"></select></label>
+        <button id="theme" class="sound-toggle" type="button"></button>
+        <select id="voice" class="voice-pick"></select>
         <a id="catalog-open" class="library-open" href="/experiments/"></a>
         <a id="library-open" class="library-open" href="/glossary/"></a>
         <button id="bug-open" class="bug-btn" type="button"></button>

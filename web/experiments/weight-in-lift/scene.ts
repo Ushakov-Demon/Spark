@@ -54,7 +54,7 @@ function liftSvg(l: LiftView): string {
   const dyn = `${l?.fall ? '' : `<path d="M${x},${roof + 6} V${top}" style="stroke:${DARK};stroke-width:1.5"/>`}<rect class="dyn-case" x="${x - 9}" y="${top}" width="18" height="64" rx="5"/><g class="dyn-ticks">${ticks}</g><path d="M${x},${p} V${tip}" style="stroke:${STEEL};stroke-width:2"/><path d="M${x - 7},${p} h14" style="stroke:#c0392b;stroke-width:2"/>${weightsSvg(x, tip + 2, 4)}`;
   // (Dark: the cabin's wall is light; coloured as the board's bar when it differs from the reading at rest.)
   const tone = l?.diff ? (l.diff.startsWith('+') ? '#2e8b46' : '#c0502e') : '#1d2733';
-  const read = l?.read ? `<text class="bench-reading" x="${x + 14}" y="${top + 30}" style="fill:${tone}">${l.read}</text>` : '';
+  const read = l?.read ? `<text class="bench-reading" x="${x + 14}" y="${top + 30}" style="fill:${tone};stroke:none">${l.read}</text>` : '';
   // The arrows: up is negative y.
   const up = phase === 'up-start' || phase === 'up' || phase === 'up-stop';
   const down = phase === 'down-start' || phase === 'down' || phase === 'down-stop';
