@@ -27,3 +27,12 @@ law-uniform-motion-story-school = These are definitions of physical quantities.
 law-mechanical-energy = Mechanical energy and how it changes form
 law-mechanical-energy-statement-novice = A raised body has energy because of its height (potential), a moving one because of its speed (kinetic). Falling, a body trades one for the other.
 law-mechanical-energy-statement-school = Mechanical energy is the sum of potential (Eₚ = m·g·h for a raised body) and kinetic energy. With no friction and no impacts it stays the same — it only changes form. In an inelastic impact or with friction part of it becomes internal energy: the bodies warm up. The total energy is kept.
+
+formula-mechanics-rolling-acceleration = A ball’s acceleration down a sloping groove
+formula-mechanics-rolling-acceleration-g-name = the acceleration of free fall
+formula-mechanics-rolling-acceleration-sin-name = the sine of the groove’s slope
+formula-mechanics-rolling-acceleration-k-name = the share of turning I/(m·r²)
+formula-mechanics-rolling-acceleration-a-name = the ball’s acceleration
+formula-mechanics-rolling-acceleration-mechanics-formulas-beyond-curriculum = A ball’s turning is beyond the grade 7–9 programme; grade 7 only measures the ball’s motion down a groove.
+formula-mechanics-rolling-acceleration-explanation-novice = A ball rolls down a groove slower than it would slide without friction: part of the energy goes into spinning it.
+formula-mechanics-rolling-acceleration-explanation-school = Rolling without slipping, a body speeds up at a = g·sin α / (1 + k), where k = I/(m·r²). For a solid ball k = 2/5, so a = 5/7·g·sin α.

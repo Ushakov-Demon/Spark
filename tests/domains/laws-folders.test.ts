@@ -1,4 +1,4 @@
-import { readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { staleFiles } from '../../scripts/domains.js';
@@ -25,5 +25,14 @@ describe('the domains: a folder per law, a file per formula', () => {
       expect(readdirSync(join(dir, f.law)), f.id).toContain(`${f.id.slice(domain.length + 1)}.ts`);
       expect(lawIds.has(f.law), `${f.id}: its law ${f.law}`).toBe(true);
     }
+  });
+
+  it.each(Object.keys(DOMAINS))('%s: every function in a law folder is a described formula (no helpers nobody can look up)', (domain) => {
+    const dir = join('src/domains', domain, 'laws');
+    const bare = readdirSync(dir)
+      .filter((x) => statSync(join(dir, x)).isDirectory())
+      .flatMap((law) => readdirSync(join(dir, law)).filter((f) => f.endsWith('.ts') && f !== 'law.ts').map((f) => join(dir, law, f)))
+      .filter((path) => !readFileSync(path, 'utf8').includes('export default defineFormula('));
+    expect(bare).toEqual([]);
   });
 });

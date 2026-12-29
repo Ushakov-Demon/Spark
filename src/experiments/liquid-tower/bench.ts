@@ -6,6 +6,7 @@ import { COMPONENTS } from '../../components/index.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
+import { boundaryShare, submergedShare } from '../../domains/mechanics/formulas.js';
 
 /**
  * Bodies and liquids of different densities in one cylinder (grade 7): 50 mL each of glycerol, water, sunflower oil
@@ -44,11 +45,11 @@ export function towerRest(body: TowerBody): { readonly where: 'bottom' | 'bounda
   const d = TOWER_LIQUIDS.map(towerLiquidDensity);
   if (rho > d[0]!) return { where: 'bottom', lower: -1, share: 0, mark: 0 };
   const top = d.length - 1;
-  if (rho < d[top]!) return { where: 'top', lower: top, share: rho / d[top]!, mark: TOWER_LAYER * d.length };
+  if (rho < d[top]!) return { where: 'top', lower: top, share: submergedShare(rho, d[top]!), mark: TOWER_LAYER * d.length };
   // The first layer from below lighter than the body: it rests on the one beneath.
   const upper = d.findIndex((x) => x < rho);
   const lower = upper - 1;
-  return { where: 'boundary', lower, share: (rho - d[upper]!) / (d[lower]! - d[upper]!), mark: TOWER_LAYER * upper };
+  return { where: 'boundary', lower, share: boundaryShare(rho, d[upper]!, d[lower]!), mark: TOWER_LAYER * upper };
 }
 
 /** Pour the layers (and read the level after each); or let a body go in. */

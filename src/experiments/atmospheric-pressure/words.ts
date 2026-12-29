@@ -6,6 +6,7 @@ import type { BoardLine } from '../../scenarios/lab-board.js';
 import { formatMeasured, readingText } from '../../scenarios/measuring.js';
 import type { BoardAt, StepText } from '../types.js';
 import { ATM_TEXT, type AtmCommand } from './bench.js';
+import { prismSide, syringePressure } from '../../domains/mechanics/formulas.js';
 
 
 export const text = (c: AtmCommand): StepText => ATM_TEXT['lab.atm'](c);
@@ -36,7 +37,7 @@ export function board(c: AtmCommand, trace: readonly MeasurementRecord[], { inde
   if (!r) return out;
   const earlier = (step: string) => before.flatMap((x) => (x.ok && x.command.type === c.type && (x.command as unknown as { step: string }).step === step ? x.trace : [])).find((x): x is MeasurementRecord => x.kind === 'measurement' && x.value !== null);
   if (c.step === 'scale') {
-    out.push({ id: 'atS', title: t(locale, 'atmospheric-pressure-at-s-title'), formula: 'S = V / l', numbers: `1 ${t(locale, 'unit-sym-mL')} / ${n(r.value! * 100)} ${t(locale, 'unit-sym-cm')} ≈ ${n(1 / (r.value! * 100), 3)} ${t(locale, 'unit-sym-cm2')}` });
+    out.push({ id: 'atS', title: t(locale, 'atmospheric-pressure-at-s-title'), formula: 'S = V / l', numbers: `1 ${t(locale, 'unit-sym-mL')} / ${n(r.value! * 100)} ${t(locale, 'unit-sym-cm')} ≈ ${n(prismSide(1e-6, r.value!) * 1e4, 3)} ${t(locale, 'unit-sym-cm2')}` });
     return out;
   }
   if (c.step === 'barometer') {
@@ -51,7 +52,7 @@ export function board(c: AtmCommand, trace: readonly MeasurementRecord[], { inde
   const atmScale = earlier('scale')?.value;
   if (atmScale && c.step === 'sealed') {
     const v = c.pulled;
-    out.push({ id: `pa:${v}`, title: t(locale, 'atmospheric-pressure-board-title', { v: n(v) }), formula: 'p = F·l / V', numbers: `${n(r.value!, 2)} ${t(locale, 'unit-sym-N')} · ${n(atmScale, 3)} ${t(locale, 'unit-sym-m')} / 10⁻⁶ ${t(locale, 'unit-sym-m3')} ≈ ${n((r.value! * atmScale) / 1e-6, 3)} ${t(locale, 'unit-sym-Pa')}` });
+    out.push({ id: `pa:${v}`, title: t(locale, 'atmospheric-pressure-board-title', { v: n(v) }), formula: 'p = F·l / V', numbers: `${n(r.value!, 2)} ${t(locale, 'unit-sym-N')} · ${n(atmScale, 3)} ${t(locale, 'unit-sym-m')} / 10⁻⁶ ${t(locale, 'unit-sym-m3')} ≈ ${n(syringePressure(r.value!, atmScale, 1e-6), 3)} ${t(locale, 'unit-sym-Pa')}` });
   }
   return out;
 }

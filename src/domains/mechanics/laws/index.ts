@@ -4,18 +4,23 @@ import law_addingForces from './adding-forces/law.js';
 import formula_addingForces_resultantOpposite from './adding-forces/resultant-opposite.js';
 import formula_addingForces_resultant from './adding-forces/resultant.js';
 import law_archimedes from './archimedes/law.js';
+import formula_archimedes_boundaryShare from './archimedes/boundary-share.js';
 import formula_archimedes_buoyantForce from './archimedes/buoyant-force.js';
 import formula_archimedes_liftingForce from './archimedes/lifting-force.js';
 import formula_archimedes_submergedShare from './archimedes/submerged-share.js';
 import law_area from './area/law.js';
+import formula_area_circleArea from './area/circle-area.js';
 import formula_area_paletteArea from './area/palette-area.js';
+import formula_area_prismSide from './area/prism-side.js';
 import formula_area_rectangleArea from './area/rectangle-area.js';
 import law_atmosphericPressure from './atmospheric-pressure/law.js';
 import formula_atmosphericPressure_atmosphereSyringe from './atmospheric-pressure/atmosphere-syringe.js';
+import formula_atmosphericPressure_barometric from './atmospheric-pressure/barometric.js';
 import law_averageSpeed from './average-speed/law.js';
 import formula_averageSpeed_averageSpeed from './average-speed/average-speed.js';
 import law_boyleMariotte from './boyle-mariotte/law.js';
 import formula_boyleMariotte_boyle from './boyle-mariotte/boyle.js';
+import formula_boyleMariotte_isothermalPressure from './boyle-mariotte/isothermal-pressure.js';
 import law_compressibility from './compressibility/law.js';
 import formula_compressibility_compressibility from './compressibility/compressibility.js';
 import law_density from './density/law.js';
@@ -25,8 +30,10 @@ import formula_efficiency_efficiency from './efficiency/efficiency.js';
 import law_friction from './friction/law.js';
 import formula_friction_friction from './friction/friction.js';
 import law_gearTransmission from './gear-transmission/law.js';
+import formula_gearTransmission_gearDirection from './gear-transmission/gear-direction.js';
 import formula_gearTransmission_gearRatio from './gear-transmission/gear-ratio.js';
 import law_hagenPoiseuille from './hagen-poiseuille/law.js';
+import formula_hagenPoiseuille_pipeOutflowSpeed from './hagen-poiseuille/pipe-outflow-speed.js';
 import formula_hagenPoiseuille_poiseuille from './hagen-poiseuille/poiseuille.js';
 import formula_hagenPoiseuille_reynolds from './hagen-poiseuille/reynolds.js';
 import law_hooke from './hooke/law.js';
@@ -46,22 +53,28 @@ import law_mechanicalEnergy from './mechanical-energy/law.js';
 import formula_mechanicalEnergy_kineticEnergy from './mechanical-energy/kinetic-energy.js';
 import formula_mechanicalEnergy_potentialEnergy from './mechanical-energy/potential-energy.js';
 import formula_mechanicalEnergy_riseHeight from './mechanical-energy/rise-height.js';
+import formula_mechanicalEnergy_rollingAcceleration from './mechanical-energy/rolling-acceleration.js';
 import formula_mechanicalEnergy_rollingSpeed from './mechanical-energy/rolling-speed.js';
 import law_mechanicalWork from './mechanical-work/law.js';
 import formula_mechanicalWork_work from './mechanical-work/work.js';
 import law_pascal from './pascal/law.js';
 import formula_pascal_hydraulic from './pascal/hydraulic.js';
 import law_pendulum from './pendulum/law.js';
+import formula_pendulum_conicalPeriod from './pendulum/conical-period.js';
+import formula_pendulum_pendulumPeriodAt from './pendulum/pendulum-period-at.js';
 import formula_pendulum_pendulum from './pendulum/pendulum.js';
 import law_period from './period/law.js';
 import formula_period_period from './period/period.js';
 import formula_power_power from './power/power.js';
 import law_pressure from './pressure/law.js';
+import formula_pressure_balancedHeight from './pressure/balanced-height.js';
 import formula_pressure_communicatingVessels from './pressure/communicating-vessels.js';
 import formula_pressure_hydrostaticPressure from './pressure/hydrostatic-pressure.js';
+import formula_pressure_pressureForce from './pressure/pressure-force.js';
 import formula_pressure_pressure from './pressure/pressure.js';
 import law_pulley from './pulley/law.js';
 import formula_pulley_pulley from './pulley/pulley.js';
+import formula_pulley_ropeTravel from './pulley/rope-travel.js';
 import law_rowMethod from './row-method/law.js';
 import formula_rowMethod_rowSize from './row-method/row-size.js';
 import law_scaleDivision from './scale-division/law.js';
@@ -121,19 +134,26 @@ export const MECHANICS_LAWS: readonly LawSpec[] = [
 export const MECHANICS_FORMULAS: readonly FormulaSpec[] = [
   formula_addingForces_resultantOpposite,
   formula_addingForces_resultant,
+  formula_archimedes_boundaryShare,
   formula_archimedes_buoyantForce,
   formula_archimedes_liftingForce,
   formula_archimedes_submergedShare,
+  formula_area_circleArea,
   formula_area_paletteArea,
+  formula_area_prismSide,
   formula_area_rectangleArea,
   formula_atmosphericPressure_atmosphereSyringe,
+  formula_atmosphericPressure_barometric,
   formula_averageSpeed_averageSpeed,
   formula_boyleMariotte_boyle,
+  formula_boyleMariotte_isothermalPressure,
   formula_compressibility_compressibility,
   formula_density_density,
   formula_efficiency_efficiency,
   formula_friction_friction,
+  formula_gearTransmission_gearDirection,
   formula_gearTransmission_gearRatio,
+  formula_hagenPoiseuille_pipeOutflowSpeed,
   formula_hagenPoiseuille_poiseuille,
   formula_hagenPoiseuille_reynolds,
   formula_hooke_hooke,
@@ -147,16 +167,22 @@ export const MECHANICS_FORMULAS: readonly FormulaSpec[] = [
   formula_mechanicalEnergy_kineticEnergy,
   formula_mechanicalEnergy_potentialEnergy,
   formula_mechanicalEnergy_riseHeight,
+  formula_mechanicalEnergy_rollingAcceleration,
   formula_mechanicalEnergy_rollingSpeed,
   formula_mechanicalWork_work,
   formula_pascal_hydraulic,
+  formula_pendulum_conicalPeriod,
+  formula_pendulum_pendulumPeriodAt,
   formula_pendulum_pendulum,
   formula_period_period,
   formula_power_power,
+  formula_pressure_balancedHeight,
   formula_pressure_communicatingVessels,
   formula_pressure_hydrostaticPressure,
+  formula_pressure_pressureForce,
   formula_pressure_pressure,
   formula_pulley_pulley,
+  formula_pulley_ropeTravel,
   formula_rowMethod_rowSize,
   formula_scaleDivision_scaleDivision,
   formula_sunAndTime_calendarDrift,

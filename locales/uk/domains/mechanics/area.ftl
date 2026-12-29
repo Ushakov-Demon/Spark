@@ -17,3 +17,18 @@ law-area = Площа
 law-area-statement-novice = Площа показує, скільки місця займає поверхня: скільки квадратиків 1 см × 1 см (або 1 м × 1 м) на ній уміщується.
 law-area-statement-school = Площа S — скільки одиничних квадратів уміщує фігура; одиниця в СІ — 1 м². У прямокутника S = a·b; площу фігури неправильної форми знаходять палеткою: S ≈ (N + n/2)·s₀.
 law-area-story-school = Це спосіб вимірювання.
+
+formula-mechanics-circle-area = Площа круга
+formula-mechanics-circle-area-d-name = діаметр кола
+formula-mechanics-circle-area-s-name = площа круга
+formula-mechanics-circle-area-mechanics-formulas-beyond-curriculum = Площа круга — з геометрії; у фізиці її беруть готовою, щоб знайти переріз трубки чи шприца.
+formula-mechanics-circle-area-explanation-novice = Що ширша трубка, то більший її переріз — і росте він як квадрат діаметра: удвічі ширша трубка має вчетверо більший переріз.
+formula-mechanics-circle-area-explanation-school = Площа круга S = π·r² = π·d²/4. Через неї рахують об’єм рідини в трубці (V = S·h) і силу тиску на круглий поршень (F = p·S).
+
+formula-mechanics-prism-side = Висота стовпчика за об’ємом
+formula-mechanics-prism-side-v-name = об’єм стовпчика
+formula-mechanics-prism-side-s-name = площа основи (або висота — тоді результат площа)
+formula-mechanics-prism-side-h-name = висота стовпчика (або площа основи)
+formula-mechanics-prism-side-mechanics-formulas-beyond-curriculum = Об’єм стовпчика V = S·h — з математики; у фізиці 7 класу ним знаходять площу поршня шприца за його шкалою чи висоту стовпчика рідини.
+formula-mechanics-prism-side-explanation-novice = Налий 10 мл у вузьку трубку — стовпчик буде високим, у широку — низьким: той самий об’єм розподіляється по площі основи.
+formula-mechanics-prism-side-explanation-school = Об’єм прямого стовпчика (призми, циліндра) V = S·h. Звідси h = V/S, а так само S = V/h: шкала шприца на 1 мл завдовжки l дає площу його поршня S = 1 мл / l.

@@ -6,6 +6,7 @@ import type { BoardLine } from '../../scenarios/lab-board.js';
 import { formatMeasured } from '../../scenarios/measuring.js';
 import type { BoardAt, StepText } from '../types.js';
 import { UTUBE_TEXT, type UtubeCommand } from './bench.js';
+import { balancedDensity } from '../../domains/mechanics/formulas.js';
 
 
 export const text = (c: UtubeCommand): StepText => UTUBE_TEXT['lab.utube'](c);
@@ -44,8 +45,8 @@ export function board(c: UtubeCommand, trace: readonly MeasurementRecord[], { in
   }
   const hO = recs.find((x) => x.inputs?.['which'] === 1)?.value ?? 0;
   const hW = recs.find((x) => x.inputs?.['which'] === 0)?.value ?? 0;
-  const rhoW = r.inputs?.['rhoWater'] ?? 997;
+  const rhoW = r.inputs?.['rhoWater'] ?? 0;
   out.push({ id: `uh:${ml}`, title: t(locale, 'communicating-vessels-board-title', { ml: String(ml) }), formula: `h_${t(locale, 'communicating-vessels-board-formula')} = ${cmT(hO)}, h_${t(locale, 'communicating-vessels-board-formula-2')} = ${cmT(hW)}` });
-  if (hO > 0) out.push({ id: `rhoU:${ml}`, title: t(locale, 'communicating-vessels-board-title-2', { ml: String(ml) }), formula: t(locale, 'communicating-vessels-board-formula-3'), numbers: `${n(rhoW, 4)} · ${n(hW * 100)} / ${n(hO * 100)} ≈ ${n((rhoW * hW) / hO, 3)} ${t(locale, 'unit-sym-kg-per-m3')}` });
+  if (hO > 0) out.push({ id: `rhoU:${ml}`, title: t(locale, 'communicating-vessels-board-title-2', { ml: String(ml) }), formula: t(locale, 'communicating-vessels-board-formula-3'), numbers: `${n(rhoW, 4)} · ${n(hW * 100)} / ${n(hO * 100)} ≈ ${n(balancedDensity(rhoW, hW, hO), 3)} ${t(locale, 'unit-sym-kg-per-m3')}` });
   return out;
 }

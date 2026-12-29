@@ -38,7 +38,7 @@ export const fountainCommand: CommandHandler<FountainCommand> = {
     const water = COMPONENTS.water.phases.liquid!;
     const liquid = { density: water.density!.value, viscosity: water.viscosity!.value };
     const D = FOUNTAIN_TUBE.value;
-    const v = pipeOutflowSpeed(c.head, G, { length: FOUNTAIN_TUBE_LENGTH, diameter: D }, FOUNTAIN_NOZZLE, liquid);
+    const v = pipeOutflowSpeed(c.head, G, FOUNTAIN_TUBE_LENGTH, D, FOUNTAIN_NOZZLE, liquid.density, liquid.viscosity);
     // The same water through the wider tube, slower.
     const vTube = v * (FOUNTAIN_NOZZLE / D) ** 2;
     const re = reynolds(liquid.density, vTube, D, liquid.viscosity);

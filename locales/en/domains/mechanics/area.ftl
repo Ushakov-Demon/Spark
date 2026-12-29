@@ -17,3 +17,18 @@ law-area = Area
 law-area-statement-novice = An area shows how much room a surface takes: how many squares of 1 cm × 1 cm (or 1 m × 1 m) fit on it.
 law-area-statement-school = An area S is how many unit squares a figure holds; its SI unit is 1 m². A rectangle’s S = a·b; a figure of irregular shape is measured with a palette: S ≈ (N + n/2)·s₀.
 law-area-story-school = This is a way of measuring.
+
+formula-mechanics-circle-area = The area of a circle
+formula-mechanics-circle-area-d-name = the diameter
+formula-mechanics-circle-area-s-name = the area of the circle
+formula-mechanics-circle-area-mechanics-formulas-beyond-curriculum = The area of a circle comes from geometry; physics takes it ready-made, for the cross-section of a tube or a syringe.
+formula-mechanics-circle-area-explanation-novice = The wider the tube, the larger its cross-section, and it grows as the square of the diameter: a tube twice as wide has four times the cross-section.
+formula-mechanics-circle-area-explanation-school = The area of a circle is S = π·r² = π·d²/4. With it one finds the volume of liquid in a tube (V = S·h) and the force of a pressure on a round piston (F = p·S).
+
+formula-mechanics-prism-side = A column’s height from its volume
+formula-mechanics-prism-side-v-name = the column’s volume
+formula-mechanics-prism-side-s-name = the base’s area (or the height — then the result is the area)
+formula-mechanics-prism-side-h-name = the column’s height (or the base’s area)
+formula-mechanics-prism-side-mechanics-formulas-beyond-curriculum = The volume of a column, V = S·h, comes from mathematics; grade 7 physics uses it to find a syringe’s piston area from its scale, or the height of a liquid column.
+formula-mechanics-prism-side-explanation-novice = Pour 10 mL into a narrow tube and the column is tall, into a wide one and it is low: the same volume spreads over the base.
+formula-mechanics-prism-side-explanation-school = The volume of a straight column (a prism, a cylinder) is V = S·h. So h = V/S, and likewise S = V/h: a syringe’s 1 mL scale of length l gives its piston’s area S = 1 mL / l.

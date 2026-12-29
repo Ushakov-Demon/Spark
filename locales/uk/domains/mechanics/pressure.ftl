@@ -23,3 +23,18 @@ formula-mechanics-communicating-vessels-explanation-school = В одній рі�
 law-pressure = Тиск
 law-pressure-statement-novice = Тиск показує, як сильно тіло тисне на кожен шматочок опори.
 law-pressure-statement-school = Тиск — фізична величина, що дорівнює відношенню сили, яка діє перпендикулярно до поверхні, до площі цієї поверхні: p = F/S. Одиниця — паскаль (1 Па = 1 Н/м²).
+
+formula-mechanics-balanced-height = Висота рідини в сполучених посудинах
+formula-mechanics-balanced-height-rho-1-name = густина першої рідини
+formula-mechanics-balanced-height-h-1-name = висота її стовпчика над межею
+formula-mechanics-balanced-height-rho-2-name = густина другої рідини
+formula-mechanics-balanced-height-h-2-name = висота стовпчика другої рідини над межею
+formula-mechanics-balanced-height-explanation-novice = Налий олію в одне коліно трубки з водою — вода в іншому коліні підніметься, але не так високо: вода важча.
+formula-mechanics-balanced-height-explanation-school = На рівні межі рідин тиски в обох колінах однакові: ρ₁·g·h₁ = ρ₂·g·h₂. Тож висоти стовпчиків над межею обернено пропорційні густинам: h₂ = ρ₁·h₁/ρ₂.
+
+formula-mechanics-pressure-force = Сила тиску
+formula-mechanics-pressure-force-p-name = тиск
+formula-mechanics-pressure-force-s-name = площа
+formula-mechanics-pressure-force-f-name = сила тиску
+formula-mechanics-pressure-force-explanation-novice = Той самий тиск тисне на більшу площу більшою силою: на долоню повітря тисне з силою близько тисячі ньютонів.
+formula-mechanics-pressure-force-explanation-school = Із p = F/S маємо F = p·S. Різниця тисків по обидва боки поршня, помножена на його площу, — сила, з якою його треба тягти.

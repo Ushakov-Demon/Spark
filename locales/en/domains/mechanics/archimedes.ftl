@@ -27,3 +27,12 @@ law-archimedes-statement-school = A body in a liquid is pushed up by a force equ
 law-archimedes-history-when = c. 246 BC
 law-archimedes-story-school = The ancient Greek scholar Archimedes of Syracuse stated this principle in his work On Floating Bodies around 246 BC. A famous tale says he cried “Eureka!” when he saw how to check whether a crown was pure gold — but in that story he only measured the crown’s volume by the water it displaced.
 law-archimedes-limits-school = It holds for a body at rest in a liquid or a gas. It ignores surface tension: a light needle can lie on water although it is denser.
+
+formula-mechanics-boundary-share = A body at the boundary of two liquids
+formula-mechanics-boundary-share-rho-name = the body’s density
+formula-mechanics-boundary-share-rho-upper-name = the upper liquid’s density
+formula-mechanics-boundary-share-rho-lower-name = the lower liquid’s density
+formula-mechanics-boundary-share-x-name = the share of the body in the lower liquid
+formula-mechanics-boundary-share-mechanics-formulas-beyond-curriculum = Grade 7 has the conditions of floating in one liquid; a body at the boundary of two is beyond the programme.
+formula-mechanics-boundary-share-explanation-novice = A body heavier than the upper liquid and lighter than the lower one hangs at the boundary: the closer its density to the lower one’s, the deeper it sits in it.
+formula-mechanics-boundary-share-explanation-school = The body’s weight equals the sum of two buoyant forces: ρ·V·g = ρ₂·x·V·g + ρ₁·(1 − x)·V·g. Hence the share of the body in the lower liquid is x = (ρ − ρ₁) / (ρ₂ − ρ₁).

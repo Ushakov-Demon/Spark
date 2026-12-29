@@ -13,3 +13,9 @@ law-gear-transmission-statement-novice = Шестірні передають о�
 law-gear-transmission-statement-school = Кутові швидкості двох зчеплених шестірень обернено пропорційні числам їхніх зубців: n₁/n₂ = z₂/z₁. Проміжна (паразитна) шестірня цього відношення не змінює — лише повертає напрям обертання.
 law-gear-transmission-history-when = II ст. до н. е. (Антикітерський механізм)
 law-gear-transmission-story-school = Зубчасті передачі знали ще в Стародавній Греції: Антикітерський механізм II століття до н. е. мав щонайменше 30 бронзових шестірень.
+
+formula-mechanics-gear-direction = Напрям обертання в ряду шестерень
+formula-mechanics-gear-direction-n-name = кількість шестерень у ряду
+formula-mechanics-gear-direction-sigma-name = напрям останньої: 1 — як перша, −1 — навпаки
+formula-mechanics-gear-direction-explanation-novice = Дві шестерні, що зачепилися, крутяться в різні боки. Третя знову крутиться як перша — і так через одну.
+formula-mechanics-gear-direction-explanation-school = Кожне зачеплення змінює напрям обертання на протилежний. У ряду з N шестерень зачеплень N − 1: за непарної кількості шестерень остання крутиться як перша, за парної — навпаки. Проміжні шестерні напрям змінюють, а відношення обертів — ні.

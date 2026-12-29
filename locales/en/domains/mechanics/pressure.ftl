@@ -23,3 +23,18 @@ formula-mechanics-communicating-vessels-explanation-school = With one liquid the
 law-pressure = Pressure
 law-pressure-statement-novice = Pressure shows how hard a body presses on each bit of its support.
 law-pressure-statement-school = Pressure is the force acting perpendicular to a surface divided by the area of that surface: p = F/S. Its unit is the pascal (1 Pa = 1 N/m²).
+
+formula-mechanics-balanced-height = The height of a liquid in communicating vessels
+formula-mechanics-balanced-height-rho-1-name = the first liquid’s density
+formula-mechanics-balanced-height-h-1-name = the height of its column over the boundary
+formula-mechanics-balanced-height-rho-2-name = the second liquid’s density
+formula-mechanics-balanced-height-h-2-name = the height of the second liquid’s column over the boundary
+formula-mechanics-balanced-height-explanation-novice = Pour oil into one arm of a tube of water and the water in the other arm rises, but not as high: water is heavier.
+formula-mechanics-balanced-height-explanation-school = At the level of the boundary the pressures in both arms are the same: ρ₁·g·h₁ = ρ₂·g·h₂. So the heights of the columns over the boundary are inversely proportional to the densities: h₂ = ρ₁·h₁/ρ₂.
+
+formula-mechanics-pressure-force = The force of a pressure
+formula-mechanics-pressure-force-p-name = the pressure
+formula-mechanics-pressure-force-s-name = the area
+formula-mechanics-pressure-force-f-name = the force of the pressure
+formula-mechanics-pressure-force-explanation-novice = The same pressure pushes on a larger area with a larger force: the air presses on a palm with about a thousand newtons.
+formula-mechanics-pressure-force-explanation-school = From p = F/S we get F = p·S. The difference of the pressures on the two sides of a piston, times its area, is the force needed to pull it.

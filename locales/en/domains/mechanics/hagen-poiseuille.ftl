@@ -21,3 +21,16 @@ law-hagen-poiseuille-statement-school = In a smooth (laminar) flow of a liquid t
 law-hagen-poiseuille-history-when = 1838 (published 1839 and 1840–1846)
 law-hagen-poiseuille-story-school = The German engineer Gotthilf Hagen and the French physician-physicist Jean Poiseuille found this law by experiment in 1838, independently of each other. Poiseuille wanted to know how blood flows in thin vessels. George Stokes gave it a theoretical footing in 1845.
 law-hagen-poiseuille-limits-school = Only for smooth (laminar) flow — in a round pipe while the Reynolds number is below ≈ 2300; in a churning (turbulent) one the friction is greater.
+
+formula-mechanics-pipe-outflow-speed = The speed of a jet out of a pipe
+formula-mechanics-pipe-outflow-speed-head-name = the surface’s height over the nozzle
+formula-mechanics-pipe-outflow-speed-g-name = the acceleration of free fall
+formula-mechanics-pipe-outflow-speed-length-name = the pipe’s length
+formula-mechanics-pipe-outflow-speed-pipe-name = the pipe’s inner diameter
+formula-mechanics-pipe-outflow-speed-nozzle-name = the nozzle’s diameter
+formula-mechanics-pipe-outflow-speed-rho-name = the liquid’s density
+formula-mechanics-pipe-outflow-speed-mu-name = the liquid’s viscosity
+formula-mechanics-pipe-outflow-speed-v-name = the jet’s speed out of the nozzle
+formula-mechanics-pipe-outflow-speed-mechanics-formulas-beyond-curriculum = Viscous friction in a pipe is beyond the grade 7–9 programme; grade 7 has it qualitatively: a fountain does not reach the level of the water in its vessel.
+formula-mechanics-pipe-outflow-speed-explanation-novice = Water out of a hose comes slower than it would falling from the same height: friction in the hose eats part of the height.
+formula-mechanics-pipe-outflow-speed-explanation-school = The head H goes on two things: the jet’s speed (v²/2g) and the liquid’s friction in the pipe, which in a calm (laminar) flow is proportional to the speed (the Hagen–Poiseuille law). The quadratic equation is solved for v.

@@ -27,3 +27,12 @@ law-archimedes-statement-school = На тіло, занурене в рідин�
 law-archimedes-history-when = бл. 246 р. до н. е.
 law-archimedes-story-school = Давньогрецький учений Архімед із Сиракуз сформулював цей закон у творі «Про плаваючі тіла» близько 246 року до нашої ери. Існує відома легенда: він вигукнув «Еврика!», коли збагнув, як перевірити, чи з чистого золота корона, — але в цій історії він лише вимірював об’єм корони витісненою водою.
 law-archimedes-limits-school = Закон справедливий для тіла в рідині чи газі, що перебуває в спокої. Він не враховує поверхневий натяг: легка голка може лежати на воді, хоча густіша за неї.
+
+formula-mechanics-boundary-share = Тіло на межі двох рідин
+formula-mechanics-boundary-share-rho-name = густина тіла
+formula-mechanics-boundary-share-rho-upper-name = густина верхньої рідини
+formula-mechanics-boundary-share-rho-lower-name = густина нижньої рідини
+formula-mechanics-boundary-share-x-name = частка тіла в нижній рідині
+formula-mechanics-boundary-share-mechanics-formulas-beyond-curriculum = У 7 класі — умови плавання тіла в одній рідині; тіло на межі двох рідин — поза програмою.
+formula-mechanics-boundary-share-explanation-novice = Тіло, важче за верхню рідину й легше за нижню, зависає на межі: що ближча його густина до нижньої, то глибше воно в неї занурене.
+formula-mechanics-boundary-share-explanation-school = Вага тіла дорівнює сумі двох виштовхувальних сил: ρ·V·g = ρ₂·x·V·g + ρ₁·(1 − x)·V·g. Звідси частка тіла в нижній рідині x = (ρ − ρ₁) / (ρ₂ − ρ₁).

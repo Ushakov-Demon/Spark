@@ -27,3 +27,12 @@ law-uniform-motion-story-school = Це означення фізичних ве�
 law-mechanical-energy = Механічна енергія та її перетворення
 law-mechanical-energy-statement-novice = Підняте тіло має енергію через висоту (потенціальну), а рухоме — через швидкість (кінетичну). Падаючи, тіло міняє одну на іншу.
 law-mechanical-energy-statement-school = Механічна енергія — сума потенціальної (Eп = m·g·h для піднятого тіла) і кінетичної енергій. Без тертя й ударів вона не змінюється — лише переходить з одного виду в інший. Під час непружного удару чи тертя частина її стає внутрішньою енергією: тіла нагріваються. Повна енергія при цьому зберігається.
+
+formula-mechanics-rolling-acceleration = Прискорення кульки на похилому жолобі
+formula-mechanics-rolling-acceleration-g-name = прискорення вільного падіння
+formula-mechanics-rolling-acceleration-sin-name = синус кута нахилу жолоба
+formula-mechanics-rolling-acceleration-k-name = частка обертання I/(m·r²)
+formula-mechanics-rolling-acceleration-a-name = прискорення кульки
+formula-mechanics-rolling-acceleration-mechanics-formulas-beyond-curriculum = Обертання кульки — поза програмою 7–9 класів; у 7 класі рух кульки жолобом лише вимірюють.
+formula-mechanics-rolling-acceleration-explanation-novice = Кулька котиться жолобом повільніше, ніж ковзала б без тертя: частина енергії йде на те, щоб її розкрутити.
+formula-mechanics-rolling-acceleration-explanation-school = Без ковзання тіло розганяється з прискоренням a = g·sin α / (1 + k), де k = I/(m·r²). У суцільної кульки k = 2/5, тож a = 5/7·g·sin α.
