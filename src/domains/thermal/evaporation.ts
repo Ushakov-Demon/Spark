@@ -1,6 +1,7 @@
 import { COMPONENTS } from '../../components/index.js';
 import { MATERIALS } from './materials.js';
 import type { SourcedValue } from '../../knowledge/types.js';
+import { GAS_CONSTANT } from './constants.js';
 
 /**
  * Evaporation from a free liquid surface (below the boiling point).
@@ -34,7 +35,7 @@ const sv = (value: number, unit: string, conditions: string, citations: SourcedV
   ...(note === undefined ? {} : { note }),
 });
 
-export const GAS_CONSTANT = sv(8.31446261815324, 'J/(K·mol)', 'exact (SI 2019)', [{ source: 'wikipedia-density-of-air', locator: 'Dry air: molar gas constant', conditions: '—', value: 8.31446261815324 }], 'single-source', 'Exact by definition of the SI units.');
+export { GAS_CONSTANT } from './constants.js';
 /** The air's density, taken constant here (colder air is denser): the air's own, in the catalogue. */
 export const AIR_DENSITY = COMPONENTS.air.phases.gas!.density!;
 /** Le^(2/3) for water vapour in air; Le ≈ 0.85. */

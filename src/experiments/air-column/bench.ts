@@ -6,6 +6,8 @@ import type { LocalizedText } from '../../knowledge/i18n.js';
 import { msg } from '../../knowledge/messages.js';
 import type { SourcedValue } from '../../knowledge/types.js';
 import { parsePlace, type Place } from '../../scenarios/place.js';
+import { barometricPressure } from '../../domains/mechanics/formulas.js';
+import { G } from '../../domains/mechanics/constants.js';
 
 /**
  * Gravity holds the air (grade 7): a phone's barometer read on the ground floor of a block of flats in a town, then
@@ -13,19 +15,12 @@ import { parsePlace, type Place } from '../../scenarios/place.js';
  * the Earth, so each layer presses on the ones beneath: the pressure is the weight of the air above each square metre,
  * p = m·g / S — about ten tonnes of it at the sea. Up the stairs there is less air above: Δp = ρ·g·Δh gives the air's
  * density; from the airship, how much of the air is already below. The pressure is the U.S. Standard Atmosphere's
- * (layer 0: 101325 Pa at sea level, 288.15 K, −6.5 K/km) — a day of average weather; on a real day the readings shift
+ * (its lowest layer, `barometricPressure` in the mechanics domain) — a day of average weather; on a real day the readings shift
  * by the weather, their differences hardly. The town's height above the sea comes with it (the geocoder's).
  */
 
-const G0 = 9.80665;
-/** U.S. Standard Atmosphere, layer 0. */
-const P0 = 101325;
-const T0 = 288.15;
-const LAPSE = -0.0065;
-const EXPONENT = -5.25588;
-
 /** The pressure at a height above the sea, Pa. */
-export const airPressure = (h: number): number => P0 * (T0 / (T0 + LAPSE * h)) ** EXPONENT;
+export const airPressure = (h: number): number => barometricPressure(h);
 
 /** Without a place: Kyiv, 179 m above the sea (Вікіпедія). */
 const KYIV: Place = { name: 'Київ', lat: 50.45, lon: 30.5233, elevation: 179, zone: 'Europe/Kyiv' };
@@ -60,7 +55,7 @@ export const airCommand: CommandHandler<AirCommand> = {
     const climb = airClimb(c.where);
     const h = (town.elevation ?? 0) + climb;
     const p = airPressure(h);
-    const record: MeasurementRecord = { kind: 'measurement', instrument: 'barometer', quantity: 'pressure', value: Math.round(p / BARO_DIVISION) * BARO_DIVISION, exact: p, entities: [], inputs: { height: h, climb, ground: town.elevation ?? 0, g: G0, division: BARO_DIVISION } };
+    const record: MeasurementRecord = { kind: 'measurement', instrument: 'barometer', quantity: 'pressure', value: Math.round(p / BARO_DIVISION) * BARO_DIVISION, exact: p, entities: [], inputs: { height: h, climb, ground: town.elevation ?? 0, g: G, division: BARO_DIVISION } };
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [record] });
   },
 };

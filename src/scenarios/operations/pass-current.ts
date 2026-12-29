@@ -7,6 +7,7 @@ import type { ThermalBody } from '../../domains/thermal/entities.js';
 import { cellReading } from '../../domains/electrical/conductivity.js';
 import { isThermalBody } from '../../domains/thermal/entities.js';
 import { COMPONENTS } from '../../components/index.js';
+import { STANDARD_ATMOSPHERE } from '../../domains/mechanics/constants.js';
 import { formatQuantity, sig } from '../../explain/format.js';
 import { tr, type Locale } from '../../knowledge/i18n.js';
 import type { SystemState } from '../../core/state.js';
@@ -88,7 +89,7 @@ function electrolysisLines(supply: Supply, before: Supply | undefined, sample: T
   // Only the first letter: «гідроксиду заліза(II)» keeps its numeral.
   const name = (c: string, gen = true) => lowerFirst(tr((COMPONENTS[c as ComponentId] ? (gen ? form(COMPONENTS[c as ComponentId].name, 'genitive') : COMPONENTS[c as ComponentId].name) : undefined) ?? localized((l: Locale) => c), locale));
   const V = (x: number) => `${sig(x, 3, locale).replace('-', '−')} ${t(locale, 'unit-sym-V')}`;
-  const mL = (moles: number) => formatQuantity(((moles * GAS_CONSTANT * T) / 101_325) * 1e6, 'mL', { locale, level: 'school' });
+  const mL = (moles: number) => formatQuantity(((moles * GAS_CONSTANT.value * T) / STANDARD_ATMOSPHERE.value) * 1e6, 'mL', { locale, level: 'school' });
   const g = (c: string, moles: number) => `${sig(molesToMass(c as ComponentId, moles) * 1000, 3, locale)} ${t(locale, 'unit-sym-g')}`;
   const gases = (prefix: string) => (['hydrogen', 'chlorine', 'oxygen'] as const).filter((c) => made(prefix + c) > 1e-9);
   // The electrodes.

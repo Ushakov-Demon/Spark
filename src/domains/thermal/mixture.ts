@@ -2,6 +2,7 @@ import { ZERO_CELSIUS_IN_KELVIN } from '../../core/units.js';
 import { molarMassOf } from '../../components/elements.js';
 import { COMPONENTS, type Component, type ComponentId, type SoluteModel } from '../../components/index.js';
 import { saturationPressure, type VaporPressureModel } from './evaporation.js';
+import { GAS_CONSTANT } from './constants.js';
 
 /**
  * Water with anything in it, as one body with a changing composition: a solution is not a model
@@ -297,7 +298,7 @@ export interface Volatile {
   readonly c: number;
 }
 const volatiles = new Map<string, Volatile | null>();
-const R = 8.314462618;
+const R = GAS_CONSTANT.value;
 export function volatileOf(component: string): Volatile | undefined {
   if (volatiles.has(component)) return volatiles.get(component) ?? undefined;
   const c = COMPONENTS[component as ComponentId];

@@ -26,6 +26,13 @@ export const STANDARD_ATMOSPHERE: SourcedValue = {
   note: 'A defined unit, not a measurement: the day’s pressure differs by a few per cent.',
 };
 
+/** The U.S. Standard Atmosphere's lowest layer (from the sea to 11 km): its temperature at the sea, how fast that falls with height, and the barometric formula's exponent g₀·M₀/(R*·L_b); the pressure at the sea is STANDARD_ATMOSPHERE. */
+export const STANDARD_ATMOSPHERE_LAYER: { readonly temperature: SourcedValue; readonly lapse: SourcedValue; readonly exponent: SourcedValue } = {
+  temperature: { value: 288.15, unit: 'K', conditions: 'layer 0, at the sea', verification: 'single-source', tolerance: 0, citations: [{ source: 'wikipedia-barometric-formula', locator: 'Table, layer 0: T_b = 288.15 K', conditions: 'U.S. Standard Atmosphere', value: 288.15 }], note: 'A model of an average day, not a measurement.' },
+  lapse: { value: -0.0065, unit: 'K/m', conditions: 'layer 0, to 11 km', verification: 'single-source', tolerance: 0, citations: [{ source: 'wikipedia-barometric-formula', locator: 'Table, layer 0: L_b = −6.5 K/km', conditions: 'U.S. Standard Atmosphere', value: -0.0065 }], note: 'A model of an average day: on a real one the air cools faster or slower.' },
+  exponent: { value: -5.25588, unit: '1', conditions: 'layer 0', verification: 'single-source', tolerance: 0.0001, citations: [{ source: 'wikipedia-barometric-formula', locator: 'Equation 1 for layer 0: exponent −5.25588', conditions: 'U.S. Standard Atmosphere', value: -5.25588 }], note: 'g₀·M₀/(R*·L_b) with the model’s own constants.' },
+};
+
 /** Below this Reynolds number a flow in a round pipe is laminar (Hagen–Poiseuille holds); above ≈ 2900 — turbulent. */
 export const LAMINAR_REYNOLDS: SourcedValue = {
   value: 2300,

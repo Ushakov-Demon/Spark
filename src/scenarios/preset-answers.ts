@@ -7,6 +7,7 @@ import type { SystemState } from '../core/state.js';
 import { ZERO_CELSIUS_IN_KELVIN } from '../core/units.js';
 import { isSupply } from '../domains/electrical/entities.js';
 import { FARADAY, GAS_CONSTANT } from '../domains/electrical/gases.js';
+import { STANDARD_ATMOSPHERE } from '../domains/mechanics/constants.js';
 import { formatDuration, formatQuantity, sig } from '../explain/format.js';
 import { tr, type Locale, type LocalizedText } from '../knowledge/i18n.js';
 import { form, localized, msg, t as tl } from '../knowledge/messages.js';
@@ -728,7 +729,7 @@ const LOCAL_ANSWERS: Readonly<Record<string, (run: PresetRun) => PresetAnswer>> 
     const sup = (st: SystemState) => Object.values(st.entities).find(isSupply);
     const made = (k: string) => (sup(s.result.final)?.state.made?.[k] ?? 0) - (sup(s.result.initial)?.state.made?.[k] ?? 0);
     const cu = made('copper') * 0.063546 * 1000;
-    const o2 = (made('oxygen') * GAS_CONSTANT * temp(s.result.initial)) / 101_325;
+    const o2 = (made('oxygen') * GAS_CONSTANT.value * temp(s.result.initial)) / STANDARD_ATMOSPHERE.value;
     return {
       ...(cu > 0 ? { correct: 'copper' } : made('hydrogen') > 0 ? { correct: 'hydrogen' } : {}),
       why: msg('answer-copper-sulfate-electrolysis-why'),
@@ -744,7 +745,7 @@ const LOCAL_ANSWERS: Readonly<Record<string, (run: PresetRun) => PresetAnswer>> 
     // Hydrogen the cell made (Faraday, counted step by step by the electrical solver).
     const sup = (st: SystemState) => Object.values(st.entities).find(isSupply);
     const moles = (sup(s.result.final)?.state.made?.['hydrogen'] ?? 0) - (sup(s.result.initial)?.state.made?.['hydrogen'] ?? 0);
-    const h2 = (moles * GAS_CONSTANT * temp(s.result.initial)) / 101_325;
+    const h2 = (moles * GAS_CONSTANT.value * temp(s.result.initial)) / STANDARD_ATMOSPHERE.value;
     return {
       correct: h2 < 1e-5 ? 'few' : h2 < 1e-4 ? 'tens' : 'hundreds',
       why: msg('answer-electrolysis-why'),

@@ -128,6 +128,7 @@ import { BODY_COLOR } from './graphics/scene/kit.js';
 import type { SystemState } from '../src/core/state.js';
 import { COMPONENTS, type ComponentId } from '../src/components/index.js';
 import { cellReaction, cellReading, createElectricalSolver, GAS_CONSTANT, isSupply, molesToMass } from '../src/domains/electrical/index.js';
+import { STANDARD_ATMOSPHERE } from '../src/domains/mechanics/constants.js';
 import { SUPPLIES, supplyVoltage, type SupplyId } from '../src/equipment/supplies.js';
 import { MASS_SCALE_IDS, SCALE_IDS, SCALES, type ScaleId } from '../src/equipment/scales.js';
 import { SUBSTANCE_FAMILIES, SUBSTANCES, type SubstanceId, type SubstanceItem } from '../src/substances/index.js';
@@ -2353,7 +2354,7 @@ function render() {
     const made = supplyNow?.state.made ?? {};
     const gasMoles = (c: string) => Object.entries(made).reduce((a, [k, n]) => (k === c || k.endsWith(`|${c}`) ? a + n : a), 0);
     const gasList = (['hydrogen', 'chlorine', 'oxygen'] as const)
-      .map((c) => ({ c, v: (gasMoles(c) * GAS_CONSTANT * celsius(params.roomTemp)) / 101_325 }))
+      .map((c) => ({ c, v: (gasMoles(c) * GAS_CONSTANT.value * celsius(params.roomTemp)) / STANDARD_ATMOSPHERE.value }))
       .filter((x) => x.v > 5e-8);
     if (gasList.length) parts.push(u.gases(gasList.map((x) => `${formatQuantity(x.v * 1e6, 'mL', { locale, level: 'school' })} ${tr(form(COMPONENTS[x.c].name, 'genitive'), locale).toLowerCase()}`).join(tl(locale, 'main-and'))));
     return parts.join(', ');

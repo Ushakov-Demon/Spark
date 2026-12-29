@@ -4,6 +4,7 @@ import type { Solver, StepContext } from '../../core/solver.js';
 import { withEntities, type SystemState } from '../../core/state.js';
 import { joules, kelvin, seconds, ZERO_CELSIUS_IN_KELVIN, type Seconds } from '../../core/units.js';
 import { THERMAL_ASSUMPTIONS } from './assumptions.js';
+import { GAS_CONSTANT } from './constants.js';
 import {
   bodyEnergy,
   bodyMass,
@@ -306,7 +307,7 @@ export function createThermalSolver(options: ThermalSolverOptions = {}): Solver 
               const area = edge.link.params.origin.area * (1 - n.solidFraction);
               for (const p of liquidVolatiles(n.mix)) {
                 if (p.v.key === 'water') continue;
-                const rho = (p.v.pressure(n.temperature) * p.v.molarMass) / (8.314462618 * n.temperature);
+                const rho = (p.v.pressure(n.temperature) * p.v.molarMass) / (GAS_CONSTANT.value * n.temperature);
                 const dm = Math.min(p.mass, hm * area * p.x * rho * h);
                 if (!(dm > 1e-15)) continue;
                 const carried = dm * (p.v.c * (n.temperature - ZERO_CELSIUS_IN_KELVIN) + p.v.latent);
@@ -490,7 +491,7 @@ function stepMixture(n: Node, onCarried?: (energy: number) => void): void {
 /** Water vapour already in the air (humid room); none for other substances' vapour. Kg/m³. */
 function ambientVapour(liquid: Node, other: Node, ev: EvaporationParams): number {
   if (other.finite) return saturationDensity(ev, other.temperature); // a lid: vapour condenses where it is saturated
-  return ev.vaporPressure.kind === 'buck' ? (other.humidity * saturationPressure(ev.vaporPressure, other.temperature) * ev.molarMass) / (8.31446261815324 * other.temperature) : 0;
+  return ev.vaporPressure.kind === 'buck' ? (other.humidity * saturationPressure(ev.vaporPressure, other.temperature) * ev.molarMass) / (GAS_CONSTANT.value * other.temperature) : 0;
 }
 
 /** Vapour leaving the liquid surface of edge `e`: mass rate (kg/s) and latent energy rate (W). Never negative (no condensation onto the liquid). */
