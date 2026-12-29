@@ -36,3 +36,13 @@ describe('the domains: a folder per law, a file per formula', () => {
     expect(bare).toEqual([]);
   });
 });
+
+describe('apply: a formula by its id', () => {
+  it('every formula is applied by its id with its own function, and nothing else is', async () => {
+    const { COMPUTE } = await import('../../src/domains/apply.js');
+    const { LAB_KNOWLEDGE } = await import('../../src/scenarios/lab-knowledge.js');
+    const specs = new Map(LAB_KNOWLEDGE.formulas.map((f) => [f.id, f]));
+    expect(Object.keys(COMPUTE).sort()).toEqual([...specs.keys()].sort());
+    for (const [id, fn] of Object.entries(COMPUTE)) expect(specs.get(id)?.compute, id).toBe(fn);
+  });
+});

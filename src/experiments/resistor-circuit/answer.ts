@@ -5,14 +5,14 @@ import { AMMETER, VOLTMETER } from './bench.js';
 import type { Locale } from '../../knowledge/i18n.js';
 import { formatMeasured } from '../../scenarios/measuring.js';
 import { sig } from '../../explain/format.js';
-import { electricPower, resistanceFromReadings } from '../../domains/electrical/formulas.js';
+import { apply } from '../../domains/apply.js';
 
 export const answer_conductor_resistance = (run: PresetRun): PresetAnswer => {
   const rows = (run.readings ?? [])
     .filter((x) => x.command.type === 'lab.circuit')
     .reduce<{ I?: number; U?: number }[]>((acc, x, k, all) => (x.record.quantity === 'current' ? [...acc, { I: x.record.value ?? 0, U: all[k + 1]?.record.value ?? 0 }] : acc), [])
     .filter((x) => (x.I ?? 0) > 0) as { I: number; U: number }[];
-  const R = rows.map((x) => resistanceFromReadings(x.U, x.I));
+  const R = rows.map((x) => apply('electrical.ohm-resistance', x.U, x.I));
   const mean = R.reduce((a, b) => a + b, 0) / Math.max(1, R.length);
   // The same, if the first and the last R differ by no more than the instruments allow: half a division of each,
   // relative to its reading (at a small current the ammeter's 0.05 A is a large share).
@@ -38,7 +38,7 @@ export const answer_consumer_power = (run: PresetRun): PresetAnswer => {
     .filter((x) => x.command.type === 'lab.circuit')
     .reduce<{ I: number; U: number }[]>((acc, x, k, all) => (x.record.quantity === 'current' ? [...acc, { I: x.record.value ?? 0, U: all[k + 1]?.record.value ?? 0 }] : acc), [])
     .filter((x) => x.I > 0);
-  const P = rows.map((x) => electricPower(x.U, x.I));
+  const P = rows.map((x) => apply('electrical.power', x.U, x.I));
   const ratio = P.length >= 2 ? P[1]! / P[0]! : 0;
   const A = (x: number, l: Locale) => formatMeasured('current', x, 0.01, l);
   const V = (x: number, l: Locale) => formatMeasured('voltage', x, 0.1, l);

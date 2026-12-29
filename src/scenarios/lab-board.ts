@@ -14,7 +14,7 @@ import { SUBSTANCES, type SubstanceId } from '../substances/catalog.js';
 import { liquidHeat } from '../substances/types.js';
 import { formatReading, weigh } from './weighing.js';
 import { formatMeasured } from './measuring.js';
-import type { MeasurementRecord } from '../core/trace.js';
+import { recordFormulas, type MeasurementRecord } from '../core/trace.js';
 import type { ScaleId } from '../equipment/scales.js';
 import { SAMPLE_ID, sampleOf, type LabParams } from './thermal-lab.js';
 
@@ -291,6 +291,17 @@ function massFractionLines(state: SystemState, scale: ScaleId, locale: Locale): 
  * its mass from the scales (m = m₂ − m₁) and so its density; its weight on the dynamometer,
  * and the buoyant force two ways — from the readings (P − P′) and from Archimedes (ρ·g·V).
  */
+/**
+ * The formulas a run of measurements applied: on its board (what was worked out of the readings — first, it is what the
+ * experiment is about) and in its commands (the instruments' and the bench's model). «Пояснити» tells about all of
+ * them; the card names those of the board.
+ */
+export function measuredFormulas(log: readonly ExperimentLogEntry<{ type: string }>[], locale: Locale): { readonly board: readonly string[]; readonly run: readonly string[]; readonly all: readonly string[] } {
+  const board = [...new Set(recordFormulas(() => measuredLines(log, locale)).applications.map((x) => x.formula))];
+  const run = [...new Set(log.flatMap((e) => (e.ok ? e.trace : [])).flatMap((x) => (x.kind === 'formula' ? [x.formula] : [])))];
+  return { board, run, all: [...new Set([...board, ...run])] };
+}
+
 /** Only what was measured (a lab work where heating is just the way to a temperature: no heat balance on the board). */
 export function measuredLines(log: readonly ExperimentLogEntry<{ type: string }>[], locale: Locale): BoardLine[] {
   const n = (x: number, d = 3) => sig(x, d, locale).replace('-', '−');

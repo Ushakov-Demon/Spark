@@ -67,3 +67,25 @@ export function createTraceCollector(): { readonly records: TraceRecord[]; reado
   const records: TraceRecord[] = [];
   return { records, sink: { record: (r) => void records.push(r) } };
 }
+
+/** The formulas being recorded now, innermost last (see `recordFormulas`). */
+const recorders: FormulaApplication[][] = [];
+
+/**
+ * Run `fn`, keeping every formula applied in it (`noteFormula`): a command's or a board's own calculations, so a
+ * run says which laws it used — not a list written beside it.
+ */
+export function recordFormulas<T>(fn: () => T): { readonly value: T; readonly applications: readonly FormulaApplication[] } {
+  const applications: FormulaApplication[] = [];
+  recorders.push(applications);
+  try {
+    return { value: fn(), applications };
+  } finally {
+    recorders.pop();
+  }
+}
+
+/** A formula was applied: kept by the recording around it, if there is one (and by the ones around that). */
+export function noteFormula(r: FormulaApplication): void {
+  for (const x of recorders) x.push(r);
+}

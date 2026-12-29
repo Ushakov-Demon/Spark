@@ -4,15 +4,15 @@ import { both, times } from '../../scenarios/preset-kit.js';
 import type { Locale } from '../../knowledge/i18n.js';
 import { formatMeasured } from '../../scenarios/measuring.js';
 import { sig } from '../../explain/format.js';
-import { pressure, rectangleArea } from '../../domains/mechanics/formulas.js';
+import { apply } from '../../domains/apply.js';
 
 export const answer_block_pressure = (run: PresetRun): PresetAnswer => {
   const P = (run.readings ?? []).find((x) => x.command.type === 'lab.hang')?.record.value ?? null;
   const e = [0, 1, 2].map((k) => (run.readings ?? []).find((x) => x.command.type === 'lab.edge' && x.command['edge'] === k)?.record.value ?? null);
   const [a, b, c] = e;
   const ok = P !== null && a !== null && b !== null && c !== null;
-  const faces = ok ? [rectangleArea(a!, b!), rectangleArea(a!, c!), rectangleArea(b!, c!)] : [];
-  const p = faces.map((S) => pressure(P!, S));
+  const faces = ok ? [apply('mechanics.rectangle-area', a!, b!), apply('mechanics.rectangle-area', a!, c!), apply('mechanics.rectangle-area', b!, c!)] : [];
+  const p = faces.map((S) => apply('mechanics.pressure', P!, S));
   const correct = ok ? (p[2]! > p[0]! * 1.05 ? 'smallest' : p[0]! > p[2]! * 1.05 ? 'largest' : 'same') : undefined;
   const cm = (x: number, l: Locale) => formatMeasured('length', x, 0.001, l);
   return {

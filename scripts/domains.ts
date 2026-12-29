@@ -3,7 +3,8 @@
  * with its `law.ts` (the law: its statement, history, limits) and a file for each of its formulas (the function and
  * its description, `export default defineFormula(…)`); a file without a default export holds functions only.
  * Writes, for each domain, `laws/index.ts` (the lists `<DOMAIN>_LAWS`, `<DOMAIN>_FORMULAS`) and `laws/functions.ts`
- * (every function, for those who import them).
+ * (every function, for those who import them), and `laws/compute.ts` (each formula's function by its id, for
+ * `apply` in `src/domains/apply.ts`: an experiment names the formula, the run records it).
  *
  *   npx tsx scripts/domains.ts          — write them
  *   npx tsx scripts/domains.ts --check  — only say whether they are as the folders say (a test runs this too)
@@ -29,6 +30,7 @@ export function generatedFiles(): Map<string, string> {
     const formulas: string[] = [];
     const imports: string[] = [];
     const functions: string[] = [];
+    const computes: [string, string][] = [];
     for (const law of readdirSync(lawsDir).filter((x) => statSync(join(lawsDir, x)).isDirectory()).sort()) {
       const dir = join(lawsDir, law);
       if (existsSync(join(dir, 'law.ts'))) {
@@ -43,6 +45,11 @@ export function generatedFiles(): Map<string, string> {
           const id = `formula_${ident(law)}_${ident(name)}`;
           imports.push(`import ${id} from './${law}/${name}.js';`);
           formulas.push(id);
+          const text = readFileSync(join(dir, file), 'utf8');
+          const fid = /^\s*id: '([^']+)'/m.exec(text)?.[1];
+          const fn = /^\s*compute: ([a-zA-Z0-9_]+)/m.exec(text)?.[1];
+          if (!fid || !fn) throw new Error(`${law}/${file}: a formula needs its id and compute: <function>`);
+          computes.push([fid, fn]);
         }
       }
     }
@@ -52,6 +59,11 @@ export function generatedFiles(): Map<string, string> {
       `${HEAD}import type { FormulaSpec, LawSpec } from '../../../knowledge/types.js';\n${imports.join('\n')}\n\nexport const ${NAME}_LAWS: readonly LawSpec[] = ${list(laws)};\n\nexport const ${NAME}_FORMULAS: readonly FormulaSpec[] = ${list(formulas)};\n`,
     );
     out.set(join(lawsDir, 'functions.ts'), `${HEAD}${functions.join('\n')}\n`);
+    const fns = [...new Set(computes.map(([, fn]) => fn))].sort();
+    out.set(
+      join(lawsDir, 'compute.ts'),
+      `${HEAD}import { ${fns.join(', ')} } from './functions.js';\n\n/** Each formula's function by the formula's id. */\nexport const ${NAME}_COMPUTE = {\n${computes.map(([id, fn]) => `  '${id}': ${fn},`).join('\n')}\n} as const;\n`,
+    );
   }
   return out;
 }

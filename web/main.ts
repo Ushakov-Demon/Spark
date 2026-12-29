@@ -35,6 +35,7 @@ import {
   LAB_COMMANDS,
   labCourse,
   boardLines,
+  measuredFormulas,
   measuredLines,
   stepPlace,
   formatReading,
@@ -3832,7 +3833,12 @@ function explain() {
   // Nothing ran in time — a measuring procedure: what was measured, and the laws behind it.
   if (!last) {
     if (!allReadings().length) return;
-    const formulas = (preset?.formulas ?? []).map((id) => LAB_KNOWLEDGE.formulas.find((f) => f.id === id)).filter((f): f is NonNullable<typeof f> => !!f);
+    // The laws the run applied: worked out on its board first, then those of the instruments' model. (The card's list
+    // too, for a module that does not record all of its own yet; a test keeps it within the run's for the others.)
+    // (The whole run's log at once, as for the readings: a line of the board may need those of earlier steps.)
+    const applied = measuredFormulas([...history.map((h) => h.result.log), session.result().log].flat(), locale);
+    const ids = [...new Set([...applied.board, ...(preset?.formulas ?? []), ...applied.run])];
+    const formulas = ids.map((id) => LAB_KNOWLEDGE.formulas.find((f) => f.id === id)).filter((f): f is NonNullable<typeof f> => !!f);
     $('#report').innerHTML = renderHtml(
       buildMeasuredReport({
         title: tl(locale, 'main-explain-measured'),

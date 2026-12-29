@@ -1,7 +1,7 @@
 import type { Command, CommandKind, CommandRegistry } from './commands.js';
 import type { Simulation } from './simulation.js';
 import type { SystemState } from './state.js';
-import { createTraceCollector, type TraceRecord } from './trace.js';
+import { createTraceCollector, recordFormulas, type TraceRecord } from './trace.js';
 import type { Seconds } from './units.js';
 import type { LocalizedText } from '../knowledge/i18n.js';
 
@@ -134,7 +134,9 @@ export function createExperimentSession<C extends Command>(input: SessionInput<C
       return s;
     },
     apply(command, note) {
-      const r = commands.apply(s, command);
+      // (The formulas the command applied go into its trace: the run knows its laws.)
+      const { value: applied, applications } = recordFormulas(() => commands.apply(s, command));
+      const r = applied.ok && applications.length ? { ...applied, value: { ...applied.value, trace: [...applications, ...applied.value.trace] } } : applied;
       const base = { time: s.time, command, ...(note === undefined ? {} : { note }) };
       let entry: ExperimentLogEntry<C>;
       if (r.ok) {

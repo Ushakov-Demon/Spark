@@ -6,7 +6,7 @@ import type { BoardLine } from '../../scenarios/lab-board.js';
 import { formatMeasured } from '../../scenarios/measuring.js';
 import type { BoardAt, StepText } from '../types.js';
 import { CIRCUIT_TEXT, type CircuitCommand } from './bench.js';
-import { electricPower, resistanceFromReadings } from '../../domains/electrical/formulas.js';
+import { apply } from '../../domains/apply.js';
 
 
 export const text = (c: CircuitCommand): StepText => CIRCUIT_TEXT['lab.circuit'](c);
@@ -36,7 +36,8 @@ export function board(c: CircuitCommand, trace: readonly MeasurementRecord[], { 
   const A = (x: number) => formatMeasured('current', x, 0.01, locale);
   const V = (x: number) => formatMeasured('voltage', x, 0.1, locale);
   out.push({ id: `IU:${i}`, title: t(locale, 'resistor-circuit-board-title', { source: n(c.source, 2) }), formula: `I = ${A(I.value)}, U = ${V(U.value)}` });
-  if (c.power) out.push({ id: `P:${i}`, title: t(locale, 'resistor-circuit-board-title-2'), formula: 'P = U · I', numbers: `${V(U.value)} · ${A(I.value)} ≈ ${n(electricPower(U.value, I.value), 2)} ${t(locale, 'unit-sym-W')}` });
-  else out.push({ id: `R:${i}`, title: t(locale, 'resistor-circuit-board-title-3'), formula: 'R = U / I', numbers: `${V(U.value)} / ${A(I.value)} ≈ ${n(resistanceFromReadings(U.value, I.value), 2)} ${t(locale, 'unit-sym-ohm')}` });
+  if (c.power) out.push({ id: `P:${i}`, title: t(locale, 'resistor-circuit-board-title-2'), formula: 'P = U · I', numbers: `${V(U.value)} · ${A(I.value)} ≈ ${n(apply('electrical.power', U.value, I.value), 2)} ${t(locale, 'unit-sym-W')}` });
+  // (With the power, the resistance too: it stays the same as the voltage grows — why the power grows as U².)
+  out.push({ id: `R:${i}`, title: t(locale, 'resistor-circuit-board-title-3'), formula: 'R = U / I', numbers: `${V(U.value)} / ${A(I.value)} ≈ ${n(apply('electrical.ohm-resistance', U.value, I.value), 2)} ${t(locale, 'unit-sym-ohm')}` });
   return out;
 }

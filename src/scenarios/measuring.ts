@@ -8,7 +8,6 @@ import type { SystemState } from '../core/state.js';
 import type { MeasurementRecord } from '../core/trace.js';
 import { COMPONENTS, NACL_SOLUTE } from '../components/index.js';
 import { G } from '../domains/mechanics/constants.js';
-import { buoyantForce, submergedShare, weight } from '../domains/mechanics/formulas.js';
 import { bodyMass, isThermalBody, type ThermalBody } from '../domains/thermal/entities.js';
 import { solutionDensity, soluteBehaviour } from '../domains/thermal/mixture.js';
 import { SCALES, scaleReading } from '../equipment/scales.js';
@@ -17,6 +16,7 @@ import { msg, t } from '../knowledge/messages.js';
 import { SUBSTANCES, type SubstanceId } from '../substances/catalog.js';
 import type { SubstanceItem } from '../substances/types.js';
 import { LAB_VESSEL_ID, SAMPLE_ID } from './thermal-lab.js';
+import { apply } from '../domains/apply.js';
 
 /**
  * Measuring what is in the vessel and what a body weighs in air and in a
@@ -63,7 +63,7 @@ export function pieceShare(state: SystemState, piece: ThermalBody): number {
   const sub = substanceOf(piece);
   // A liquid layer (oil) is liquid, not a floating body; with nothing liquid around, everything rests.
   if (rl === null || (sub && !sub.category.startsWith('solid.') && (piece.state.solidFraction ?? 0) <= 0)) return 1;
-  return submergedShare(pieceDensity(piece), rl);
+  return apply('mechanics.submerged-share', pieceDensity(piece), rl);
 }
 
 /**
@@ -164,15 +164,15 @@ export const hangCommand: CommandHandler<HangCommand> = {
     if (!(c.mass > 0)) return err(msg('measuring-hang-command-apply-2'));
     const rb = sub.liquid.density.value;
     const volume = c.mass / rb;
-    const P = weight(c.mass, G);
+    const P = apply('mechanics.weight', c.mass, G);
     let exact = P;
     const inputs: Record<string, number> = { mass: c.mass, volume, g: G, P };
     if (c.into === 'liquid') {
       const rl = liquidDensity(state);
       if (rl === null) return err(msg('measuring-hang-command-apply-3'));
       // A body less dense than the liquid floats: the spring goes slack.
-      const share = submergedShare(rb, rl);
-      const F = buoyantForce(rl, G, share * volume);
+      const share = apply('mechanics.submerged-share', rb, rl);
+      const F = apply('mechanics.buoyant-force', rl, G, share * volume);
       exact = Math.max(0, P - F);
       Object.assign(inputs, { rhoLiquid: rl, F, share });
     }

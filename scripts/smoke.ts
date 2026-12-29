@@ -118,6 +118,12 @@ async function smoke(browser: Browser, base: string, id: string, shots: string |
     }
     if (!(await page.locator('#quiz .answer-text').count())) return 'no answer';
     if (!(await page.locator('#quiz .answer-why').count())) return 'no «Чому так?»';
+    // «Пояснити»: its words, with the laws the run applied.
+    if (shots && (await page.locator('#explain:visible').count())) {
+      await page.click('#explain');
+      await page.waitForTimeout(500);
+      writeFileSync(join(shots, `${id}-explain.txt`), `${await page.locator('#report').innerText().catch(() => '')}\n`);
+    }
     return errors.length ? `JS: ${errors[0]}` : null;
   } catch (e) {
     return `crashed: ${(e as Error).message.split('\n')[0]}`;

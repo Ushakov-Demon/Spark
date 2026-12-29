@@ -7,7 +7,7 @@ import type { BoardLine } from '../../scenarios/lab-board.js';
 import { formatMeasured, readingText } from '../../scenarios/measuring.js';
 import type { BoardAt, StepText } from '../types.js';
 import { EDGE_TEXT, type EdgeCommand } from './bench.js';
-import { pressure, rectangleArea } from '../../domains/mechanics/formulas.js';
+import { apply } from '../../domains/apply.js';
 
 
 export const text = (c: EdgeCommand): StepText => EDGE_TEXT(c);
@@ -40,8 +40,8 @@ export function board(c: EdgeCommand, trace: readonly MeasurementRecord[], { ind
   const P = weighed?.value;
   const [a, b, h] = edges;
   if (a !== undefined && b !== undefined && h !== undefined && P !== undefined && P !== null) {
-    const faces: [string, number][] = [[t(locale, 'block-pressure-board-faces'), rectangleArea(a, b)], [t(locale, 'block-pressure-board-faces-2'), rectangleArea(a, h)], [t(locale, 'block-pressure-board-faces-3'), rectangleArea(b, h)]];
-    for (const [name, S] of faces) out.push({ id: `pressure:${i}:${name}`, title: t(locale, 'block-pressure-board-title-4', { name }), formula: 'p = P / S', numbers: `${formatMeasured('force', P, 0.1, locale)} / ${n(S * 1e4)} ${t(locale, 'unit-sym-cm2')} ≈ ${n(pressure(P, S))} ${t(locale, 'unit-sym-Pa')}` });
+    const faces: [string, number][] = [[t(locale, 'block-pressure-board-faces'), apply('mechanics.rectangle-area', a, b)], [t(locale, 'block-pressure-board-faces-2'), apply('mechanics.rectangle-area', a, h)], [t(locale, 'block-pressure-board-faces-3'), apply('mechanics.rectangle-area', b, h)]];
+    for (const [name, S] of faces) out.push({ id: `pressure:${i}:${name}`, title: t(locale, 'block-pressure-board-title-4', { name }), formula: 'p = P / S', numbers: `${formatMeasured('force', P, 0.1, locale)} / ${n(S * 1e4)} ${t(locale, 'unit-sym-cm2')} ≈ ${n(apply('mechanics.pressure', P, S))} ${t(locale, 'unit-sym-Pa')}` });
   }
   return out;
   return out;
