@@ -5,7 +5,7 @@ import { entityId } from '../../core/ids.js';
 import { err, ok } from '../../core/result.js';
 import { withEntities, type SystemState } from '../../core/state.js';
 import { kelvin, kilograms, type Kelvin, type Kilograms, type Watts } from '../../core/units.js';
-import { localized, msg, t } from '../../knowledge/messages.js';
+import { form, localized, msg, t } from '../../knowledge/messages.js';
 import { isBurner, isHeater, isThermalBody, type Burner, type Heater, type ThermalBody } from './entities.js';
 import { equilibriumTemperature } from './formulas.js';
 import { ENERGY_REFERENCE_TEMPERATURE } from './solver.js';
@@ -143,7 +143,7 @@ function solutionLabel(components: readonly string[]): LocalizedText {
   if (components.length !== 1) return msg('thermal-commands-solution-label');
   if (components[0] === 'sodium-chloride') return msg('thermal-commands-solution-label-2');
   const c = COMPONENTS[components[0] as ComponentId];
-  const g = c?.genitive ?? c?.name;
+  const g = c ? form(c.name, 'genitive') : undefined;
   return g ? msg('thermal-commands-solution-of', { of: (l: Locale) => g[l], Of: (l: Locale) => g[l].charAt(0).toUpperCase() + g[l].slice(1) }) : msg('thermal-commands-solution-label');
 }
 

@@ -8,6 +8,7 @@ formula-mechanics-friction-meaning-school = on a horizontal support it equals th
 formula-mechanics-friction-explanation-novice = The heavier the block, the harder it is to pull along the board.
 formula-mechanics-friction-explanation-school = When the block is pulled at a steady speed, the dynamometer shows the friction. It is proportional to how hard the block presses on its support: F = μ·N. The coefficient μ depends on the materials and the finish of the surfaces.
 law-friction = Amontons–Coulomb law of friction
+    .stems = amontons–coulomb law of friction
 law-friction-statement-novice = The harder a body is pressed to its support, the larger the friction.
 law-friction-statement-school = The force of sliding friction is directly proportional to the normal force: F = μ·N — and does not depend on the area with which the body touches its support.
 law-friction-story-school = Leonardo da Vinci described these rules as early as 1493, but his notes stayed unknown. The French physicist Guillaume Amontons rediscovered them in 1699, and Charles Coulomb studied friction further in 1785.

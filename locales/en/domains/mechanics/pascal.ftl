@@ -8,6 +8,7 @@ formula-mechanics-hydraulic-s-name-2 = area of the large piston
 formula-mechanics-hydraulic-explanation-novice = Push the small piston — the large one lifts a much heavier load.
 formula-mechanics-hydraulic-explanation-school = The pressure under both pistons is the same (Pascal’s law): F₁/S₁ = F₂/S₂. The gain in force F₂/F₁ equals the ratio of the areas S₂/S₁ — the square of the ratio of the diameters. But the small piston travels as many times farther: there is no gain in work.
 law-pascal = Pascal’s law
+    .stems = pascal’s law
 law-pascal-statement-novice = Press on a liquid in a closed vessel — and every bit of it feels that push, equally in all directions.
 law-pascal-statement-school = A pressure applied to a liquid or a gas in a closed vessel is passed on unchanged to every point of it. So in a hydraulic machine the pressures under the pistons are equal: F₁/S₁ = F₂/S₂ — the larger piston gets as many times more force as its area is larger.
 law-pascal-history-when = 1653 (published 1663)

@@ -21,6 +21,7 @@ formula-thermal-newton-cooling-t-name-2 = time
 formula-thermal-newton-cooling-thermal-formulas-beyond-curriculum = Beyond the school curriculum; shown as the theory curve next to the simulation.
 formula-thermal-newton-cooling-explanation-school = Hot tea cools quickly at first, then ever more slowly, smoothly approaching room temperature.
 law-newton-cooling = Newton's law of cooling
+    .stems = newton's law
 law-newton-cooling-statement-novice = Hot tea cools fast at first and then ever more slowly: the smaller the difference from room temperature, the weaker the heat flow.
 law-newton-cooling-statement-school = A body loses heat to the surrounding air faster the larger its surface and the hotter it is compared with the air.
 law-newton-cooling-statement-advanced = The rate of heat loss is proportional to the temperature difference between body and surroundings and to the surface area: P = h·A·(t − t_env).

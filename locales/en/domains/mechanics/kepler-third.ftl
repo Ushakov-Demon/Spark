@@ -14,6 +14,7 @@ formula-mechanics-orbit-period-beyond-curriculum = The period by Kepler’s thir
 formula-mechanics-orbit-period-explanation-novice = The higher the orbit, the longer a satellite takes to go round the Earth.
 formula-mechanics-orbit-period-explanation-school = By Kepler’s third law T = 2π √(a³ / μ): the square of the period is proportional to the cube of the orbit’s semi-major axis.
 law-kepler-third = Kepler’s third law
+    .stems = kepler’s third law
 law-kepler-third-statement-novice = The further a planet is from the Sun, the longer it takes to go round — and not just longer, but by an exact rule.
 law-kepler-third-statement-school = The square of a planet’s period divided by the cube of its distance from the Sun is the same for all the planets: T²/a³ = const. In the Earth’s years and distances (astronomical units) the constant is 1.
 law-kepler-third-history-when = 1619

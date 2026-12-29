@@ -15,6 +15,7 @@ formula-mechanics-reynolds-mechanics-formulas-beyond-curriculum = Beyond the sch
 formula-mechanics-reynolds-explanation-novice = Slow water in a thin pipe flows smoothly, fast water in a wide one churns.
 formula-mechanics-reynolds-explanation-school = Re compares a liquid’s inertia with its viscosity. In a round pipe the flow is laminar while Re is below ≈ 2300 and turbulent above ≈ 2900.
 law-hagen-poiseuille = Hagen–Poiseuille law
+    .stems = hagen–poiseuille law
 law-hagen-poiseuille-statement-novice = A liquid in a pipe rubs — and part of the pressure driving it goes into that. The narrower and longer the pipe, the more.
 law-hagen-poiseuille-statement-school = In a smooth (laminar) flow of a liquid through a round pipe the pressure drop Δp = 8·μ·L·Q / (π·R⁴): proportional to the viscosity, the length and the flow, and inversely to the fourth power of the radius.
 law-hagen-poiseuille-history-when = 1838 (published 1839 and 1840–1846)

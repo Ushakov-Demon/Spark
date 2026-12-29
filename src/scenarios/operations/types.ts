@@ -4,7 +4,6 @@ import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import type { SubstanceItem } from '../../substances/types.js';
 import type { LabParams } from '../thermal-lab.js';
 
-export type Gender = 'f' | 'm' | 'n';
 
 /**
  * What is missing for the goal, in terms the lab can act on: colder surroundings,

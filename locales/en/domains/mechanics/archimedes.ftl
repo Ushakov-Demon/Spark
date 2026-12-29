@@ -21,6 +21,7 @@ formula-mechanics-lifting-force-m-name = mass of the shell
 formula-mechanics-lifting-force-explanation-novice = The air pushes a balloon up, as water pushes a cork. If the gas inside with the shell is lighter than the same volume of air — the balloon flies.
 formula-mechanics-lifting-force-explanation-school = The air’s buoyant force ρ_air·g·V acts on the balloon (Archimedes’ law). Less the weight of the gas ρ_gas·g·V and of the shell m_shell·g, that is the lifting force. It grows with the volume (the cube of the diameter), the shell’s weight only with its area — so big balloons lift more.
 law-archimedes = Archimedes’ principle
+    .stems = archimedes’ principle
 law-archimedes-statement-novice = Water pushes up on anything put into it. That is why it is easy to lift a friend in a pool, and a stone feels lighter in water.
 law-archimedes-statement-school = A body in a liquid is pushed up by a force equal to the weight of the liquid in the volume of its submerged part: F = ρ·g·V. If it is larger than the body’s weight, the body floats up; if smaller, it sinks.
 law-archimedes-history-when = c. 246 BC

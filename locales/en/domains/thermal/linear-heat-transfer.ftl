@@ -17,6 +17,7 @@ formula-thermal-heat-flow-thermal-formulas-beyond-curriculum = The idea «from h
 formula-thermal-heat-flow-explanation-novice = Heat flows from hot to cold — like water flows downhill. The bigger the «drop», the stronger the flow.
 formula-thermal-heat-flow-explanation-school = Heat flows from hot to cold, and faster for a bigger temperature difference. If P < 0, heat flows the other way.
 law-linear-heat-transfer = Heat flows from hot to cold
+    .stems = heat flows from hot to cold
 law-linear-heat-transfer-statement-novice = Heat always flows from the hotter body to the colder one — never the other way by itself. The bigger the temperature difference, the faster.
 law-linear-heat-transfer-statement-school = The heat flow rate is proportional to the temperature difference: P = G·(t₁ − t₂). When the temperatures are equal, the flow stops — thermal equilibrium.
 law-linear-heat-transfer-statement-advanced = The common form of Newton’s (convective) and Fourier’s (conductive) laws: flow is proportional to the temperature difference, with thermal conductance G as the coefficient.

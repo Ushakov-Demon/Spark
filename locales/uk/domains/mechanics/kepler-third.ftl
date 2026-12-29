@@ -14,6 +14,7 @@ formula-mechanics-orbit-period-beyond-curriculum = Період за треті�
 formula-mechanics-orbit-period-explanation-novice = Що вища орбіта, то довше супутник облітає Землю.
 formula-mechanics-orbit-period-explanation-school = За третім законом Кеплера T = 2π √(a³ / μ): квадрат періоду пропорційний кубу великої півосі орбіти.
 law-kepler-third = Третій закон Кеплера
+    .stems = трет* закон кеплера
 law-kepler-third-statement-novice = Що далі планета від Сонця, то довше вона обходить свою орбіту — і не просто довше, а за точним правилом.
 law-kepler-third-statement-school = Квадрат періоду обертання планети, поділений на куб її відстані від Сонця, однаковий для всіх планет: T²/a³ = const. У роках і відстанях Землі (астрономічних одиницях) ця стала дорівнює 1.
 law-kepler-third-history-when = 1619

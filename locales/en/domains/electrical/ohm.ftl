@@ -18,6 +18,7 @@ formula-electrical-ohm-resistance-meaning-school-2 = shown by an ammeter connect
 formula-electrical-ohm-resistance-explanation-novice = Divide the voltage by the current — and you know how much the conductor “holds back” the current.
 formula-electrical-ohm-resistance-explanation-school = Ohm’s law for part of a circuit: I = U / R, so R = U / I. For a metal conductor at a steady temperature the resistance does not depend on the voltage: twice the voltage, twice the current.
 law-ohm = Ohm’s law
+    .stems = ohm’s law
 law-ohm-statement-novice = The higher the voltage, the larger the current. The higher the resistance, the smaller the current.
 law-ohm-statement-school = The current in a section of a circuit is proportional to the voltage across it and inversely proportional to its resistance: I = U/R.
 law-ohm-story-school = The German physics teacher Georg Ohm closed a circuit with wires of different length, thickness and material and measured the current. In 1827 he published the results in the book “The galvanic circuit investigated mathematically”. Critics at first met it with hostility — recognition came only in the 1840s.

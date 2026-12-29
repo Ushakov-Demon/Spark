@@ -9,6 +9,7 @@ formula-mechanics-boyle-mechanics-formulas-beyond-curriculum = У 7 класі �
 formula-mechanics-boyle-explanation-novice = Стисни повітря — і воно займе менше місця. Удвічі більший тиск — удвічі менший об’єм.
 formula-mechanics-boyle-explanation-school = Якщо газ не нагрівається й не охолоджується (стискають його повільно), добуток тиску на об’єм лишається сталим: p₁·V₁ = p₂·V₂. Рідини так не поводяться: вода під тим самим тиском стискається в десятки тисяч разів менше.
 law-boyle-mariotte = Закон Бойля — Маріотта
+    .stems = закон* бойля — маріотта
 law-boyle-mariotte-statement-novice = Що сильніше стискаєш газ, то менше місця він займає: удвічі більший тиск — удвічі менший об’єм.
 law-boyle-mariotte-statement-school = Для певної маси газу за сталої температури тиск обернено пропорційний об’єму: p₁·V₁ = p₂·V₂.
 law-boyle-mariotte-history-when = 1662; незалежно — 1679

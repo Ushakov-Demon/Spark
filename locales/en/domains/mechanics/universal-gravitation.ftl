@@ -24,6 +24,7 @@ formula-mechanics-escape-speed-beyond-curriculum = The second cosmic speed is no
 formula-mechanics-escape-speed-explanation-novice = Faster still — and the body no longer goes round the Earth but flies away for good.
 formula-mechanics-escape-speed-explanation-school = v₂ = √(2μ / r) — √2 ≈ 1.41 times the circular speed at the same distance. Near the Earth’s surface it is about 11.2 km/s.
 law-universal-gravitation = The law of universal gravitation
+    .stems = the law of universal gravitation
 law-universal-gravitation-statement-novice = All bodies attract one another. The larger their masses and the nearer they are, the stronger.
 law-universal-gravitation-statement-school = Two bodies attract with a force F = G · m₁ · m₂ / r², proportional to the product of their masses and inversely proportional to the square of the distance between their centres.
 law-universal-gravitation-story-school = Isaac Newton set out the law in the «Mathematical Principles of Natural Philosophy» (the Principia), first published on 5 July 1687. In «De mundi systemate», published after his death, in 1728, he imagined a stone thrown from the top of a very high mountain: the faster it is thrown, the farther it falls, and a very fast one goes round the Earth and comes back to the mountain.

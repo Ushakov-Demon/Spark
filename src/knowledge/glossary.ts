@@ -1,5 +1,5 @@
 import { LOCALES, type Locale, type LocalizedText } from './i18n.js';
-import { attribute, byLocale, localized, msg, t as tl } from './messages.js';
+import { attribute, attributeOf, byLocale, localized, msg, t as tl } from './messages.js';
 import { lawWhen, type LawSpec } from './types.js';
 
 /**
@@ -130,16 +130,11 @@ export const termById = (id: string, terms: readonly Term[] = GLOSSARY): Term | 
 const spokenName = (name: string): string => name.split(/:| для /)[0]!.trim().toLowerCase();
 
 /**
- * Stems a law is found by in a text. Ukrainian: the first word changes («закон» → «закону», «законом»;
- * «рівняння» → «рівнянням»), the rest stays as it is («Ома», «Фарадея», «теплового балансу»). English:
- * «Faraday’s law of electrolysis» is said «Faraday’s law(s)».
+ * Stems a law is found by in a text: each language's own, by commas — the `.stems` of the law's name in its file
+ * (Ukrainian: «закон* Ома» — the first word changes; English: «Faraday’s law»). Without them — the name as said.
  */
 export function lawStems(name: LocalizedText): Term['stems'] {
-  const uk = spokenName(name.uk).split(/\s+/);
-  const first = uk[0]!.replace(/[аеєиіїоуюяьй]+$/u, '');
-  const en = spokenName(name.en);
-  const possessive = /^(.*?(?:[’']s|s[’']))\s+(law|principle)\b/u.exec(en);
-  return { uk: [[`${first}*`, ...uk.slice(1)].join(' ')], en: [possessive ? `${possessive[1]} ${possessive[2]}` : en] };
+  return byLocale((l) => (attributeOf(name, l, 'stems') ?? spokenName(name[l])).split(',').map((x) => x.trim()).filter(Boolean));
 }
 
 /** «Відкрив Майкл Фарадей (1833–1834).» — from the law's own sourced history. */
@@ -150,7 +145,9 @@ function whoFound(law: LawSpec, l: Locale): string {
   const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} ${tl(l, 'glossary-and')} ${names[names.length - 1]}` : names[0]!;
   const date = lawWhen(law, l);
   const when = date !== '—' ? ` (${date})` : '';
-  return ` ${tl(l, h.role === 'associated' ? 'glossary-associated' : 'glossary-discovered', { count: names.length, list, when })}`;
+  // (One person: their gender, for the verb's form in the languages that have it — «Відкрив» / «Відкрила».)
+  const gender = h.people.length === 1 ? (attributeOf(h.people[0]!.name, l, 'gender') ?? 'other') : 'other';
+  return ` ${tl(l, h.role === 'associated' ? 'glossary-associated' : 'glossary-discovered', { count: names.length, list, when, gender })}`;
 }
 
 /** Does the name, in one language, start with a word some term of `terms` already explains (latent heat, heat balance)? */

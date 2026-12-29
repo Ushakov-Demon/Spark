@@ -16,11 +16,11 @@ import { VESSELS, type VesselId } from '../equipment/vessels.js';
 import { electrodesOf, SUPPLIES, type ElectrodeMaterial, type SupplyId } from '../equipment/supplies.js';
 import { placeSupply } from '../domains/electrical/assembly.js';
 import { tr, type Locale, type LocalizedText } from '../knowledge/i18n.js';
-import { msg, t as tl } from '../knowledge/messages.js';
+import { attribute, form, genderIn, msg, t as tl } from '../knowledge/messages.js';
 import { SUBSTANCES, type SubstanceId } from '../substances/catalog.js';
 import { COMPONENTS, type ComponentId } from '../components/index.js';
 import { solubilityAt } from '../domains/thermal/mixture.js';
-import { OPERATION_IDS, OPERATIONS, type Gender, type Operation, type OperationContext, type OperationId } from './operations/index.js';
+import { OPERATION_IDS, OPERATIONS, type Operation, type OperationContext, type OperationId } from './operations/index.js';
 
 /**
  * The thermal lab: put a substance into a vessel and heat it, cool it, boil,
@@ -266,7 +266,7 @@ export function labStatus<C extends Command>(p: LabParams, result: ExperimentRes
 /** For "did not boil but heated up to 232 °C". */
 
 /** "Distilled water (2 L) in a steel pot on a kitchen gas hob" — the subject of the headline. */
-function subject(p: LabParams, locale: Locale, now?: SystemState): { text: string; gender: Gender; name: string } {
+function subject(p: LabParams, locale: Locale, now?: SystemState): { text: string; gender: string; name: string } {
   const sub = SUBSTANCES[p.substance];
   // Salt was added during the experiment: it is a solution now.
   // (Dry salt with water poured on it is salt water too.)
@@ -281,13 +281,14 @@ function subject(p: LabParams, locale: Locale, now?: SystemState): { text: strin
   const onlySalt = salted && sampleOf(now!).state.mixture!.solutes.every((x) => x.component === 'sodium-chloride');
   const label = salted ? sampleOf(now!).label : undefined;
   let name = salted ? (onlySalt ? (tl(locale, 'thermal-lab-subject-name')) : label ? tr(label, locale) : tl(locale, 'thermal-lab-subject-name-2')) : tr(sub.name, locale);
-  let gender: Gender = salted ? (onlySalt ? 'f' : 'm') : sub.gender;
+  // (Its gender — of the word in this language, for the verbs to agree: from the message it is named by.)
+  let gender = salted ? (onlySalt ? (attribute(locale, 'thermal-lab-subject-name', 'gender') ?? 'other') : label ? genderIn(label, locale) : (attribute(locale, 'thermal-lab-subject-name-2', 'gender') ?? 'other')) : genderIn(sub.name, locale);
   // Melting ice names the ice ("Лід"); a metal or salt is a solid anyway — its own name.
   if (OPERATIONS[p.action].subjectIsSolid && !sub.melt) {
     if (sub.solidName) {
       name = tr(sub.solidName, locale);
-      gender = 'm';
-    } else name = tl(locale, 'thermal-lab-frozen', { gender: sub.gender, name: name.toLowerCase() });
+      gender = genderIn(sub.solidName, locale);
+    } else name = tl(locale, 'thermal-lab-frozen', { gender: genderIn(sub.name, locale), name: name.toLowerCase() });
   }
   const where = tr(vessel.phraseIn[p.material] ?? vessel.name, locale) + (p.lid ? (tl(locale, 'thermal-lab-subject-where')) : '');
   const by = p.supply ? ` ${tr(SUPPLIES[p.supply.id].phrase, locale)}` : p.heater ? ` ${tr(HEATERS[p.heater.id].phrase, locale)}` : p.cooler ? ` ${tr(COOLERS[p.cooler.id].phrase, locale)}` : tl(locale, 'thermal-lab-subject-by');
@@ -329,7 +330,7 @@ export function crystalNote(states: readonly SystemState[], locale: Locale): { s
   const c0 = m0.solutes.find((x) => x.component === s1.component)?.crystals ?? 0;
   const c1 = s1.crystals;
   const c = COMPONENTS[s1.component as ComponentId];
-  const what = c ? tr(c.genitive ?? c.name, locale).toLowerCase() : s1.component;
+  const what = c ? tr(form(c.name, 'genitive'), locale).toLowerCase() : s1.component;
   const T1 = b1.state.temperature - ZERO_CELSIUS_IN_KELVIN;
   const water = m1.water - m1.ice;
   const sol = solubilityAt(s1.component, T1);

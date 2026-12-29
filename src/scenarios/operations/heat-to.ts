@@ -1,5 +1,5 @@
 import type { Locale } from '../../knowledge/i18n.js';
-import { msg } from '../../knowledge/messages.js';
+import { genderIn, msg } from '../../knowledge/messages.js';
 import { both, K, lower, T } from './helpers.js';
 import type { Operation } from './types.js';
 
@@ -19,7 +19,7 @@ export const HEAT_TO: Operation = {
   impossible({ p, sub }) {
     const tb = sub.boiling?.point.value;
     if (p.target === undefined || tb === undefined || p.target <= tb) return undefined;
-    return msg('op-heat-to-boils-first', { lower: (l: Locale) => lower(sub, l), tb: (l: Locale) => T(tb, l), gender: sub.gender });
+    return msg('op-heat-to-boils-first', { lower: (l: Locale) => lower(sub, l), tb: (l: Locale) => T(tb, l), gender: (l: Locale) => genderIn(sub.name, l) });
   },
   needs({ p, sub }) {
     const tb = sub.boiling?.point.value;

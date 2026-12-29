@@ -9,7 +9,7 @@ import { isSupply } from '../domains/electrical/entities.js';
 import { FARADAY, GAS_CONSTANT } from '../domains/electrical/gases.js';
 import { formatDuration, formatQuantity, sig } from '../explain/format.js';
 import { tr, type Locale, type LocalizedText } from '../knowledge/i18n.js';
-import { localized, msg, t as tl } from '../knowledge/messages.js';
+import { form, localized, msg, t as tl } from '../knowledge/messages.js';
 import { paperTime, timeToGoal } from './lab-debrief.js';
 import { LAB_VESSEL_ID, sampleOf, type LabParams, type LabStatus } from './thermal-lab.js';
 import { formatReading, weigh } from './weighing.js';
@@ -246,7 +246,7 @@ const LOCAL_ANSWERS: Readonly<Record<string, (run: PresetRun) => PresetAnswer>> 
     const name = (id: string, l: Locale) => sub(id)?.name[l] ?? id;
     const rhoOf = (id: string) => sub(id)?.liquid.density.value ?? 0;
     return {
-      why: both((l) => tl(l, 'answer-mystery-metal-why', { of: tr(sub(realId)?.genitive ?? sub(realId)?.name ?? nearest.name, l).toLowerCase(), rho: sig(rhoOf(realId) / 1000, 2, l) })),
+      why: both((l) => tl(l, 'answer-mystery-metal-why', { of: tr(sub(realId) ? form(sub(realId)!.name, 'genitive') : nearest.name, l).toLowerCase(), rho: sig(rhoOf(realId) / 1000, 2, l) })),
       say: both((l) => tl(l, 'answer-mystery-metal-say', { realId: name(realId, l).toLowerCase() })),
       text: both((l) => {
         const main = tl(l, 'answer-mystery-metal-text', { dm: g(dm, l), dv: mL(dv, l), dv2: sig(dv * 1e6, 3, l), rho: sig(rho / 1000, 3, l), rho2: sig(rho, 3, l), guess: name(guess, l).toLowerCase(), guess2: sig(rhoOf(guess), 4, l), realId: name(realId, l).toLowerCase() });
@@ -300,7 +300,7 @@ const LOCAL_ANSWERS: Readonly<Record<string, (run: PresetRun) => PresetAnswer>> 
     const sign = (b: { start: number; extreme: number } | undefined) => (!b ? 0 : b.extreme < b.start - 0.5 ? -1 : b.extreme > b.start + 0.5 ? 1 : 0);
     const [a, b] = [beakers[0], beakers[1]];
     const correct = sign(a) < 0 && sign(b) < 0 ? 'both-cold' : sign(a) < 0 && sign(b) > 0 ? 'cold-hot' : sign(a) > 0 && sign(b) > 0 ? 'both-hot' : 'same';
-    const name = (id: string, l: Locale) => (COMPONENTS[id as keyof typeof COMPONENTS]?.genitive?.[l] ?? id);
+    const name = (id: string, l: Locale) => ((COMPONENTS[id as keyof typeof COMPONENTS] ? form(COMPONENTS[id as keyof typeof COMPONENTS].name, 'genitive')[l] : id));
     const hs = (id: string) => COMPONENTS[id as keyof typeof COMPONENTS]?.inWater?.enthalpyOfSolution?.value ?? 0;
     const line = (x: (typeof beakers)[number], l: Locale) => {
       const moles = x.mass / soluteMolarMass(x.component);

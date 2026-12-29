@@ -18,6 +18,7 @@ formula-mechanics-support-force-beyond-curriculum = In grade 7 — qualitatively
 formula-mechanics-support-force-explanation-novice = In the middle of a board the weight is shared equally among the supports. Step towards an edge — and the end supports press harder, the far ones less.
 formula-mechanics-support-force-explanation-school = A rigid board on equal supports goes down evenly or tilted, so a support is squeezed the more the nearer it is to the load. The supports’ forces add up to the weight P (the resultant), their moments about the middle to the weight’s moment P·e (the law of moments). Hence F_i = P/n + P·e·x_i/Σx².
 law-lever = The law of the lever
+    .stems = the law of the lever
 law-lever-statement-novice = A light load far from the axis can balance a heavy one close to it. That is why a long crowbar lifts a stone easily.
 law-lever-statement-school = A lever is in balance when the moments turning it opposite ways are equal: F₁·l₁ = F₂·l₂. The moment M = F·l is the force times its arm (the distance from the axis to the force’s line).
 law-lever-history-when = 3rd century BC

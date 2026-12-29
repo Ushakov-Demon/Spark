@@ -1,6 +1,6 @@
 import { isSupply } from '../../domains/electrical/entities.js';
 import { cellReaction, GAS_CONSTANT, molesToMass, type Supply } from '../../domains/electrical/index.js';
-import { localized, msg, NO_TEXT, t } from '../../knowledge/messages.js';
+import { form, localized, msg, NO_TEXT, t } from '../../knowledge/messages.js';
 import { SUBSTANCES, type SubstanceId } from '../../substances/catalog.js';
 import type { ComponentId } from '../../components/index.js';
 import type { ThermalBody } from '../../domains/thermal/entities.js';
@@ -86,7 +86,7 @@ function electrolysisLines(supply: Supply, before: Supply | undefined, sample: T
   const was = before?.state.made ?? {};
   const made = (key: string) => (now[key] ?? 0) - (was[key] ?? 0);
   // Only the first letter: «гідроксиду заліза(II)» keeps its numeral.
-  const name = (c: string, gen = true) => lowerFirst(tr((gen ? COMPONENTS[c as ComponentId]?.genitive : undefined) ?? COMPONENTS[c as ComponentId]?.name ?? localized((l: Locale) => c), locale));
+  const name = (c: string, gen = true) => lowerFirst(tr((COMPONENTS[c as ComponentId] ? (gen ? form(COMPONENTS[c as ComponentId].name, 'genitive') : COMPONENTS[c as ComponentId].name) : undefined) ?? localized((l: Locale) => c), locale));
   const V = (x: number) => `${sig(x, 3, locale).replace('-', '−')} ${t(locale, 'unit-sym-V')}`;
   const mL = (moles: number) => formatQuantity(((moles * GAS_CONSTANT * T) / 101_325) * 1e6, 'mL', { locale, level: 'school' });
   const g = (c: string, moles: number) => `${sig(molesToMass(c as ComponentId, moles) * 1000, 3, locale)} ${t(locale, 'unit-sym-g')}`;
@@ -158,7 +158,7 @@ function electrolysisLines(supply: Supply, before: Supply | undefined, sample: T
 /** "A greenish sludge of iron(II) hydroxide fell out: 1.2 g" — with what the component says about it. */
 function sludgeLine(c: string, mass: string, locale: Locale): string {
   const comp = COMPONENTS[c as ComponentId];
-  const name = lowerFirst(tr(comp?.genitive ?? comp?.name ?? localized((l: Locale) => c), locale));
+  const name = lowerFirst(tr((comp ? form(comp.name, 'genitive') : undefined) ?? localized((l: Locale) => c), locale));
   const formula = comp?.formula ? ` ${comp.formula}` : '';
   return t(locale, 'op-pass-current-sludge-line', { name, formula, mass, novice: comp ? tr(comp.description.novice ?? comp.description.school, locale) : '' });
 }

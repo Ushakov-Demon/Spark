@@ -1,4 +1,4 @@
-import { msg } from '../../knowledge/messages.js';
+import { form, msg } from '../../knowledge/messages.js';
 import { ch, INTERACTION, room, varied } from '../../scenarios/preset-kit.js';
 import type { Choice, Preset } from '../../scenarios/presets.js';
 import type { Locale } from '../../knowledge/i18n.js';
@@ -54,7 +54,7 @@ export const preset_liquid_density: Preset = varied(
       const liquid = SUBSTANCES[v['liquid'] as SubstanceId];
       const volume = Number(v['volume']);
       // The liquid's name, and in the genitive (where the language needs it).
-      const names = { name: (l: Locale) => liquid.name[l].toLowerCase(), gen: (l: Locale) => (liquid.genitive?.[l] ?? liquid.name[l]).toLowerCase() };
+      const names = { name: (l: Locale) => liquid.name[l].toLowerCase(), gen: (l: Locale) => form(liquid.name, 'genitive')[l].toLowerCase() };
       return {
         ask: msg('lever-balance-liquid-density-ask', names),
         question: msg('lever-balance-liquid-question', { volume: String(volume), ...names }),

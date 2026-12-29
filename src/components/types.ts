@@ -168,10 +168,6 @@ export interface Component {
   readonly group: ComponentGroup;
   /** The name, a message: its forms are the message's attributes, each language's own (`.genitive`, `.gender`). */
   readonly name: LocalizedText;
-  /** The name after an amount («200 мл водню»): the name's `.genitive` where the language has one. */
-  readonly genitive?: LocalizedText;
-  /** The Ukrainian name's gender (its `.gender`), for the texts still worded in the code. */
-  readonly gender: 'f' | 'm' | 'n';
   /** Chemical formula for display (H₂O). */
   readonly formula?: string;
   /** Atoms per formula unit; molar mass is computed from it with standard atomic weights. */

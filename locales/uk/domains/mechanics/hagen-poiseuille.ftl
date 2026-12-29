@@ -15,6 +15,7 @@ formula-mechanics-reynolds-mechanics-formulas-beyond-curriculum = Поза шк�
 formula-mechanics-reynolds-explanation-novice = Повільна вода в тонкій трубці тече рівно, швидка в широкій — вирує.
 formula-mechanics-reynolds-explanation-school = Re порівнює інерцію рідини з її в’язкістю. У круглій трубі течія ламінарна, поки Re менше за ≈ 2300, і турбулентна, коли більше за ≈ 2900.
 law-hagen-poiseuille = Закон Гагена — Пуазейля
+    .stems = закон* гагена — пуазейля
 law-hagen-poiseuille-statement-novice = Рідина в трубці треться — і на це йде частина тиску, що її жене. Що вужча й довша трубка, то більше.
 law-hagen-poiseuille-statement-school = У спокійній (ламінарній) течії рідини круглою трубою перепад тиску Δp = 8·μ·L·Q / (π·R⁴): він пропорційний в’язкості, довжині й витраті і обернено — четвертому степеню радіуса.
 law-hagen-poiseuille-history-when = 1838 (надруковано 1839 і 1840–1846)

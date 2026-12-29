@@ -10,6 +10,7 @@ formula-thermal-conduction-conductance-thermal-formulas-beyond-curriculum = У �
 formula-thermal-conduction-conductance-explanation-novice = Металева ложка в гарячому чаї швидко нагрівається, а дерев’яна — ні: метал добре проводить теплоту.
 formula-thermal-conduction-conductance-explanation-school = Теплота легше проходить крізь товстий і короткий стрижень, ніж крізь тонкий і довгий. Мідь проводить теплоту в сотні разів краще за скло.
 law-fourier-conduction = Закон теплопровідності Фур’є
+    .stems = закон* теплопровідності фур’є
 law-fourier-conduction-statement-novice = Крізь метал теплота проходить швидко, крізь дерево і повітря — повільно. Цю властивість називають теплопровідністю.
 law-fourier-conduction-statement-school = Теплота проходить крізь стрижень тим швидше, чим він товщий, коротший і чим краще матеріал проводить теплоту.
 law-fourier-conduction-statement-advanced = Потік теплоти крізь матеріал пропорційний площі перерізу та перепаду температур і обернено пропорційний товщині: P = k·A·Δt / L.

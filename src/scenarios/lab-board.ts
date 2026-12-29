@@ -9,7 +9,7 @@ import { mixtureHeatCapacity } from '../domains/thermal/mixture.js';
 import { inWaterFamily } from '../domains/thermal/dissolve.js';
 import { sig } from '../explain/format.js';
 import { COMPONENTS, molarMass, type ComponentId } from '../components/index.js';
-import { msg, t as tl } from '../knowledge/messages.js';
+import { form, msg, t as tl } from '../knowledge/messages.js';
 import { SUBSTANCES, type SubstanceId } from '../substances/catalog.js';
 import { liquidHeat } from '../substances/types.js';
 import { formatReading, weigh } from './weighing.js';
@@ -57,7 +57,7 @@ export function boardLines(p: LabParams, states: readonly SystemState[], locale:
   const kJ = (j: number) => (Math.abs(j) >= 1e4 ? `${n(j / 1000)} ${tl(locale, 'unit-sym-kJ')}` : `${n(j)} ${tl(locale, 'unit-sym-J')}`);
   const out: BoardLine[] = [];
   if (!states.length) return out;
-  const name = tr(sub.genitive ?? sub.name, locale).toLowerCase();
+  const name = tr(form(sub.name, 'genitive'), locale).toLowerCase();
   // The solid state: ice for water and the like; a metal or salt is a solid under its own name.
   const iceName = sub.melt ? name : tl(locale, 'lab-board-lines-ice-name');
 
@@ -251,7 +251,7 @@ function dissolvingHeatLines(log: readonly ExperimentLogEntry<{ type: string }>[
     const n = M ? (solute.mass - solute.crystals) / M : 0;
     if (n <= 0) continue;
     const q = n * Math.abs(h.value);
-    const what = tr(c.genitive ?? c.name, locale).toLowerCase();
+    const what = tr(form(c.name, 'genitive'), locale).toLowerCase();
     const s = (x: number, d = 3) => sig(x, d, locale);
     out.push({
       id: `dissolve-heat:${id}`,
@@ -276,7 +276,7 @@ function massFractionLines(state: SystemState, scale: ScaleId, locale: Locale): 
   const g = (kg: number) => formatReading(scale, kg, locale);
   return dissolved.map((x) => {
     const c = COMPONENTS[x.component as ComponentId];
-    const what = c ? tr(c.genitive ?? c.name, locale).toLowerCase() : x.component;
+    const what = c ? tr(form(c.name, 'genitive'), locale).toLowerCase() : x.component;
     return {
       id: `fraction:${x.component}`,
       title: tl(locale, 'lab-board-mass-fraction-lines-title', { what }),

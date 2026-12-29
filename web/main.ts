@@ -1,6 +1,6 @@
 // The texts are here already (boot.ts loads the page's language before this module).
 import { loadLocale, openingLocale } from './locales.js';
-import { localeReady, localized, msg, t as tl } from '../src/knowledge/messages.js';
+import { form, localeReady, localized, msg, t as tl } from '../src/knowledge/messages.js';
 import type { Subject } from '../src/knowledge/types.js';
 import { createCommandRegistry, createExperimentSession, createSimulation, entityId, seconds, type ExperimentSession } from '../src/core/index.js';
 import { celsius, kelvin, toCelsius } from '../src/core/units.js';
@@ -1130,7 +1130,7 @@ function droppedDissolves(): string {
 function solutionLines(mix: NonNullable<ThermalBody['state']['mixture']>, temperature?: number): string[] {
   const u = t();
   const kg = (m: number) => formatQuantity(m, 'kg', { locale, level: 'school' });
-  const name = (c: string) => lowerFirst(tr(COMPONENTS[c as ComponentId]?.genitive ?? COMPONENTS[c as ComponentId]?.name ?? localized(() => c), locale));
+  const name = (c: string) => lowerFirst(tr(COMPONENTS[c as ComponentId] ? form(COMPONENTS[c as ComponentId].name, 'genitive') : localized(() => c), locale));
   const liquid = mix.water - mix.ice + mix.salt - mix.crystals;
   const out: string[] = [];
   if (mix.solutes.length === 1 && mix.solutes[0]!.component === 'sodium-chloride') out.push(u.salinity(sig(liquidConcentration(mix) * 100, 3, locale)));
@@ -1148,7 +1148,7 @@ function seededSay(): string {
   const id = SUBSTANCES[(last.command as unknown as { substance: SubstanceId }).substance].component!;
   const own = b.state.mixture!.solutes.find((x) => x.component === id)!;
   const c = COMPONENTS[id as ComponentId];
-  const name = lowerFirst(tr(c?.genitive ?? c?.name ?? localized(() => id), locale));
+  const name = lowerFirst(tr(c ? form(c.name, 'genitive') : localized(() => id), locale));
   const T = b.state.temperature;
   // Crystallising gives back the heat its dissolving took: a substance that cools water as it dissolves warms it as it crystallises.
   return t().guide.seeded(name, `${sig(own.crystals * 1000, 2, locale)} ${tl(locale, 'unit-sym-g')}`, `${sig(T - 273.15, 3, locale)} °C`, (c?.inWater?.enthalpyOfSolution?.value ?? 0) >= 0);
@@ -1162,7 +1162,7 @@ function saltLeftSay(): string {
   const now = solubilityAt(left.component, T);
   const hot = solubilityAt(left.component, 100);
   const heatHelps = left.mass <= (mix.water * hot) / 100;
-  const name = lowerFirst(tr(COMPONENTS[left.component as ComponentId]?.genitive ?? COMPONENTS[left.component as ComponentId]?.name ?? localized(() => left.component), locale));
+  const name = lowerFirst(tr(COMPONENTS[left.component as ComponentId] ? form(COMPONENTS[left.component as ComponentId].name, 'genitive') : localized(() => left.component), locale));
   return t().guide.saltLeft(g(left.mass - left.crystals), g(left.crystals), sig(T, 3, locale), sig(now, 3, locale), heatHelps, sig(hot, 3, locale), name);
 }
 const lowerFirst = (x: string) => x.charAt(0).toLowerCase() + x.slice(1);
@@ -2355,7 +2355,7 @@ function render() {
     const gasList = (['hydrogen', 'chlorine', 'oxygen'] as const)
       .map((c) => ({ c, v: (gasMoles(c) * GAS_CONSTANT * celsius(params.roomTemp)) / 101_325 }))
       .filter((x) => x.v > 5e-8);
-    if (gasList.length) parts.push(u.gases(gasList.map((x) => `${formatQuantity(x.v * 1e6, 'mL', { locale, level: 'school' })} ${tr(COMPONENTS[x.c].genitive ?? COMPONENTS[x.c].name, locale).toLowerCase()}`).join(tl(locale, 'main-and'))));
+    if (gasList.length) parts.push(u.gases(gasList.map((x) => `${formatQuantity(x.v * 1e6, 'mL', { locale, level: 'school' })} ${tr(form(COMPONENTS[x.c].name, 'genitive'), locale).toLowerCase()}`).join(tl(locale, 'main-and'))));
     return parts.join(', ');
   })();
   $('#r-time').innerHTML = `<span>${u.time}</span><strong>${formatDuration(Math.floor(session.state.time), locale)}</strong>`;
@@ -3886,7 +3886,7 @@ function planLabel(steps: readonly ProtocolStep[]): string {
       const what = SUBSTANCES[s.substance];
       const mass = formatQuantity(s.mass, 'kg', { locale, level: 'school' });
       // Its own name ("кристалик-затравка") is a noun of its own: said with the amount in brackets.
-      parts.push(s.label ? `${tr(s.label, locale).toLowerCase()} (${mass})` : u.planAdd(tr(what.genitive ?? what.name, locale).toLowerCase(), mass));
+      parts.push(s.label ? `${tr(s.label, locale).toLowerCase()} (${mass})` : u.planAdd(tr(form(what.name, 'genitive'), locale).toLowerCase(), mass));
       continue;
     }
     if (s.kind === 'fresh') {

@@ -10,6 +10,7 @@ formula-thermal-gas-density-thermal-formulas-beyond-curriculum = The ideal gas l
 formula-thermal-gas-density-explanation-novice = The lighter a gas’s molecules and the warmer it is, the lighter the gas.
 formula-thermal-gas-density-explanation-school = At the same pressure and temperature a gas’s density is proportional to its molar mass: helium (4 g/mol) is about seven times lighter than air (29 g/mol). Heated, a gas expands and thins: its density goes inversely as the absolute temperature.
 law-ideal-gas = The ideal gas law
+    .stems = the ideal gas law
 law-ideal-gas-statement-novice = A gas’s pressure, volume and temperature are bound together: a heated gas expands and gets lighter.
 law-ideal-gas-statement-school = p·V = (m/M)·R·T, or for the density ρ = p·M/(R·T): at the same pressure a gas is the denser, the heavier its molecules and the colder it is.
 law-ideal-gas-history-when = 1834

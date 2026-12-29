@@ -79,16 +79,8 @@ const LIST = {
 } as const satisfies Record<string, ComponentData>;
 
 export type ComponentId = keyof typeof LIST;
-/** A component with its name's forms, read from the messages when asked for. */
-function withForms(c: ComponentData): Component {
-  const id = `component-${c.id}`;
-  return Object.defineProperties({ ...c }, {
-    genitive: { enumerable: true, get: () => form(c.name, 'genitive') },
-    gender: { enumerable: true, get: () => (attribute('uk', id, 'gender') ?? 'm') as Component['gender'] },
-  }) as Component;
-}
-
-export const COMPONENTS: Readonly<Record<ComponentId, Component>> = Object.fromEntries(Object.entries(LIST).map(([k, c]) => [k, withForms(c)])) as Record<ComponentId, Component>;
+/** (A name's forms — `.genitive`, `.gender` — are its message's attributes, each language's own: `form(name, …)`, `genderIn(name, …)`.) */
+export const COMPONENTS: Readonly<Record<ComponentId, Component>> = LIST as Record<ComponentId, Component>;
 
 export const isComponentId = (id: string): id is ComponentId => id in LIST;
 

@@ -57,10 +57,6 @@ function fromComponent(c: Component, id: string = c.id, shelfName?: ShelfName): 
     component: c.id,
     category,
     name: shelfName?.name ?? c.name,
-    genitive: shelfName ? form(shelfName.name, 'genitive') : c.genitive ?? c.name,
-    get gender() {
-      return shelfName ? ((attribute('uk', `shelf-${id}`, 'gender') ?? 'm') as Component['gender']) : c.gender;
-    },
     ...(shelfName?.bodyShape ? { bodyShape: shelfName.bodyShape } : {}),
     ...(solid?.name ? { solidName: solid.name } : {}),
     description: c.description,
@@ -110,9 +106,6 @@ function fromRecipe(r: Recipe): SubstanceItem {
     recipe: r.id,
     category: 'liquid.solution',
     name: r.name,
-    get gender() {
-      return (attribute('uk', `recipe-${r.id}`, 'gender') ?? 'm') as SubstanceItem['gender'];
-    },
     description: r.description,
     media: [],
     mixture: { saltFraction: w },

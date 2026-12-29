@@ -8,6 +8,7 @@ formula-thermal-latent-heat-meaning-school = joules needed to change the phase o
 formula-thermal-latent-heat-explanation-novice = Melting ice or boiling water away takes a lot of energy, even though the thermometer shows the same number.
 formula-thermal-latent-heat-explanation-school = Melting 1 kg of ice takes ≈ 334 kJ — as much as warming 1 kg of water by almost 80 °C. Boiling away 1 kg of water takes ≈ 2256 kJ, several times more.
 law-latent-heat = Latent heat: melting and boiling
+    .stems = latent heat
 law-latent-heat-statement-novice = While ice melts or water boils, its temperature does not change: all the heat goes into the change itself — solid to liquid or liquid to vapour.
 law-latent-heat-statement-school = Melting a mass m at its melting point takes Q = λ·m (λ — specific latent heat of fusion); boiling it away takes Q = r·m (r — latent heat of vaporisation). Freezing and condensing release the same amount.
 law-latent-heat-statement-expert = In the model a body stores enthalpy; on a phase-change plateau the temperature is constant while the solid fraction or the mass changes (vapour leaves with its energy).

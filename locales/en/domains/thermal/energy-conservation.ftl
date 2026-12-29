@@ -7,6 +7,7 @@ formula-thermal-energy-balance-q-out-name = heat given away
 formula-thermal-energy-balance-explanation-novice = Heat that came in, minus heat that went out, is what stayed in the body.
 formula-thermal-energy-balance-explanation-school = Like a bank account: money in minus money out is how much the balance changed.
 law-energy-conservation = Conservation of energy
+    .stems = conservation of energy
 law-energy-conservation-statement-novice = Energy never appears from nothing and never vanishes — it only moves from one body to another or changes form. That is why we can account for every bit of it.
 law-energy-conservation-statement-school = Heat received minus heat given away equals the change of the body’s internal energy.
 law-energy-conservation-statement-advanced = The total energy of an isolated system is constant: energy only changes form and moves between bodies.

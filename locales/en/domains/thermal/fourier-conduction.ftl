@@ -10,6 +10,7 @@ formula-thermal-conduction-conductance-thermal-formulas-beyond-curriculum = Scho
 formula-thermal-conduction-conductance-explanation-novice = A metal spoon in hot tea heats up quickly, a wooden one does not: metal conducts heat well.
 formula-thermal-conduction-conductance-explanation-school = Heat passes more easily through a thick, short rod than a thin, long one. Copper conducts heat hundreds of times better than glass.
 law-fourier-conduction = Fourier's law of conduction
+    .stems = fourier's law
 law-fourier-conduction-statement-novice = Heat passes through metal quickly and through wood or air slowly. This property is called thermal conductivity.
 law-fourier-conduction-statement-school = Heat passes through a rod faster the thicker and shorter it is and the better its material conducts heat.
 law-fourier-conduction-statement-advanced = Heat flow through a material is proportional to cross-section and temperature drop and inversely proportional to thickness: P = k·A·Δt / L.

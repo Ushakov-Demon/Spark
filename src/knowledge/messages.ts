@@ -112,6 +112,15 @@ export function form(text: LocalizedText, name: string): LocalizedText {
   return out;
 }
 
+/** An attribute of a text's message in a language (`.stems`, `.gender`) — undefined when it has none (unlike `form`). */
+export function attributeOf(text: LocalizedText, locale: Locale, name: string): string | undefined {
+  const id = (text as unknown as Record<symbol, string | undefined>)[MESSAGE_ID];
+  return id ? attribute(locale, id, name) : undefined;
+}
+
+/** The gender of a text's word in a language (its `.gender`), for a message to choose its forms by; 'other' where the language has none. */
+export const genderIn = (text: LocalizedText, locale: Locale): string => attributeOf(text, locale, 'gender') ?? 'other';
+
 /** No text, in every language. */
 export const NO_TEXT: LocalizedText = Object.fromEntries(LOCALES.map((l) => [l, ''])) as Record<Locale, string>;
 

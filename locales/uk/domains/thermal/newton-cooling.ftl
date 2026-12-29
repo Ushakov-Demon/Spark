@@ -21,6 +21,7 @@ formula-thermal-newton-cooling-t-name-2 = час
 formula-thermal-newton-cooling-thermal-formulas-beyond-curriculum = Поза шкільною програмою; теоретична крива поруч із графіком симуляції.
 formula-thermal-newton-cooling-explanation-school = Гарячий чай спершу холоне швидко, а потім дедалі повільніше, плавно наближаючись до кімнатної температури.
 law-newton-cooling = Закон охолодження Ньютона
+    .stems = закон* охолодження ньютона
 law-newton-cooling-statement-novice = Гарячий чай спершу холоне швидко, а потім дедалі повільніше: що менша різниця з температурою кімнати, то слабший потік теплоти.
 law-newton-cooling-statement-school = Тіло віддає теплоту навколишньому повітрю тим швидше, чим більша його поверхня і чим воно гарячіше за повітря.
 law-newton-cooling-statement-advanced = Швидкість тепловіддачі тіла пропорційна різниці температур тіла й середовища та площі поверхні: P = h·A·(t − t_сер).

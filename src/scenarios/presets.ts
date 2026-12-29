@@ -1,5 +1,5 @@
 import type { Locale, LocalizedText } from '../knowledge/i18n.js';
-import { localized, msg } from '../knowledge/messages.js';
+import { form, localized, msg } from '../knowledge/messages.js';
 import type { LabParams, LabStatus } from './thermal-lab.js';
 import type { ProtocolStep } from './protocol.js';
 import type { ExperimentKind } from '../experiments/index.js';
@@ -519,7 +519,7 @@ const LIST: readonly Preset[] = [
         const metal = SUBSTANCES[v['metal'] as SubstanceId];
         const [mass, water] = [Number(v['mass']), Number(v['water'])];
         const c = Math.round(metal.liquid.specificHeat.value / 10) * 10;
-        const gen = (l: 'uk' | 'en') => (metal.genitive?.[l] ?? metal.name[l]).toLowerCase();
+        const gen = (l: 'uk' | 'en') => form(metal.name, 'genitive')[l].toLowerCase();
         return {
           question: msg('preset-build-question-2', { value: (l: Locale) => gen(l), mass: String(mass), water: String(water) }),
           params: { roomTemp: 20, lid: true, vessel: 'calorimeter', size: 0.25, material: 'aluminium', liters: water / 1000, action: 'settle', substance: 'water', startTemp: 20 },
