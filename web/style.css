@@ -963,6 +963,8 @@ footer .footer-note a, footer .footer-contact a { color: var(--accent); }
 /* Programmes an experiment belongs to (chips; the exact wording on hover). */
 .preset p.programs { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin: 4px 0 0; }
 .program-chip { font-size: 0.74rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); cursor: help; white-space: nowrap; }
+a.program-chip { cursor: pointer; text-decoration: none; } /* (a programme with its document: opens it) */
+a.program-chip:hover, a.program-chip:focus-visible { color: var(--text); border-color: currentColor; }
 
 /* Footnotes on terms: a dotted underline; the card with the definition. */
 .term { text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: var(--accent); cursor: help; }

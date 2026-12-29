@@ -28,6 +28,7 @@ import { LOCALES, NUMBER_LOCALE, tr, type Locale, type LocalizedText } from '../
 import { textFor, type Level } from '../src/knowledge/levels.js';
 import { getCurriculum } from '../src/knowledge/curricula.js';
 import { getSource } from '../src/knowledge/sources.js';
+import { sourceLink } from './source-link.js';
 import {
   actionUses,
   LAB_ACTIONS,
@@ -4158,7 +4159,10 @@ function buildPresets() {
         const label = `${tr(c.short ?? c.name, locale)}${x.grade !== undefined ? ` · ${u.grade(x.grade)}` : ''}${x.item ? ` · ${x.item}` : ''}${x.match === 'related' ? ' ≈' : ''}`;
         const book = x.textbook ? getSource(x.textbook.source) : undefined;
         const hint = [x.topic, `«${x.quote}»`, book && x.textbook ? `${book.title.split('. —')[0]}: ${x.textbook.at}` : ''].filter(Boolean).join('\n');
-        return `<span class="program-chip" title="${escAttr(hint)}" data-program="${x.program}">${label}</span>${x.topic ? `<span class="program-topic muted small">${escAttr(x.topic)}${x.textbook ? ` · ${escAttr(x.textbook.at)}` : ''}</span>` : ''}`;
+        // The programme's chip opens its document; the textbook's page — the textbook.
+        const doc = getSource(c.source)?.url;
+        const chip = doc ? `<a class="program-chip" href="${escAttr(doc)}" target="_blank" rel="noopener" title="${escAttr(hint)}" data-program="${x.program}">${label}</a>` : `<span class="program-chip" title="${escAttr(hint)}" data-program="${x.program}">${label}</span>`;
+        return `${chip}${x.topic ? `<span class="program-topic muted small">${escAttr(x.topic)}${x.textbook ? ` · ${sourceLink(x.textbook.source, x.textbook.at)}` : ''}</span>` : ''}`;
       })
       .join('');
     // The topic of the programme it is in (of this subject first): «Тема 3. Взаємодія тіл. Сили в природі».

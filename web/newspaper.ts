@@ -15,7 +15,8 @@ import { lifeYears } from '../src/knowledge/life-years.js';
 import { textFor, type Level } from '../src/knowledge/levels.js';
 import { t as tl } from '../src/knowledge/messages.js';
 import { getSource } from '../src/knowledge/sources.js';
-import { lawWhen, type LawSpec } from '../src/knowledge/types.js';
+import { lawWhen, type LawSpec, type SourceId } from '../src/knowledge/types.js';
+import { sourceLink } from './source-link.js';
 
 export interface Article {
   /** The line over the headline: "20 жовтня 1891 року — день народження". */
@@ -23,7 +24,8 @@ export interface Article {
   readonly title: string;
   readonly text: string;
   readonly image?: string;
-  readonly source: { readonly label: string; readonly url?: string };
+  /** Where it is from: one link (`url`), or Spark's own text with the sources it rests on (`sources`, each a link). */
+  readonly source: { readonly label: string; readonly url?: string; readonly sources?: readonly SourceId[] };
 }
 
 export const dateLine = (d: Date, l: Locale) => new Intl.DateTimeFormat(NUMBER_LOCALE[l], { day: 'numeric', month: 'long' }).format(d);
@@ -117,12 +119,12 @@ async function labTopic(lang: Locale, ids: readonly string[]): Promise<Article |
 export function offlineArticle(laws: readonly LawSpec[], lang: Locale, level: Level): Article {
   const law = pick(laws.filter((l) => l.history.people.length)) ?? laws[0]!;
   const people = law.history.people.map((p) => `${tr(p.name, lang)} (${lifeYears(p.born, p.died, lang)})`).join(', ');
-  const sources = [...new Set(law.history.citations.map((c) => getSource(c.source)?.title).filter(Boolean))].join('; ');
+  const sources = [...new Set(law.history.citations.map((c) => c.source))].filter((id) => getSource(id));
   return {
     kicker: tl(lang, 'newspaper-history-kicker', { law: lawWhen(law, lang) }),
     title: tr(law.name, lang),
     text: `${tr(textFor(law.history.story, level), lang)}${people ? `\n\n${people}.` : ''}`,
-    source: { label: `Spark${sources ? ` · ${tl(lang, 'newspaper-by-sources')}: ${sources}` : ''}` },
+    source: { label: sources.length ? `Spark · ${tl(lang, 'newspaper-by-sources')}: ` : 'Spark', sources },
   };
 }
 
@@ -162,6 +164,6 @@ export function paperHtml(a: Article, l: Locale, now = new Date()): string {
     <p class="paper-kicker">${esc(a.kicker)}</p>
     <h3 class="paper-title">${esc(a.title)}</h3>
     <div class="paper-body">${a.image ? `<figure class="paper-fig"><img src="${esc(a.image)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"/></figure>` : ''}${paras}</div>
-    <footer class="paper-source">${a.source.url ? `<a href="${esc(a.source.url)}" target="_blank" rel="noopener">${esc(a.source.label)}</a>` : esc(a.source.label)}</footer>
+    <footer class="paper-source">${a.source.url ? `<a href="${esc(a.source.url)}" target="_blank" rel="noopener">${esc(a.source.label)}</a>` : `${esc(a.source.label)}${(a.source.sources ?? []).map((id) => sourceLink(id)).join('; ')}`}</footer>
   </article>`;
 }

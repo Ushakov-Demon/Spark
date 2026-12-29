@@ -8,8 +8,8 @@ import { lifeYears } from '../knowledge/life-years.js';
 import { atLeast, LEVEL_INFO, textFor, type Level } from '../knowledge/levels.js';
 import { t as word } from '../knowledge/messages.js';
 import { getSource } from '../knowledge/sources.js';
-import { lawWhen, type FormulaSpec, type LawSpec } from '../knowledge/types.js';
-import { h, list, note, p, type Block } from './blocks.js';
+import { lawWhen, type FormulaSpec, type LawSpec, type SourceId } from '../knowledge/types.js';
+import { h, link, list, note, p, type Block } from './blocks.js';
 import type { DataUsage, DomainKnowledge } from './domain.js';
 import { formatDuration, formatQuantity, formatTime, sig, unitLabel, type ExplainContext } from './format.js';
 import { REPORT_MESSAGES } from './messages.js';
@@ -197,7 +197,7 @@ function explainLaw<C extends Command>(
   if (law.limits && atLeast(level, 'advanced')) out.push(p(`${m.limits}: ${t(textFor(law.limits, level))}`));
   if (history.citations.length) {
     // At every level, folded: the sources would bury the law's text.
-    out.push({ kind: 'details', summary: word(locale, 'explain-sources', { n: history.citations.length }), blocks: [list(history.citations.map((c) => `${getSource(c.source)?.title ?? c.source} [${c.locator}] — ${c.claim}`))] });
+    out.push({ kind: 'details', summary: word(locale, 'explain-sources', { n: history.citations.length }), blocks: [list(history.citations.map((c) => `${sourceRef(c.source)} [${c.locator}] — ${c.claim}`))] });
   }
 
   for (const f of used) {
@@ -234,7 +234,7 @@ function curriculumBlock(f: FormulaSpec, country: string, ctx: ExplainContext): 
     const program = getCurriculum(r.program);
     const depth = r.depth === 'qualitative' ? ` (${m.qualitative})` : '';
     const base = `${m.grade(r.grade)}${depth}`;
-    return atLeast(ctx.level, 'advanced') && program ? `${base} — «${r.quote}» — ${tr(program.name, ctx.locale)}` : base;
+    return atLeast(ctx.level, 'advanced') && program ? `${base} — «${r.quote}» — ${sourceRef(program.source, tr(program.name, ctx.locale))}` : base;
   });
   const unique = [...new Set(items)];
   return [p(`${m.curriculum}: ${unique.join('; ')}`)];
@@ -276,6 +276,13 @@ function describeRecord(r: TraceRecord, formulas: ReadonlyMap<string, FormulaSpe
   return [describeApplication(r, formulas, s, ctx)];
 }
 
+/** A source named in the report: a link to it (its title, or `text`). */
+function sourceRef(id: SourceId, text?: string): string {
+  const s = getSource(id);
+  const shown = text ?? s?.title ?? id;
+  return s?.url ? link(shown, s.url) : shown;
+}
+
 function describeData(d: DataUsage, ctx: ExplainContext): string {
   const { locale } = ctx;
   const m = REPORT_MESSAGES[locale];
@@ -288,7 +295,7 @@ function describeData(d: DataUsage, ctx: ExplainContext): string {
     line += `; ${m.conditions}: ${v.conditions}; ${m.tolerance} ±${sig(v.tolerance * 100, 2, locale)} %`;
     for (const c of v.citations) {
       const what = 'value' in c ? sig(c.value, 5, locale) : `${sig(c.range[0], 4, locale)}–${sig(c.range[1], 4, locale)}`;
-      line += `\n    ${getSource(c.source)?.title ?? c.source} [${c.locator}, ${c.conditions}]: ${what}`;
+      line += `\n    ${sourceRef(c.source)} [${c.locator}, ${c.conditions}]: ${what}`;
     }
     if (v.note) line += `\n    ${m.noteLabel}: ${v.note}`;
   } else if (v.verification !== 'cross-checked' && v.note) {

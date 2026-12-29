@@ -11,7 +11,7 @@ import { formatQuantity, sig } from '../src/explain/format.js';
 import { tr, type Locale, type LocalizedText } from '../src/knowledge/i18n.js';
 import { textFor, type Level } from '../src/knowledge/levels.js';
 import { msg, t as tl } from '../src/knowledge/messages.js';
-import { getSource } from '../src/knowledge/sources.js';
+import { sourceLink } from './source-link.js';
 import type { SourcedValue } from '../src/knowledge/types.js';
 import { RECIPES, type RecipeId } from '../src/recipes/index.js';
 import type { SubstanceItem } from '../src/substances/types.js';
@@ -227,10 +227,7 @@ export function referenceHtml(target: RefTarget, c: Ctx): string {
   }
   const sources = cites.ids.length
     ? `<h3>${esc(t(T.sources, c))}</h3><ol class="ref-sources">${cites.ids
-        .map((id) => {
-          const s = getSource(id);
-          return `<li>${s ? (s.url ? `<a href="${s.url}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title)) : esc(id)}</li>`;
-        })
+        .map((id) => `<li>${sourceLink(id)}</li>`)
         .join('')}</ol>`
     : '';
   return `<h2>${esc(title)}</h2><p class="ref-lead">${esc(lead)}</p>${body}${sources}`;

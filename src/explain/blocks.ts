@@ -14,6 +14,14 @@ export type Block =
   /** Collapsed by default: "show the whole process". */
   | { readonly kind: 'details'; readonly summary: string; readonly blocks: readonly Block[] };
 
+/**
+ * A link inside a block's text, to a source: `link(title, url)`. The HTML renderer makes it an anchor, the text one
+ * prints the title and the address. (Control characters mark it: they never occur in the lab's texts.)
+ */
+export const link = (text: string, url: string): string => `\u0001${text}\u0002${url}\u0003`;
+/** Finds the links `link` wrote: the text in group 1, the address in group 2. */
+export const LINK_PATTERN = /\u0001([^\u0002]*)\u0002([^\u0003]*)\u0003/g;
+
 export const h = (depth: 1 | 2 | 3, text: string): Block => ({ kind: 'heading', depth, text });
 export const p = (text: string): Block => ({ kind: 'paragraph', text });
 export const list = (items: readonly string[]): Block => ({ kind: 'list', items });

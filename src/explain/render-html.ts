@@ -1,7 +1,9 @@
-import type { Block } from './blocks.js';
+import { LINK_PATTERN, type Block } from './blocks.js';
 
-const esc = (s: string): string =>
+const escText = (s: string): string =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/** Escaped, with the sources' links (`link`) as anchors. */
+const esc = (s: string): string => escText(s).replace(LINK_PATTERN, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 
 /** Multi-line list items (continuation lines) become line breaks. */
 const lines = (s: string): string => esc(s).replace(/\n\s*/g, '<br>');

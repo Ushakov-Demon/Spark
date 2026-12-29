@@ -7,7 +7,7 @@
 import { termById, termMatcher, type TermMatcher } from '../src/knowledge/glossary.js';
 import { tr, type Locale } from '../src/knowledge/i18n.js';
 import { msg } from '../src/knowledge/messages.js';
-import { getSource } from '../src/knowledge/sources.js';
+import { sourceHost, sourceLink } from './source-link.js';
 import { LAB_GLOSSARY } from '../src/scenarios/lab-knowledge.js';
 
 const matchers = new Map<Locale, TermMatcher>();
@@ -60,11 +60,8 @@ const PHOTO: Record<Locale, string> = msg('terms-photo');
 
 /** A term's source as a link: «Джерело: en.wikipedia.org» (opens in a new tab); '' when it has none. `photo` — «Фото: …». */
 export function termSourceHtml(id: string | undefined, l: Locale, photo = false): string {
-  const s = id ? getSource(id as never) : undefined;
-  if (!s?.url) return '';
-  const host = new URL(s.url).hostname.replace(/^www\./, '');
-  const attr = (x: string) => x.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-  return `<a class="term-source" href="${attr(s.url)}" target="_blank" rel="noopener" title="${attr(s.title)}">${(photo ? PHOTO : SOURCE)[l]}: ${host}</a>`;
+  const host = sourceHost(id);
+  return host ? sourceLink(id, `${(photo ? PHOTO : SOURCE)[l]}: ${host}`, 'term-source') : '';
 }
 
 /** The footnote card: one for the page, placed next to the term; hover, focus or tap shows it. */

@@ -1,4 +1,4 @@
-import type { Block } from './blocks.js';
+import { LINK_PATTERN, type Block } from './blocks.js';
 
 /** Visible width of a string in a monospace terminal (good enough for Cyrillic and symbols). */
 const width = (s: string): number => [...s].length;
@@ -46,5 +46,6 @@ export function renderText(blocks: readonly Block[], options: { readonly expand?
     }
   }
   // Collapse runs of blank lines.
-  return out.filter((l, i) => !(l === '' && out[i - 1] === '')).join('\n');
+  // A source's link (`link`): its title and the address.
+  return out.filter((l, i) => !(l === '' && out[i - 1] === '')).join('\n').replace(LINK_PATTERN, '$1 <$2>');
 }

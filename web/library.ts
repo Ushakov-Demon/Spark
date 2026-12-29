@@ -10,17 +10,16 @@ import { CATEGORIES } from '../src/equipment/taxonomy.js';
 import type { CategoryId, EquipmentItem } from '../src/equipment/types.js';
 import { NUMBER_LOCALE, tr, type Locale } from '../src/knowledge/i18n.js';
 import { byLocale, localeReady, t as tl } from '../src/knowledge/messages.js';
-import { getSource } from '../src/knowledge/sources.js';
+import { sourceHost, sourceLink } from './source-link.js';
 import { textFor, type Level } from '../src/knowledge/levels.js';
 import { LAB_GLOSSARY } from '../src/scenarios/lab-knowledge.js';
 import { SUBSTANCE_FAMILIES, SUBSTANCES } from '../src/substances/catalog.js';
 import type { SubstanceItem } from '../src/substances/types.js';
 
 /** A term's source under its text: «Джерело: en.wikipedia.org» (the full title on hover); `photo` — «Фото: …». */
-function sourceLink(id: string | undefined, l: Locale, photo = false): string {
-  const s = id ? getSource(id as never) : undefined;
-  if (!s?.url) return '';
-  return `<p class="lib-source"><a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.title)}">${photo ? (tl(l, 'library-photo')) : tl(l, 'library-source')}: ${esc(new URL(s.url).hostname.replace(/^www\./, ''))}</a></p>`;
+function sourceLine(id: string | undefined, l: Locale, photo = false): string {
+  const host = sourceHost(id);
+  return host ? `<p class="lib-source">${sourceLink(id, `${photo ? tl(l, 'library-photo') : tl(l, 'library-source')}: ${host}`)}</p>` : '';
 }
 
 export const LIBRARY_PAGES = ['glossary', 'substances', 'equipment'] as const;
@@ -85,7 +84,7 @@ function glossaryHtml(c: Ctx): string {
         .map(
           (x) => `<article class="lib-term lib-entry" id="term-${x.id}" data-term-id="${x.id}">
   <h3><a href="#${x.id}" class="lib-anchor">${esc(tr(x.name, c.locale))}</a> ${localeReady(otherLocale(c.locale)) ? `<span class="muted lib-other" lang="${otherLocale(c.locale)}">${esc(tr(x.name, otherLocale(c.locale)))}</span>` : ''}${x.law ? ` <span class="lib-badge">${esc(u.law)}</span>` : ''}</h3>
-  <p class="lib-desc">${esc(tr(x.text, c.locale))}</p>${x.more ? `<p class="lib-desc lib-more">${esc(tr(x.more, c.locale))}</p>` : ''}${sourceLink(x.source, c.locale)}${sourceLink(x.photo, c.locale, true)}
+  <p class="lib-desc">${esc(tr(x.text, c.locale))}</p>${x.more ? `<p class="lib-desc lib-more">${esc(tr(x.more, c.locale))}</p>` : ''}${sourceLine(x.source, c.locale)}${sourceLine(x.photo, c.locale, true)}
 </article>`,
         )
         .join('');

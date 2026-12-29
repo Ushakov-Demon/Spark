@@ -10,6 +10,7 @@ import { tr, type Locale } from '../src/knowledge/i18n.js';
 import { getCurriculum } from '../src/knowledge/curricula.js';
 import { msg } from '../src/knowledge/messages.js';
 import { getSource } from '../src/knowledge/sources.js';
+import { sourceLink } from './source-link.js';
 import { SCALES } from '../src/equipment/scales.js';
 import { HEATERS } from '../src/equipment/heaters.js';
 import { SUBSTANCES } from '../src/substances/index.js';
@@ -104,7 +105,7 @@ export function labSheetHtml(p: Preset, locale: Locale, o: SheetOptions = {}): s
     .map((x) => {
       const c = getCurriculum(x.program)!;
       const book = x.textbook ? getSource(x.textbook.source) : undefined;
-      return `<li>${esc(tr(c.short ?? c.name, locale))}${x.grade !== undefined ? `, ${u.grade(x.grade)}` : ''}${x.item && !x.item.startsWith('Тема') ? `, ${esc(x.item)}` : ''}${x.match === 'related' ? ` (${d.related})` : ''}: «${esc(x.quote)}»${book && x.textbook ? ` — ${esc(book.title.split('. —')[0] ?? '')}, ${esc(x.textbook.at)}` : ''}</li>`;
+      return `<li>${sourceLink(c.source, tr(c.short ?? c.name, locale))}${x.grade !== undefined ? `, ${u.grade(x.grade)}` : ''}${x.item && !x.item.startsWith('Тема') ? `, ${esc(x.item)}` : ''}${x.match === 'related' ? ` (${d.related})` : ''}: «${esc(x.quote)}»${book && x.textbook ? ` — ${sourceLink(x.textbook.source, book.title.split('. —')[0] ?? '')}, ${esc(x.textbook.at)}` : ''}</li>`;
     })
     .join('');
   const steps = unspoiledSteps(plan, o.predicting ?? false);
