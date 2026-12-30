@@ -406,7 +406,7 @@ export function measuredLines(log: readonly ExperimentLogEntry<{ type: string }>
           out.push({ id: `float:${i}`, title: tl(locale, 'lab-board-measured-lines-title-17'), formula: 'F_A = P', numbers: `ρ_т < ρ_р: ${n(apply('mechanics.density', Number(c['mass']), r.inputs?.['volume'] ?? 1))} < ${n(r.inputs?.['rhoLiquid'] ?? 1000)} ${tl(locale, 'unit-sym-kg-per-m3')}` });
           return;
         }
-        if (air !== undefined) out.push({ id: `FA:${i}`, title: tl(locale, 'lab-board-measured-lines-title-18'), formula: 'F_A = P − P′', numbers: `${formatMeasured('force', air, 0.1, locale)} − ${formatMeasured('force', r.value, 0.1, locale)} = ${formatMeasured('force', air - r.value, 0.1, locale)}` });
+        if (air !== undefined) out.push({ id: `FA:${i}`, title: tl(locale, 'lab-board-measured-lines-title-18'), formula: 'F_A = P − P′', numbers: `${formatMeasured('force', air, 0.1, locale)} − ${formatMeasured('force', r.value, 0.1, locale)} = ${formatMeasured('force', apply('mechanics.buoyant-by-weighing', air, r.value), 0.1, locale)}` });
         const rho = r.inputs?.['rhoLiquid'];
         const V = r.inputs?.['volume'];
         if (rho && V) out.push({ id: `FAr:${i}`, title: tl(locale, 'lab-board-measured-lines-title-19'), formula: 'F_A = ρ·g·V', numbers: `${n(rho)} · ${n(g, 3)} · ${n(V)} ≈ ${N(apply('mechanics.buoyant-force', rho, g, V))}` });

@@ -4,6 +4,7 @@ import { createElectricalSolver } from '../../src/domains/electrical/index.js';
 import { createThermalSolver } from '../../src/domains/thermal/index.js';
 import { answerWithFormulas, LAB_COMMANDS, LAB_KNOWLEDGE, PRESET_ANSWERS, PRESETS, readingsOf, runProtocol, type LabCommand, type ProtocolStep } from '../../src/scenarios/index.js';
 import { measuredFormulas } from '../../src/scenarios/lab-board.js';
+import { VESSEL_CARDS } from '../../src/experiments/cards.js';
 
 const simulation = createSimulation({ solvers: [createElectricalSolver(), createThermalSolver()], fixedDt: seconds(2) });
 const commands = createCommandRegistry<LabCommand>(LAB_COMMANDS as never);
@@ -34,7 +35,9 @@ const NAMED_NOT_APPLIED: Readonly<Record<string, readonly string[]>> = {
 };
 
 describe('the laws of a run: what it applied, not a list beside it', () => {
-  const bench = PRESETS.filter((p) => p.bench || p.board === 'measurements');
+  // The bench's, those measured on the board, and the modules' in the vessel.
+  const inVessel = new Set(VESSEL_CARDS.flatMap((c) => c.presets.map((p) => p.id)));
+  const bench = PRESETS.filter((p) => p.bench || p.board === 'measurements' || inVessel.has(p.id));
   const runs = bench.map((p) => ({ p, applied: applied(p) }));
   const curriculum = new Set(LAB_KNOWLEDGE.formulas.filter((f) => f.curriculum.length).map((f) => f.id));
 

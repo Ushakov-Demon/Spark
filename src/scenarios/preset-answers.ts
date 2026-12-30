@@ -17,7 +17,7 @@ import { LAB_VESSEL_ID, sampleOf, type LabParams, type LabStatus } from './therm
 import { formatReading, weigh } from './weighing.js';
 import { SUBSTANCES } from '../substances/catalog.js';
 import { formatMeasured } from './measuring.js';
-import { onExperiment } from '../experiments/registry.js';
+import { onAnswers } from '../experiments/registry.js';
 import { createCommandRegistry } from '../core/commands.js';
 import { createExperimentSession } from '../core/experiment.js';
 import { kilograms, seconds } from '../core/units.js';
@@ -26,6 +26,7 @@ import { solubilityAt } from '../domains/thermal/mixture.js';
 import { LAB_COMMANDS, type LabCommand } from './lab-knowledge.js';
 import { labGoalReached, labSetup } from './thermal-lab.js';
 import { stepLine, STEPS_END, WATER } from './preset-kit.js';
+import { grams, mL as mLOf, readingsOf as readingsOfQuantity } from './answer-kit.js';
 
 /**
  * Answers to the questions the ready-made experiments ask — built from what
@@ -40,8 +41,6 @@ export interface PresetRun {
   /** Everything measured during the experiment, in order (scales, marks, dynamometer). */
   readonly readings?: readonly { readonly command: { readonly type: string } & Record<string, unknown>; readonly record: MeasurementRecord }[];
 }
-/** Half a division of the 1 mL cylinder, m³: how far off the volume it gives may be. */
-const CYLINDER_HALF_DIVISION = 0.5e-6;
 
 export interface PresetAnswer {
   /** The Professor's short line. */
@@ -123,41 +122,14 @@ function settleWith(p: LabParams, block: { substance: string; mass: number; temp
   return temp(s.state);
 }
 
-type Reading = NonNullable<PresetRun['readings']>[number];
-const of = (run: PresetRun, q: MeasurementRecord['quantity']): Reading[] => (run.readings ?? []).filter((r) => r.record.quantity === q && r.record.value !== null);
-const mL = (m3: number, l: Locale) => `${sig(m3 * 1e6, 3, l)} ${tl(l, 'unit-sym-mL')}`;
-const g = (kg: number, l: Locale) => `${sig(kg * 1000, 4, l)} ${tl(l, 'unit-sym-g')}`;
-/** A force as the dynamometer shows it: to its 0.1 N division. */
-const N = (n: number, l: Locale) => formatMeasured('force', n, 0.1, l);
+const of = readingsOfQuantity;
+const mL = mLOf;
+const g = grams;
 const ICE = COMPONENTS.water.phases.solid!.density!.value;
 /** Densities of the metals a guess can be about, kg/m³ (from the component models). */
 const METALS = { aluminium: COMPONENTS.aluminium, iron: COMPONENTS.iron, copper: COMPONENTS.copper, brass: COMPONENTS.brass } as const;
 
 const LOCAL_ANSWERS: Readonly<Record<string, (run: PresetRun) => PresetAnswer>> = {
-  'ice-level': (run) => {
-    // V₁ — water alone, V₂ — with the cube floating, V₃ — when it has melted.
-    const v = of(run, 'volume').map((x) => x.record);
-    const [w, a, b] = v.length >= 3 ? [v[0], v[1], v[v.length - 1]] : [undefined, v[0], v[v.length - 1]];
-    const div = a?.inputs?.['division'] ?? 1e-6;
-    const d = a && b ? b.value! - a.value! : 0;
-    const under = Math.round((ICE / WATER) * 100);
-    // What the cube pushed aside (by the marks), the mass of that water — the ice's own — and the room the ice takes.
-    const shown = w && a ? a.value! - w.value! : 0;
-    const iceMass = shown * WATER;
-    const iceVolume = iceMass / ICE;
-    // As exact as the marks it comes from (a cylinder read to its division): «≈ 10 г», not «9,97 г».
-    const gr = (kg: number, l: Locale) => `≈ ${sig(kg * 1000, 2, l)} ${tl(l, 'unit-sym-g')}`;
-    return {
-      why: msg('answer-ice-level-why'),
-      say: msg('answer-ice-level-say'),
-      text: both((l) =>
-        tl(l, 'answer-ice-level-text-6', { value: a ? mL(a.value!, l) : '—', value2: b ? mL(b.value!, l) : '—', value3: w ? tl(l, 'answer-ice-level-text', { value: mL(w.value!, l) }) : '', shown: shown
-                ? tl(l, 'answer-ice-level-text-2', { shown: mL(shown, l), iceMass: gr(iceMass, l), iceVolume: mL(iceVolume, l), under: String(under) })
-                : tl(l, 'answer-ice-level-text-3', { under: String(under) }), iceMass: shown ? tl(l, 'answer-ice-level-text-4', { iceMass: gr(iceMass, l), shown: mL(shown, l) }) : tl(l, 'answer-ice-level-text-5') }),
-      ),
-      ...(a && b ? { correct: d > div / 2 ? 'up' : d < -div / 2 ? 'down' : 'same' } : {}),
-    };
-  },
 
   'resistance-temperature': (run) => {
     const rows = (run.readings ?? []).filter((x) => x.command.type === 'lab.ohm' && x.record.value !== null).map((x) => ({ R: x.record.value!, t: x.record.inputs?.['temperature'] ?? 20, div: x.record.inputs?.['division'] ?? 0.01 }));
@@ -201,60 +173,6 @@ const LOCAL_ANSWERS: Readonly<Record<string, (run: PresetRun) => PresetAnswer>> 
       text: both((l) =>
         tl(l, 'answer-electrochemical-equivalent-text', { before: ok ? g(before!.value!, l) : '—', after: ok ? g(after!.value!, l) : '—', dm: g(dm, l), q: sig(t > 0 ? q / t : 0, 2, l), t: D(t, l), q2: sig(q, 3, l), k: mgC(k, l), table: mgC(table, l) }),
       ),
-    };
-  },
-  'floating-conditions': (run) => {
-    // Three runs: m₁ (cylinder with water), the tube in, m₂ — so its mass; its volume from the level in run 1 (it lay on the bottom, all under water).
-    const m = of(run, 'mass').map((x) => x.record.value ?? 0);
-    const v = of(run, 'volume').map((x) => x.record);
-    const masses = [0, 1, 2].map((k) => (m[2 * k + 1] ?? 0) - (m[2 * k] ?? 0));
-    const div = v[1]?.inputs?.['division'] ?? 1e-6;
-    const vol = v.length >= 2 ? v[1]!.value! - v[0]!.value! : 0;
-    const rho = masses.map((x) => (vol > 0 ? x / vol : 0));
-    // Within what the cylinder tells (half a division of its volume) — the density of water; above it, it sinks; below, it comes up.
-    const err = WATER * (div / 2 / Math.max(vol, div));
-    const kind = (r: number) => (r > WATER + err ? 'sinks' : r < WATER - err ? 'up' : 'inside');
-    const kinds = rho.map(kind);
-    const fits = kinds[0] === 'sinks' && kinds[1] === 'inside' && kinds[2] === 'up';
-    const gcm = (r: number, l: Locale) => `${sig(r / 1000, 3, l)} ${tl(l, 'unit-sym-g-per-cm3')}`;
-    const word = { sinks: msg('answer-word-sinks'), inside: msg('answer-word-inside'), up: msg('answer-word-up') } as const;
-    const cmp = { sinks: '>', inside: '≈', up: '<' } as const;
-    return {
-      why: msg('answer-floating-conditions-why'),
-      say: msg('answer-floating-conditions-say'),
-      text: both((l) => {
-        const runs = [0, 1, 2].map((k) => `${tl(l, 'answer-text-runs', { k: String(k + 1), masses: g(masses[k]!, l), rho: gcm(rho[k]!, l), cmp: cmp[kinds[k]!], word: word[kinds[k]!][l] })}`).map(stepLine).join(';') + STEPS_END;
-        return tl(l, 'answer-floating-conditions-text', { vol: mL(vol, l), runs });
-      }),
-      ...(m.length >= 6 && vol > 0 ? { correct: fits ? 'density' : kinds[0] === 'sinks' ? 'mass' : 'volume' } : {}),
-    };
-  },
-  'mystery-metal': (run) => {
-    const m = of(run, 'mass');
-    const v = of(run, 'volume');
-    const dm = m.length >= 2 ? m[m.length - 1]!.record.value! - m[0]!.record.value! : 0;
-    const dv = v.length >= 2 ? v[v.length - 1]!.record.value! - v[0]!.record.value! : 0;
-    const rho = dv > 0 ? dm / dv : 0;
-    // The nearest density among the solids on the shelf — what a look into the table gives.
-    const solids = Object.values(SUBSTANCES).filter((x) => x.category === 'solid.metal' || x.category === 'solid.material');
-    const nearest = solids.reduce((best, x) => (Math.abs(x.liquid.density.value - rho) < Math.abs(best.liquid.density.value - rho) ? x : best), solids[0]!);
-    const real = Object.values(run.steps[run.steps.length - 1]!.result.final.entities).find((e) => isThermalBody(e) && e.id.startsWith('sample+'));
-    const realId = real && isThermalBody(real) ? String(real.params.substance) : '';
-    // Half a division of the cylinder on the volume: what lies within it cannot be told apart from what was measured.
-    const within = dv > 0 ? solids.filter((x) => Math.abs(x.liquid.density.value - rho) <= (rho * CYLINDER_HALF_DIVISION) / dv).map((x) => x.id as string) : [];
-    const guess = within.includes(realId) ? realId : nearest.id;
-    const twins = within.filter((id) => id !== guess);
-    const sub = (id: string) => (id in SUBSTANCES ? SUBSTANCES[id as keyof typeof SUBSTANCES] : undefined);
-    const name = (id: string, l: Locale) => sub(id)?.name[l] ?? id;
-    const rhoOf = (id: string) => sub(id)?.liquid.density.value ?? 0;
-    return {
-      why: both((l) => tl(l, 'answer-mystery-metal-why', { of: tr(sub(realId) ? form(sub(realId)!.name, 'genitive') : nearest.name, l).toLowerCase(), rho: sig(rhoOf(realId) / 1000, 2, l) })),
-      say: both((l) => tl(l, 'answer-mystery-metal-say', { realId: name(realId, l).toLowerCase() })),
-      text: both((l) => {
-        const main = tl(l, 'answer-mystery-metal-text', { dm: g(dm, l), dv: mL(dv, l), dv2: sig(dv * 1e6, 3, l), rho: sig(rho / 1000, 3, l), rho2: sig(rho, 3, l), guess: name(guess, l).toLowerCase(), guess2: sig(rhoOf(guess), 4, l), realId: name(realId, l).toLowerCase() });
-        return twins.length ? `${main} ${tl(l, 'answer-mystery-metal-twin', { twin: name(twins[0]!, l).toLowerCase(), rho: sig(rhoOf(twins[0]!), 4, l) })}` : main;
-      }),
-      ...(dv > 0 && dm > 0 ? { correct: guess, ...(twins.length ? { alsoCorrect: twins } : {}) } : {}),
     };
   },
   supersaturated: ({ steps }) => {
@@ -371,23 +289,6 @@ const LOCAL_ANSWERS: Readonly<Record<string, (run: PresetRun) => PresetAnswer>> 
       ...(salt > 0 && dissolved > 0 ? { correct: nearest === 100 / 9 ? '11' : String(nearest) } : {}),
     };
   },
-  'archimedes-salt': (run) => {
-    const f = of(run, 'force');
-    const air = f.find((r) => r.command['into'] === 'air')?.record;
-    const inLiquid = f.filter((r) => r.command['into'] === 'liquid').map((r) => r.record);
-    const [fresh, salty] = [inLiquid[0], inLiquid[inLiquid.length - 1]];
-    const F1 = air && fresh ? air.value! - fresh.value! : 0;
-    const F2 = air && salty ? air.value! - salty.value! : 0;
-    const rho2 = salty?.inputs?.['rhoLiquid'] ?? WATER;
-    return {
-      why: msg('answer-archimedes-salt-why'),
-      say: msg('answer-archimedes-salt-say'),
-      text: both((l) =>
-        tl(l, 'answer-archimedes-salt-text', { value: air ? N(air.value!, l) : '—', value2: fresh ? N(fresh.value!, l) : '—', F1: N(F1, l), rho2: sig(rho2, 4, l), WATER: sig(WATER, 3, l), value3: salty ? N(salty.value!, l) : '—', F2: N(F2, l) }),
-      ),
-      ...(air && fresh && salty ? { correct: F2 > F1 + 0.05 ? 'salt' : F1 > F2 + 0.05 ? 'fresh' : 'same' } : {}),
-    };
-  },
   'mix-hot-cold': ({ steps }) => {
     const s = steps[0]!;
     const ideal = mixedAt(s);
@@ -400,29 +301,6 @@ const LOCAL_ANSWERS: Readonly<Record<string, (run: PresetRun) => PresetAnswer>> 
         tl(l, 'answer-mix-hot-cold-text', { ideal: C(ideal, l), t: D(t, l), real: C(real, l) }),
       ),
       correct: real < ideal - 0.5 ? 'less' : real > ideal + 0.5 ? 'more' : 'fifty',
-    };
-  },
-  'hydrostatic-weighing': (run) => {
-    const f = of(run, 'force');
-    const air = f.find((r) => r.command['into'] === 'air')?.record;
-    const wet = [...f].reverse().find((r) => r.command['into'] === 'liquid')?.record;
-    const P = air?.value ?? 0;
-    const P2 = wet?.value ?? 0;
-    const Fa = P - P2;
-    const rhoL = wet?.inputs?.['rhoLiquid'] ?? WATER;
-    const gg = air?.inputs?.['g'] ?? 9.81;
-    const rho = Fa > 0 ? (P / Fa) * rhoL : 0;
-    const solids = Object.values(SUBSTANCES).filter((x) => x.category === 'solid.metal' || x.category === 'solid.material');
-    const nearest = solids.reduce((best, x) => (Math.abs(x.liquid.density.value - rho) < Math.abs(best.liquid.density.value - rho) ? x : best), solids[0]!);
-    const name = (l: Locale) => nearest.name[l].toLowerCase();
-    const err = Fa > 0 ? (0.05 / Fa + 0.05 / P) * 100 : 0;
-    return {
-      ...(Fa > 0 ? { correct: nearest.id } : {}),
-      why: msg('answer-hydrostatic-weighing-why'),
-      say: both((l) => tl(l, 'answer-hydrostatic-weighing-say', { l: name(l) })),
-      text: both((l) =>
-        tl(l, 'answer-hydrostatic-weighing-text', { P: N(P, l), P2: N(P2, l), Fa: N(Fa, l), Fa2: sig((Fa / (rhoL * gg)) * 1e6, 3, l), P3: sig((P / gg) * 1000, 3, l), rho: sig(rho, 3, l), l: name(l), density: sig(nearest.liquid.density.value, 4, l), err: sig(err, 2, l) }),
-      ),
     };
   },
   'ice-latent-heat': ({ steps }) => {
@@ -798,7 +676,7 @@ const LOCAL_ANSWERS: Readonly<Record<string, (run: PresetRun) => PresetAnswer>> 
 /** The answers by preset id: these, and the experiment modules' own. */
 /** The answers by preset id: an experiment module's join as it loads. */
 export const PRESET_ANSWERS: Readonly<Record<string, (run: PresetRun) => PresetAnswer>> = { ...LOCAL_ANSWERS };
-onExperiment((m) => Object.assign(PRESET_ANSWERS, m.answers));
+onAnswers((a) => Object.assign(PRESET_ANSWERS, a));
 
 
 /**

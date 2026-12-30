@@ -3,10 +3,8 @@ import { form, localized, msg } from '../knowledge/messages.js';
 import type { LabParams, LabStatus } from './thermal-lab.js';
 import type { ProtocolStep } from './protocol.js';
 import type { ExperimentKind } from '../experiments/index.js';
-import { CARDS } from '../experiments/cards.js';
+import { CARDS, VESSEL_CARDS } from '../experiments/cards.js';
 import { SUBSTANCES, type SubstanceId } from '../substances/catalog.js';
-import { COMPONENTS } from '../components/index.js';
-import { sandFull, sandToFloatInside, tubeGlass, tubeVolume } from './test-tube.js';
 
 /**
  * Ready-made experiments, grouped by school grade and topic. Each sets up the
@@ -169,16 +167,7 @@ export interface Choice {
   readonly label: LocalizedText;
 }
 const ch = (id: string, label: LocalizedText): Choice => ({ id, label });
-/** Every solid body on the shelf (what a density table lists), by density. */
-export const DENSITY_TABLE: readonly Choice[] = Object.values(SUBSTANCES)
-  .filter((s) => s.category === 'solid.metal' || s.category === 'solid.material')
-  .sort((a, b) => a.liquid.density.value - b.liquid.density.value)
-  .map((s) => ({ id: s.id, label: s.name }));
-
-/** The metals of that table: the blocks «what metal is it?» may be made of. */
-const TABLE_METALS: readonly Choice[] = DENSITY_TABLE.filter((c) => SUBSTANCES[c.id as SubstanceId].category === 'solid.metal');
-/** The unknown block: all the same size, so that only its mass tells them apart. */
-const MYSTERY_BLOCK_VOLUME = 20.03e-6;
+export { DENSITY_TABLE } from './preset-kit.js';
 
 /** The question over the choices: the preset's own `ask`, or the last sentence of its text that asks something. */
 export function presetAsk(p: Preset): LocalizedText {
@@ -211,8 +200,6 @@ const SOLUTIONS: LocalizedText = msg('preset-solutions');
 // The physics topics as the programmes name them (grade 7: Holovko's four; 9: Kreminskyi's), in their order.
 const INTRO: LocalizedText = msg('preset-intro');
 const MOTION: LocalizedText = msg('preset-motion');
-const INTERACTION: LocalizedText = msg('preset-interaction');
-const PRESSURE: LocalizedText = msg('preset-pressure');
 const WORK: LocalizedText = msg('preset-work');
 
 const room = { roomTemp: 20, lid: false } as const;
@@ -226,161 +213,6 @@ const pot = { vessel: 'pot', size: 2, material: 'steel', liters: 1 } as const;
 
 
 const LIST: readonly Preset[] = [
-  // ---------------------------------------------------------------- 7 grade, mechanics
-  varied(
-    {
-      id: 'ice-level',
-      grade: 7,
-      topic: PRESSURE,
-      title: msg('preset-ice-level-list-title'),
-      question: msg('preset-ice-level-list-question'),
-      params: { ...room, vessel: 'cylinder', size: 0.1, material: 'glass', liters: 0.07, action: 'settle', substance: 'water', startTemp: 20 },
-      guided: true,
-      choices: [ch('up', msg('preset-ice-level-list-choices')), ch('down', msg('preset-ice-level-list-choices-2')), ch('same', msg('preset-ice-level-list-choices-3'))],
-      asides: [msg('preset-ice-level-aside-habakkuk')],
-      formulas: ['mechanics.submerged-share'],
-      quoteHas: 'плавання',
-      programs: [{ program: 'ua-nus-2023-kreminskyi', grade: 7, item: 'ЛР № 10', topic: 'Тема 3. Взаємодія тіл. Сили в природі', match: 'related', quote: '№ 10. Перевірка умов плавання тіла.', textbook: { source: 'ua-textbook-2024-bariakhtar-physics-7', at: '§ 35, лабораторна робота № 10, с. 251' } }],
-      expect: 'reached',
-    },
-    {
-      // A cube that the 100 ml cylinder with 70 ml of water takes, and whose few millilitres its marks still show.
-      controls: [{ id: 'cube', label: msg('preset-cube-controls-label'), kind: 'choice', options: [ch('5', msg('preset-cube-controls-options')), ch('10', msg('preset-cube-controls-options-2')), ch('20', msg('preset-cube-controls-options-3'))], value: '10' }],
-      build: (v) => ({
-        plan: [
-          { kind: 'level' },
-          { kind: 'add', substance: 'water', mass: Number(v['cube']) / 1000, temperature: -5, frozen: true, label: msg('preset-cube-controls-label') },
-          { kind: 'level' },
-          // Slow enough to watch the cube shrink (the speed can still be raised).
-          { kind: 'operation', action: 'settle', speed: 10, label: msg('preset-plan-label') },
-          { kind: 'level' },
-        ],
-      }),
-    },
-  ),
-  varied(
-    {
-    ask: msg('preset-mystery-metal-list-ask'),
-    id: 'mystery-metal',
-    grade: 7,
-    topic: INTERACTION,
-    title: msg('preset-mystery-metal-list-title'),
-    question: msg('preset-mystery-metal-list-question'),
-    params: { ...room, vessel: 'cylinder', size: 0.1, material: 'glass', liters: 0.05, action: 'settle', substance: 'water', startTemp: 20 },
-    guided: true,
-    choices: DENSITY_TABLE,
-    choicesAt: 'end',
-    choiceTable: 'density',
-    asides: [msg('preset-mystery-metal-aside-platina')],
-    formulas: ['mechanics.density'],
-    programs: [{ program: 'ua-nus-2023-holovko', grade: 7, topic: 'Тема 2. Взаємодія тіл. Сила', match: 'same', quote: 'Маса тіла. Густина речовини.' }, { program: 'ua-nus-2023-kreminskyi', grade: 7, item: 'ЛР № 5', topic: 'Тема 3. Взаємодія тіл. Сили в природі', match: 'same', quote: '№ 5. Визначення густини речовини (твердих тіл, рідин).', textbook: { source: 'ua-textbook-2024-bariakhtar-physics-7', at: '§ 17, лабораторна робота № 5, с. 122' } }, { program: 'ua-nus-2023-hryhorovych-chemistry', grade: 7, item: 'Тема 1. Хімія. Перші кроки', match: 'related', quote: 'Актуалізація умінь, набутих в адаптаційному циклі на прикладі визначення густини тіла (цвяха, ключа тощо).' }],
-    quoteHas: 'густини',
-    expect: 'reached',
-    },
-    {
-      // A block of any metal in the table, drawn anew each run. Iron and steel differ by less than the cylinder can
-      // show: the answer takes either (see its `alsoCorrect`).
-      controls: [{ id: 'metal', label: msg('preset-mystery-metal-metal'), kind: 'choice', hidden: true, value: 'copper', options: TABLE_METALS }],
-      build: (v) => ({
-        plan: [
-          { kind: 'weigh', scale: 'lab-balance' },
-          { kind: 'level' },
-          { kind: 'add', substance: String(v['metal']) as SubstanceId, mass: Math.round(SUBSTANCES[String(v['metal']) as SubstanceId].liquid.density.value * MYSTERY_BLOCK_VOLUME * 1000) / 1000, temperature: 20, label: msg('preset-mystery-metal-plan-label') },
-          { kind: 'weigh', scale: 'lab-balance' },
-          { kind: 'level' },
-        ],
-      }),
-    },
-  ),
-  {
-    id: 'floating-conditions',
-    ask: msg('preset-floating-conditions-list-ask'),
-    grade: 7,
-    topic: PRESSURE,
-    title: msg('preset-floating-conditions-list-title'),
-    question: msg('preset-floating-conditions-list-question'),
-    params: { ...room, vessel: 'cylinder', size: 0.1, material: 'glass', liters: 0.05, action: 'settle', substance: 'water', startTemp: 20 },
-    guided: true,
-    plan: [
-      { kind: 'weigh', scale: 'lab-balance' },
-      { kind: 'level' },
-      { kind: 'add', substance: 'glass', mass: tubeGlass() + sandFull(), volume: tubeVolume(), temperature: 20, label: msg('preset-floating-conditions-plan-label') },
-      { kind: 'weigh', scale: 'lab-balance' },
-      { kind: 'level' },
-      { kind: 'fresh', label: msg('preset-floating-conditions-plan-label-2') },
-      { kind: 'weigh', scale: 'lab-balance' },
-      { kind: 'level' },
-      // As much sand as makes its mean density that of the water (rounded to a tenth of a gram — a pinch).
-      { kind: 'add', substance: 'glass', mass: tubeGlass() + Math.round(sandToFloatInside(COMPONENTS.water.phases.liquid!.density!.value) * 1e4) / 1e4, volume: tubeVolume(), temperature: 20, label: msg('preset-floating-conditions-plan-label-3') },
-      { kind: 'weigh', scale: 'lab-balance' },
-      { kind: 'level' },
-      { kind: 'fresh', label: msg('preset-floating-conditions-plan-label-4') },
-      { kind: 'weigh', scale: 'lab-balance' },
-      { kind: 'add', substance: 'glass', mass: tubeGlass() + 0.001, volume: tubeVolume(), temperature: 20, label: msg('preset-floating-conditions-plan-label-5') },
-      // (No cylinder now: the tube is not all under water, the level would tell only the part that is — its volume is that of run 1.)
-      { kind: 'weigh', scale: 'lab-balance' },
-    ],
-    choices: [
-      ch('density', msg('preset-floating-conditions-list-choices')),
-      ch('mass', msg('preset-floating-conditions-list-choices-2')),
-      ch('volume', msg('preset-floating-conditions-list-choices-3')),
-    ],
-    choicesAt: 'end',
-    // The densities are the answer: chalked in once the conclusion is picked.
-    answerOnBoard: ['rho:'],
-    asides: [msg('preset-floating-conditions-aside-aaron-manby')],
-    formulas: ['mechanics.density', 'mechanics.buoyant-force', 'mechanics.submerged-share'],
-    quoteHas: 'плавання',
-    programs: [
-      { program: 'ua-nus-2023-holovko', grade: 7, topic: 'Тема 3. Тиск твердих тіл, рідин і газів', match: 'same', quote: 'умов плавання тіл' },
-      { program: 'ua-nus-2023-kreminskyi', grade: 7, item: 'ЛР № 10', topic: 'Тема 3. Взаємодія тіл. Сили в природі', match: 'same', quote: '№ 10. Перевірка умов плавання тіла.', textbook: { source: 'ua-textbook-2024-bariakhtar-physics-7', at: '§ 35, лабораторна робота № 10, с. 251' } },
-    ],
-    expect: 'reached',
-  },
-
-  {
-    ask: msg('preset-hydrostatic-weighing-list-ask'),
-    id: 'hydrostatic-weighing',
-    grade: 7,
-    topic: PRESSURE,
-    title: msg('preset-hydrostatic-weighing-list-title'),
-    question: msg('preset-hydrostatic-weighing-list-question'),
-    params: { ...room, ...beaker, size: 0.5, liters: 0.2, action: 'settle', substance: 'water', startTemp: 20 },
-    guided: true,
-    plan: [
-      { kind: 'hang', substance: 'aluminium', mass: 0.4, into: 'air', label: msg('preset-hydrostatic-weighing-plan-label') },
-      { kind: 'hang', substance: 'aluminium', mass: 0.4, into: 'liquid', label: msg('preset-hydrostatic-weighing-plan-label') },
-    ],
-    choices: DENSITY_TABLE,
-    choicesAt: 'end',
-    choiceTable: 'density',
-    asides: [msg('preset-hydrostatic-weighing-aside-bilancetta')],
-    formulas: ['mechanics.buoyant-force', 'mechanics.weight'],
-    quoteHas: 'Архімеда',
-    programs: [{ program: 'ua-nus-2023-holovko', grade: 7, topic: 'Тема 3. Тиск твердих тіл, рідин і газів', match: 'same', quote: 'вимірювання й визначення: атмосферного й гідростатичного тиску; виштовхувальної сили' }, { program: 'ua-nus-2023-kreminskyi', grade: 7, item: 'ЛР № 9', topic: 'Тема 3. Взаємодія тіл. Сили в природі', match: 'same', quote: '№ 9. Гідростатичне зважування тіла.', textbook: { source: 'ua-textbook-2024-bariakhtar-physics-7', at: '§ 34, лабораторна робота № 9, с. 243' } }],
-    expect: 'reached',
-  },
-  {
-    id: 'archimedes-salt',
-    grade: 7,
-    topic: PRESSURE,
-    title: msg('preset-archimedes-salt-list-title'),
-    question: msg('preset-archimedes-salt-list-question'),
-    params: { ...room, ...beaker, size: 0.5, liters: 0.15, action: 'settle', substance: 'water', startTemp: 20 },
-    guided: true,
-    plan: [
-      { kind: 'hang', substance: 'aluminium', mass: 0.25, into: 'air' },
-      { kind: 'hang', substance: 'aluminium', mass: 0.25, into: 'liquid' },
-      { kind: 'add', substance: 'table-salt', mass: 0.04, temperature: 20 },
-      { kind: 'hang', substance: 'aluminium', mass: 0.25, into: 'liquid' },
-    ],
-    choices: [ch('fresh', msg('preset-archimedes-salt-list-choices')), ch('salt', msg('preset-archimedes-salt-list-choices-2')), ch('same', msg('preset-archimedes-salt-list-choices-3'))],
-    asides: [msg('preset-archimedes-salt-aside-plimsoll')],
-    formulas: ['mechanics.buoyant-force', 'mechanics.weight'],
-    quoteHas: 'Архімеда',
-    programs: [{ program: 'ua-nus-2023-kreminskyi', grade: 7, item: 'ЛР № 9', topic: 'Тема 3. Взаємодія тіл. Сили в природі', match: 'related', quote: '№ 9. Гідростатичне зважування тіла.', textbook: { source: 'ua-textbook-2024-bariakhtar-physics-7', at: '§ 34, лабораторна робота № 9, с. 243' } }],
-    expect: 'reached',
-  },
   // ---------------------------------------------------------------- 9 grade, solutions
   {
     id: 'mass-fraction',
@@ -553,7 +385,7 @@ const LIST: readonly Preset[] = [
       { kind: 'fresh', lid: false, label: msg('preset-lid-or-not-plan-label') },
       { kind: 'operation', action: 'boil', heater: { id: 'gas-hob', rating: 1500, knob: 1 } },
     ],
-    choices: [ch('lid', msg('preset-lid-or-not-list-choices')), ch('no-lid', msg('preset-lid-or-not-list-choices-2')), ch('equal', msg('preset-archimedes-salt-list-choices-3'))],
+    choices: [ch('lid', msg('preset-lid-or-not-list-choices')), ch('no-lid', msg('preset-lid-or-not-list-choices-2')), ch('equal', msg('preset-choice-equal'))],
     formulas: ['thermal.heat-for-temperature-change', 'thermal.latent-heat'],
     quoteHas: 'пароутвор',
     expect: 'reached',
@@ -758,7 +590,7 @@ const LIST: readonly Preset[] = [
     title: msg('preset-alcohol-vs-water-list-ask'),
     question: msg('preset-alcohol-vs-water-list-question'),
     params: { ...room, ...beaker, action: 'boil', substance: 'ethanol', startTemp: 20, heater: hotplate },
-    choices: [ch('alcohol', msg('preset-alcohol-vs-water-list-choices')), ch('water', msg('preset-water-controls-label')), ch('equal', msg('preset-archimedes-salt-list-choices-3'))],
+    choices: [ch('alcohol', msg('preset-alcohol-vs-water-list-choices')), ch('water', msg('preset-water-controls-label')), ch('equal', msg('preset-choice-equal'))],
     formulas: ['thermal.heat-for-temperature-change'],
     programs: [{ program: 'ua-nus-2023-hryhorovych-chemistry', grade: 7, item: 'Тема 3. Досліджуємо речовини та суміші', match: 'related', quote: 'Визначення фізичних властивостей речовин (пластичність, крихкість / твердість, електропровідність, колір, температура кипіння / плавлення).' }],
     predict: true,
@@ -990,8 +822,8 @@ export const PRESET_ORDER: readonly string[] = [
   // For everyone.
   'oil-does-not-boil', 'alcohol-in-freezer', 'weigh-the-water', 'grand-chain',
 ];
-/** The experiments of the bench modules (src/experiments: their cards) join the list. */
-const ALL: readonly Preset[] = [...LIST, ...CARDS.flatMap((c) => c.presets)];
+/** The experiments of the modules (src/experiments: their cards, of the bench and in the vessel) join the list. */
+const ALL: readonly Preset[] = [...LIST, ...[...CARDS, ...VESSEL_CARDS].flatMap((c) => c.presets)];
 const rank = (p: Preset) => {
   const k = PRESET_ORDER.indexOf(p.id);
   return k < 0 ? PRESET_ORDER.length + ALL.indexOf(p) : k;

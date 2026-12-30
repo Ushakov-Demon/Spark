@@ -1,4 +1,5 @@
 import { COMPONENTS } from '../components/index.js';
+import { SUBSTANCES } from '../substances/catalog.js';
 import { sig } from '../explain/format.js';
 import type { Locale, LocalizedText } from '../knowledge/i18n.js';
 import { localized, msg, t } from '../knowledge/messages.js';
@@ -35,6 +36,11 @@ export const MAGNETIC: LocalizedText = msg('preset-kit-magnetic');
 export const ELECTRIC: LocalizedText = msg('preset-kit-electric');
 /** "у 3 рази", "у 2,4 раза", "у 5 разів" — "3 times". */
 export const times = (x: number, l: Locale): string => t(l, 'count-times', { v: sig(x, 2, l), k: Number(sig(x, 2, 'en').replace(/,/g, '')) });
+/** Every solid body on the shelf (what a density table lists), by density: the choices of «what is it made of?». */
+export const DENSITY_TABLE: readonly Choice[] = Object.values(SUBSTANCES)
+  .filter((s) => s.category === 'solid.metal' || s.category === 'solid.material')
+  .sort((a, b) => a.liquid.density.value - b.liquid.density.value)
+  .map((s) => ({ id: s.id, label: s.name }));
 /** Water's density, kg/m³ (the component model's). */
 export const WATER = COMPONENTS.water.phases.liquid!.density!.value;
 

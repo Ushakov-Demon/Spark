@@ -1,4 +1,4 @@
-import type { ExperimentCard } from './types.js';
+import type { ExperimentCard, VesselCard } from './types.js';
 import { card as calendarsCard } from './calendars/preset.js';
 import { card as rootsGravityCard } from './roots-gravity/preset.js';
 import { card as scalesDiyCard } from './scales-diy/preset.js';
@@ -56,9 +56,17 @@ import { card as lightMeterCard } from './light-meter/preset.js';
 import { card as plantMotionCard } from './plant-motion/preset.js';
 import { card as newtonCannonCard } from './newton-cannon/preset.js';
 import { card as massGravityCard } from './mass-gravity/preset.js';
+import { card as iceLevelCard } from './ice-level/preset.js';
+import { card as mysteryMetalCard } from './mystery-metal/preset.js';
+import { card as floatingConditionsCard } from './floating-conditions/preset.js';
+import { card as hydrostaticWeighingCard } from './hydrostatic-weighing/preset.js';
+import { card as archimedesSaltCard } from './archimedes-salt/preset.js';
 
 /**
  * The experiments' cards (each module's preset.ts), in the order of the modules (index.ts; a test keeps the two
  * alike): the presets of the lab and what stands on each bench, all the page needs before an experiment opens.
  */
 export const CARDS: readonly ExperimentCard[] = [calendarsCard, rootsGravityCard, scalesDiyCard, dynoDiyCard, rubberMotorCard, solarSystemCard, airColumnCard, solarNoonCard, liquidTowerCard, dragFormCard, cartsMassCard, contactForcesCard, coinInertiaCard, snailSpeedCard, strobePhotoCard, windSpeedCard, windlassCard, smallBodiesCard, ballBounceCard, weightInLiftCard, addingForcesCard, bodiesInLiquidsCard, relativeMotionCard, depthPressureCard, communicatingVesselsCard, hydrostaticParadoxCard, hydraulicPressCard, atmosphericPressureCard, diodeBlackBoxCard, electromagnetCard, electromagneticInductionCard, leverMomentsCard, slopeEfficiencyCard, resistorCircuitCard, twoResistorsCard, hookeSpringCard, slidingFrictionCard, blockPressureCard, leverBalanceCard, motionLabWorksCard, cartesianDiverCard, fountainModelCard, stairsPowerCard, rollingEnergyCard, gearTrainExperimentCard, pulleyExperimentCard, balloonLiftCard, mandarinFloatCard, paperCupsCard, bulkDensityCard, mapScaleCard, leafAreaCard, readThermometerCard, lightMeterCard, plantMotionCard, newtonCannonCard, massGravityCard];
+
+/** The cards of the experiments in the vessel (VESSEL_EXPERIMENTS, in the same order): their presets only — the vessel is the lab's own. */
+export const VESSEL_CARDS: readonly VesselCard[] = [iceLevelCard, mysteryMetalCard, floatingConditionsCard, hydrostaticWeighingCard, archimedesSaltCard];

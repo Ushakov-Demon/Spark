@@ -2,13 +2,13 @@ import { FluentBundle } from '@fluent/bundle';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { CARDS } from '../../src/experiments/cards.js';
+import { CARDS, VESSEL_CARDS } from '../../src/experiments/cards.js';
 import { LOCALES, tr } from '../../src/knowledge/i18n.js';
 import { presetAsk, presetPrograms, withValues } from '../../src/scenarios/index.js';
 import { defaultValues } from '../../src/scenarios/preset-kit.js';
 import { catalogHtml } from '../../web/site.js';
 import { presetEquipment, presetTopic } from '../../web/experiment-sheet.js';
-import { EXPERIMENTS } from '../../src/experiments/index.js';
+import { EXPERIMENTS, VESSEL_EXPERIMENTS } from '../../src/experiments/index.js';
 import { experimentLoaded, experimentOf } from '../../src/experiments/registry.js';
 
 const DIR = join(import.meta.dirname, '../../src/experiments');
@@ -22,6 +22,17 @@ describe('experiment cards: what the page has before an experiment opens', () =>
       expect(m.setup, m.kind).toBe(CARDS[i]!.setup);
       expect(m.presets, m.kind).toEqual(CARDS[i]!.presets);
     });
+    expect(VESSEL_CARDS.map((c) => c.kind)).toEqual(VESSEL_EXPERIMENTS.map((m) => m.kind));
+    VESSEL_EXPERIMENTS.forEach((m, i) => expect(m.presets, m.kind).toEqual(VESSEL_CARDS[i]!.presets));
+  });
+
+  it('every folder is a module of one list, and an experiment in the vessel is in the folder of its name', () => {
+    expect([...FOLDERS].sort()).toEqual([...EXPERIMENTS, ...VESSEL_EXPERIMENTS].map((m) => FOLDERS.find((f) => readFileSync(join(DIR, f, 'preset.ts'), 'utf8').includes(`kind: '${m.kind}'`))).sort());
+    for (const m of VESSEL_EXPERIMENTS) {
+      expect(FOLDERS, m.kind).toContain(m.kind);
+      expect(Object.keys(m.answers), m.kind).toEqual(m.presets.map((p) => p.id));
+      for (const p of m.presets) expect(p.bench, p.id).toBeUndefined();
+    }
   });
 
   it('a card is light: preset.ts and shared.ts import no commands, words, answers or another module but its shared.ts', () => {
@@ -53,8 +64,8 @@ describe('experiment cards: what the page has before an experiment opens', () =>
     };
     try {
       const word = (x: unknown) => x && typeof x === 'object' && LOCALES.forEach((l) => tr(x as never, l));
-      for (const card of CARDS) {
-        word(card.setup);
+      for (const card of [...CARDS, ...VESSEL_CARDS]) {
+        if ('setup' in card) word(card.setup);
         for (const p of card.presets) {
           const controls = p.vary?.controls ?? [];
           const variants: Record<string, unknown>[] = [{}, ...controls.flatMap((c) => (c.kind === 'number' ? [c.min, c.max] : c.kind === 'place' ? [c.value, c.en] : c.options.map((o) => o.id)).map((v) => ({ [c.id]: v })))];
@@ -83,5 +94,6 @@ describe('experiment cards: what the page has before an experiment opens', () =>
       expect(experimentLoaded(m.kind), m.kind).toBe(true);
       for (const h of m.commands) expect(experimentOf(h.type), h.type).toBe(m);
     }
+    for (const m of VESSEL_EXPERIMENTS) expect(experimentLoaded(m.kind), m.kind).toBe(true);
   });
 });

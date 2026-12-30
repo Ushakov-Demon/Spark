@@ -26,4 +26,4 @@ export * from './place-time.js';
 export * from '../experiments/calendars/bench.js';
 export type { ExperimentKind, ExperimentCommand } from '../experiments/index.js';
 export { experimentLoaded, experimentOf, registerExperiment } from '../experiments/registry.js';
-export { CARDS } from '../experiments/cards.js';
+export { CARDS, VESSEL_CARDS } from '../experiments/cards.js';

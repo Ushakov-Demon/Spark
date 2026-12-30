@@ -163,7 +163,7 @@ export const hangCommand: CommandHandler<HangCommand> = {
     if (!sub || !sub.category.startsWith('solid.')) return err(msg('measuring-hang-command-apply'));
     if (!(c.mass > 0)) return err(msg('measuring-hang-command-apply-2'));
     const rb = sub.liquid.density.value;
-    const volume = c.mass / rb;
+    const volume = apply('mechanics.density-volume', c.mass, rb);
     const P = apply('mechanics.weight', c.mass, G);
     let exact = P;
     const inputs: Record<string, number> = { mass: c.mass, volume, g: G, P };

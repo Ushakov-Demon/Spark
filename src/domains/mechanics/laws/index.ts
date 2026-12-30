@@ -5,7 +5,10 @@ import formula_addingForces_resultantOpposite from './adding-forces/resultant-op
 import formula_addingForces_resultant from './adding-forces/resultant.js';
 import law_archimedes from './archimedes/law.js';
 import formula_archimedes_boundaryShare from './archimedes/boundary-share.js';
+import formula_archimedes_buoyantByWeighing from './archimedes/buoyant-by-weighing.js';
 import formula_archimedes_buoyantForce from './archimedes/buoyant-force.js';
+import formula_archimedes_buoyantVolume from './archimedes/buoyant-volume.js';
+import formula_archimedes_densityByWeighing from './archimedes/density-by-weighing.js';
 import formula_archimedes_liftingForce from './archimedes/lifting-force.js';
 import formula_archimedes_submergedShare from './archimedes/submerged-share.js';
 import law_area from './area/law.js';
@@ -179,7 +182,10 @@ export const MECHANICS_FORMULAS: readonly FormulaSpec[] = [
   formula_addingForces_resultantOpposite,
   formula_addingForces_resultant,
   formula_archimedes_boundaryShare,
+  formula_archimedes_buoyantByWeighing,
   formula_archimedes_buoyantForce,
+  formula_archimedes_buoyantVolume,
+  formula_archimedes_densityByWeighing,
   formula_archimedes_liftingForce,
   formula_archimedes_submergedShare,
   formula_area_ballVolume,

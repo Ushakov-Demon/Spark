@@ -36,3 +36,15 @@ formula-mechanics-boundary-share-x-name = the share of the body in the lower liq
 formula-mechanics-boundary-share-mechanics-formulas-beyond-curriculum = Grade 7 has the conditions of floating in one liquid; a body at the boundary of two is beyond the programme.
 formula-mechanics-boundary-share-explanation-novice = A body heavier than the upper liquid and lighter than the lower one hangs at the boundary: the closer its density to the lower one’s, the deeper it sits in it.
 formula-mechanics-boundary-share-explanation-school = The body’s weight equals the sum of two buoyant forces: ρ·V·g = ρ₂·x·V·g + ρ₁·(1 − x)·V·g. Hence the share of the body in the lower liquid is x = (ρ − ρ₁) / (ρ₂ − ρ₁).
+
+formula-mechanics-buoyant-by-weighing = The buoyant force by weighing
+formula-mechanics-buoyant-by-weighing-p-name = weight of the body in air
+formula-mechanics-buoyant-by-weighing-p2-name = weight of the body in the liquid (the dynamometer's reading)
+formula-mechanics-buoyant-by-weighing-explanation-novice = In water a dynamometer shows less than in air: the water holds the body up from below. By as much as it shows less, so much is the buoyant force.
+formula-mechanics-buoyant-by-weighing-explanation-school = A dynamometer in a liquid shows P′ = P − F_A, because the buoyant force points up, against the weight. Hence F_A = P − P′: the buoyant force is measured by two weighings, in air and in the liquid.
+formula-mechanics-buoyant-volume = A body's volume from the buoyant force
+formula-mechanics-buoyant-volume-explanation-novice = The larger a body, the harder water pushes it up. So the buoyant force tells how much room the body takes under water.
+formula-mechanics-buoyant-volume-explanation-school = From F_A = ρ_l·g·V the volume under the liquid is V = F_A/(ρ_l·g). For a body all under, this is its volume: so the volume of an odd-shaped body is found without a measuring cylinder.
+formula-mechanics-density-by-weighing = A body's density by hydrostatic weighing
+formula-mechanics-density-by-weighing-explanation-novice = Weigh a body in air and in water. The less it "loses" in water against its weight, the denser it is.
+formula-mechanics-density-by-weighing-explanation-school = The body's mass is m = P/g and its volume V = (P − P′)/(ρ_l·g). So its density is ρ_b = m/V = ρ_l·P/(P − P′): g cancels out, and two readings of the dynamometer and the liquid's density are enough.

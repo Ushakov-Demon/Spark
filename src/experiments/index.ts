@@ -55,6 +55,11 @@ import { lightMeter } from './light-meter/index.js';
 import { plantMotion } from './plant-motion/index.js';
 import { newtonCannon } from './newton-cannon/index.js';
 import { massGravity } from './mass-gravity/index.js';
+import { iceLevel } from './ice-level/index.js';
+import { mysteryMetal } from './mystery-metal/index.js';
+import { floatingConditions } from './floating-conditions/index.js';
+import { hydrostaticWeighing } from './hydrostatic-weighing/index.js';
+import { archimedesSalt } from './archimedes-salt/index.js';
 import { registerExperiment } from './registry.js';
 import type { CommandOf, ExperimentModule } from './types.js';
 
@@ -68,5 +73,12 @@ export const EXPERIMENTS = [calendars, rootsGravity, scalesDiy, dynoDiy, rubberM
 export type ExperimentKind = (typeof EXPERIMENTS)[number]['kind'];
 export type ExperimentCommand = CommandOf<(typeof EXPERIMENTS)[number]>;
 
+/**
+ * The experiments in the vessel written as modules: a card and answers each (VesselExperiment), their cards beside
+ * (cards.ts, VESSEL_CARDS) — the lab's own vessel, scales, cylinder and dynamometer run them.
+ */
+export const VESSEL_EXPERIMENTS = [iceLevel, mysteryMetal, floatingConditions, hydrostaticWeighing, archimedesSalt] as const;
+
 // Every module, registered: the tests and the scripts have the whole lab.
 for (const m of EXPERIMENTS) registerExperiment(m as unknown as ExperimentModule<never>);
+for (const m of VESSEL_EXPERIMENTS) registerExperiment(m);

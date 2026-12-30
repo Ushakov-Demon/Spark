@@ -24,6 +24,30 @@ export interface ExperimentCard<K extends string = string> {
 export const defineCard = <const K extends string>(c: ExperimentCard<K>): ExperimentCard<K> => c;
 
 /**
+ * An experiment in the vessel: the lab's own — water poured into a cylinder or a beaker, bodies put in, the scales,
+ * the level, the dynamometer (the plan's steps of src/scenarios/protocol.ts) — so it has no commands, no words and no
+ * picture of its own: the lab's protocol, board and scene serve it, and the physics is that of the vessel for all. Its
+ * module holds its card (preset.ts: the presets; `kind` — the folder's name, not a bench) and its answers (answer.ts),
+ * its texts its two .ftl files; the page loads the answers and the run's texts when it opens.
+ */
+export interface VesselCard<K extends string = string> {
+  /** The folder's name: by it the page finds the module (not a bench: the presets have none). */
+  readonly kind: K;
+  readonly presets: readonly Preset[];
+}
+
+/** An experiment in the vessel, whole: its card and its answers to the presets' questions, by preset id. */
+export interface VesselExperiment<K extends string = string> extends VesselCard<K> {
+  readonly vessel: true;
+  readonly answers: Readonly<Record<string, (run: PresetRun) => PresetAnswer>>;
+}
+
+/** An experiment in the vessel's card, its `kind` kept as a literal. */
+export const defineVesselCard = <const K extends string>(c: VesselCard<K>): VesselCard<K> => c;
+/** An experiment in the vessel, its `kind` kept as a literal. */
+export const defineVesselExperiment = <const K extends string>(m: Omit<VesselExperiment<K>, 'vessel'>): VesselExperiment<K> => ({ ...m, vessel: true });
+
+/**
  * An experiment of the bench, whole in one place: its card, its physics (the commands), its words (the buttons, the
  * Professor's lines, the protocol, the board) and its answers. The general code — the lab, the protocol, the board —
  * only asks the experiment; nothing about one experiment is written anywhere else. Its picture lives on the web side
