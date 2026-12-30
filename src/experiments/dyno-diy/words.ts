@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import { tr, type Locale, type LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t, t as tl } from '../../knowledge/messages.js';
@@ -34,5 +35,12 @@ export function board(c: DynoCommand, trace: readonly MeasurementRecord[], { ind
   if (step === 'marks') out.push({ id: `dm:${i}`, title: t(locale, 'dyno-diy-board-title'), formula: recs.map((r) => `${n(r.inputs?.['force'] ?? 0, 3)} ${t(locale, 'unit-sym-N')}`).join(' · '), numbers: recs.map((r) => mm(r.value!)).join(' · ') });
   else if (step === 'scale') out.push({ id: `ds:${i}`, title: t(locale, 'dyno-diy-board-title-2'), formula: 'l₁ = x / F', numbers: `${mm(recs[0]!.value!)} / 1 ${t(locale, 'unit-sym-N')}` });
   else out.push({ id: `${step === 'apple' ? 'da' : 'de'}:${i}`, title: (step === 'apple' ? tl(locale, 'dyno-diy-board-title-3') : tl(locale, 'dyno-diy-board-title-4')), formula: 'F = m·g', numbers: `${n(recs[0]!.inputs?.['mass'] ?? 0, 3)} · ${n(recs[0]!.inputs?.['g'] ?? 0, 3)} ≈ ${n(recs[0]!.exact, 2)} ${t(locale, 'unit-sym-N')}` });
+  // The apple and the egg on the spring: k = 1 N / l₁ from the scale, then F = k·x for the pointer's way.
+  const l1 = readingsOf(before).find((x) => x.command.type === 'lab.dyno' && (x.command as unknown as DynoCommand).step === 'scale')?.record.value;
+  const x = recs[0]?.inputs?.['pointer'];
+  if ((step === 'apple' || step === 'egg') && l1 && x !== undefined) {
+    const k = apply('mechanics.stiffness', 1, l1);
+    out.push({ id: `${step === 'apple' ? 'da' : 'de'}k:${i}`, title: t(locale, 'dyno-diy-board-hooke'), formula: 'F = k·x', numbers: `k = 1 ${t(locale, 'unit-sym-N')} / ${mm(l1)} ≈ ${n(k, 3)} ${t(locale, 'unit-sym-N-per-m')}; ${n(k, 3)} ${t(locale, 'unit-sym-N-per-m')} · ${n(x, 3)} ${t(locale, 'unit-sym-m')} ≈ ${n(apply('mechanics.hooke', k, x), 2)} ${t(locale, 'unit-sym-N')}` });
+  }
   return out;
 }

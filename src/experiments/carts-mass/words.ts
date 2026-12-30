@@ -37,6 +37,9 @@ export function board(c: CartsCommand, trace: readonly MeasurementRecord[], { in
   const w = c.weights;
   const cmn = (x: number) => `${n(x * 100, 3)} ${t(locale, 'unit-sym-cm')}`;
   out.push({ id: `cl:${i}`, title: t(locale, 'carts-mass-board-title-3', { value: w === 0 ? t(locale, 'carts-mass-labcarts-plan-3') : t(locale, 'carts-mass-board-title-2', { w: String(w) }) }), formula: `l₁ = ${cmn(a ?? 0)}, l₂ = ${cmn(b ?? 0)}` });
+  const time = recs[0]?.inputs?.['time'] ?? 0;
+  const v = (x: number) => `${n(apply('mechanics.speed', x, time), 2)} ${t(locale, 'unit-sym-m-per-s')}`;
+  if (time > 0) out.push({ id: `cv:${i}`, title: t(locale, 'carts-mass-board-speeds'), formula: 'v = l / t', numbers: `${cmn(a ?? 0)} / ${n(time, 2)} ${t(locale, 'unit-sym-s')} ≈ ${v(a ?? 0)}; ${cmn(b ?? 0)} / ${n(time, 2)} ${t(locale, 'unit-sym-s')} ≈ ${v(b ?? 0)}` });
   out.push({ id: `cr:${i}`, title: t(locale, 'carts-mass-board-title-4'), formula: 'm₂ / m₁ = v₁ / v₂ = l₁ / l₂', numbers: `${cmn(a ?? 0)} / ${cmn(b ?? 0)} ≈ ${n(apply('mechanics.mass-ratio', a ?? 0, b ?? 1), 2)}` });
   return out;
 }

@@ -15,6 +15,7 @@ import formula_area_paletteArea from './area/palette-area.js';
 import formula_area_prismSide from './area/prism-side.js';
 import formula_area_prismVolume from './area/prism-volume.js';
 import formula_area_rectangleArea from './area/rectangle-area.js';
+import formula_area_sphereArea from './area/sphere-area.js';
 import law_atmosphericPressure from './atmospheric-pressure/law.js';
 import formula_atmosphericPressure_atmosphereSyringe from './atmospheric-pressure/atmosphere-syringe.js';
 import formula_atmosphericPressure_barometric from './atmospheric-pressure/barometric.js';
@@ -187,6 +188,7 @@ export const MECHANICS_FORMULAS: readonly FormulaSpec[] = [
   formula_area_prismSide,
   formula_area_prismVolume,
   formula_area_rectangleArea,
+  formula_area_sphereArea,
   formula_atmosphericPressure_atmosphereSyringe,
   formula_atmosphericPressure_barometric,
   formula_averageSpeed_averageSpeed,

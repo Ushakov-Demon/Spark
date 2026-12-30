@@ -27,7 +27,7 @@ export const preset_balloon_lift: Preset = varied(
     asides: [
       msg('balloon-lift-asides'),
     ],
-    formulas: ['mechanics.lifting-force', 'mechanics.buoyant-force', 'mechanics.density'],
+    formulas: ['mechanics.lifting-force', 'mechanics.buoyant-force', 'mechanics.density-mass'],
     programs: [{ program: 'ua-nus-2023-holovko', grade: 7, topic: 'Тема 3. Тиск твердих тіл, рідин і газів', match: 'same', quote: 'дії виштовхувальної й піднімальної сили' }],
     expect: 'reached',
   },

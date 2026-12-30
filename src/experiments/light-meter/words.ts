@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -46,7 +47,7 @@ export function board(c: LuxmeterCommand, recs: readonly MeasurementRecord[], { 
       id: `lm-at:${i}`,
       title: t(locale, 'light-meter-board-at', { r: lengthText(c.r, locale), tilt: degText(tilt, locale), tilted: tilt ? 'yes' : 'no' }),
       formula: tilt ? 'E = Φ · cos α / (4π r²)' : 'E = Φ / (4π r²)',
-      numbers: tilt ? `${sig(flux, 3, locale)} · cos ${degText(tilt, locale)} / (4π · ${sig(c.r, 3, locale)}²) ≈ ${reading(r, locale)}` : `${sig(flux, 3, locale)} / (4π · ${sig(c.r, 3, locale)}²) ≈ ${reading(r, locale)}`,
+      numbers: tilt ? `${sig(flux, 3, locale)} · cos ${degText(tilt, locale)} / (4π · ${sig(c.r, 3, locale)}²) ≈ ${reading(r, locale)}` : `${sig(flux, 3, locale)} / (4π · ${sig(c.r, 3, locale)}²) = ${sig(flux, 3, locale)} / ${sig(apply('mechanics.sphere-area', c.r), 3, locale)} ${t(locale, 'unit-sym-m2')} ≈ ${formatMeasured('illuminance', apply('optics.illuminance', flux, apply('mechanics.sphere-area', c.r)), r.inputs?.['division'] ?? 1, locale)}`,
     },
   ];
   const earlier = readingsOf(before).filter((x) => x.command.type === 'lab.luxmeter');

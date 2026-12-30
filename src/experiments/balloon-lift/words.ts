@@ -1,4 +1,6 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { G } from '../../domains/mechanics/constants.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -54,6 +56,8 @@ export function board(c: LiftCommand, trace: readonly MeasurementRecord[], { ind
   const size = c.step === 'lift' ? sizeText(c.diameter, locale) : '';
   return [
     { id: `bd:${i}`, title: t(locale, 'balloon-lift-board-title-3', { name, size }), formula: 'ρ_пов, ρ_г', numbers: `${sig(inp['airDensity'] ?? 0, 3, locale)} ; ${sig(inp['gasDensity'] ?? 0, 3, locale)} ${kgm3}` },
+    { id: `bmG:${i}`, title: t(locale, 'balloon-lift-board-gas-mass', { name, size }), formula: 'm_г = ρ_г·V', numbers: `${sig(inp['gasDensity'] ?? 0, 3, locale)} ${kgm3} · ${sig(inp['volume'] ?? 0, 3, locale)} ${t(locale, 'unit-sym-m3')} ≈ ${massText(apply('mechanics.density-mass', inp['gasDensity'] ?? 0, inp['volume'] ?? 0), locale)}` },
+    { id: `bfA:${i}`, title: t(locale, 'balloon-lift-board-buoyant', { name, size }), formula: 'F_A = ρ_пов·g·V', numbers: `${sig(inp['airDensity'] ?? 0, 3, locale)} ${kgm3} · ${sig(inp['g'] ?? G, 3, locale)} ${t(locale, 'unit-sym-N-per-kg')} · ${sig(inp['volume'] ?? 0, 3, locale)} ${t(locale, 'unit-sym-m3')} ≈ ${N(apply('mechanics.buoyant-force', inp['airDensity'] ?? 0, inp['g'] ?? G, inp['volume'] ?? 0), locale)}` },
     { id: `bf:${i}`, title: t(locale, 'balloon-lift-board-title-4', { name, size }), formula: 'F = (ρ_пов − ρ_г)·g·V − m_об·g', numbers: `≈ ${N(r.value, locale)}` },
   ];
 }

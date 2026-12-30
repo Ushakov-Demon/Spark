@@ -1,4 +1,7 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { COMPONENTS } from '../../components/index.js';
+import { G } from '../../domains/mechanics/constants.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import { tr, type Locale, type LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -35,7 +38,8 @@ export function board(c: ScalesCommand, trace: readonly MeasurementRecord[], { i
   const N = r.inputs?.['sheets'] ?? 0;
   const V = r.inputs?.['water'] ?? 0;
   const g = (x: number) => `${n(x, 3)} ${t(locale, 'unit-sym-g')}`;
-  if (step === 'check') out.push({ id: `sc:${i}`, title: t(locale, 'scales-diy-board-title'), formula: t(locale, 'scales-diy-board-formula'), numbers: `${V} ${t(locale, 'unit-sym-mL')} → ${g(V)}` });
+  if (step === 'check') out.push({ id: `sc:${i}`, title: t(locale, 'scales-diy-board-title'), formula: t(locale, 'scales-diy-board-formula'), numbers: `${V} ${t(locale, 'unit-sym-mL')} → ${g(apply('mechanics.density-mass', COMPONENTS.water.phases.liquid!.density!.value, V * 1e-6) * 1000)}` });
   else out.push({ id: `sg:${i}`, title: t(locale, 'scales-diy-board-title-2'), formula: 'm = N·5 + V', numbers: `${N}·5 + ${V} = ${g(N * 5 + V)}` });
+  if (step !== 'check') out.push({ id: `sgP:${i}`, title: t(locale, 'scales-diy-board-weight'), formula: 'P = m·g', numbers: `${n((N * 5 + V) / 1000, 3)} ${t(locale, 'unit-sym-kg')} · ${n(G, 3)} ${t(locale, 'unit-sym-N-per-kg')} ≈ ${n(apply('mechanics.weight', (N * 5 + V) / 1000, G), 2)} ${t(locale, 'unit-sym-N')}` });
   return out;
 }

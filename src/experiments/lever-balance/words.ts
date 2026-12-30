@@ -1,4 +1,5 @@
 import type { ExperimentLogEntry } from '../../core/experiment.js';
+import { G } from '../../domains/mechanics/constants.js';
 import type { MeasurementRecord } from '../../core/trace.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { sig } from '../../explain/format.js';
@@ -40,6 +41,8 @@ export function board(c: BalanceCommand, trace: readonly MeasurementRecord[], { 
   const g = (kg: number) => formatMeasured('mass', kg, 0.00001, locale);
   const set = balanceWeights(r.value!) ?? [];
   out.push({ id: `bal:${i}`, title: t(locale, 'lever-balance-board-title', { label: label.toLowerCase() }), formula: `m = ${g(r.value!)}`, numbers: weightsText(set, locale) });
+  // (The beam compares weights: said once, at the first weighing.)
+  if (r.value! > 0 && !earlier(before, 'lab.balance', () => true).length) out.push({ id: `balP:${i}`, title: t(locale, 'lever-balance-board-weight'), formula: 'P = m·g', numbers: `${sig(r.value!, 4, locale)} ${t(locale, 'unit-sym-kg')} · ${sig(G, 3, locale)} ${t(locale, 'unit-sym-N-per-kg')} ≈ ${formatMeasured('force', apply('mechanics.weight', r.value!, G), 0.001, locale)}` });
   const emptyVessel = what === 'vessel' ? (earlier(before, 'lab.balance', (x) => x['what'] === 'vessel-empty').pop()?.value ?? null) : null;
   if (emptyVessel !== null) {
     out.push({ id: `liq:${i}`, title: t(locale, 'lever-balance-board-title-2'), formula: 'm = m₂ − m₁', numbers: `${g(r.value!)} − ${g(emptyVessel)} = ${g((r.value! - emptyVessel))}` });

@@ -29,3 +29,4 @@ fountain-model-say-2 = Вода в пляшці на { $head } см вище с�
 fountain-model-board-title = пляшка нижче сопла
 fountain-model-board-numbers = струменя немає
 fountain-model-board-title-2 = вода в пляшці на H = { $head } { $u } вище сопла
+fountain-model-board-energy = енергія кожного кілограма води: у пляшці на висоті H і в струмені на висоті h

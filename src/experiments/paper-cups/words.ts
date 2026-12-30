@@ -52,5 +52,7 @@ export function board(c: CupsCommand, trace: readonly MeasurementRecord[], { ind
   const line: BoardLine = c.at === 'middle'
     ? { id: `cs:${i}`, title, formula: 'F₁ = P / n', numbers: `${N(P, locale)} / ${n} ≈ ${N(most, locale)} ${most <= bears ? '<' : '>'} ${N(bears, locale)}` }
     : { id: `cs:${i}`, title, formula: 'F₁ = P/n + P·e·x₁/Σx²', numbers: `≈ ${N(most, locale)} ${most <= bears ? '<' : '>'} ${N(bears, locale)}` };
+  const e = inp['at'] ?? 0;
+  if (e > 0) return [{ id: `csM:${i}`, title: t(locale, 'paper-cups-board-moment'), formula: 'M = P·e', numbers: `${N(P, locale)} · ${sig(e, 2, locale)} ${t(locale, 'unit-sym-m')} ≈ ${sig(apply('mechanics.moment', P, e), 3, locale)} ${t(locale, 'unit-sym-N-m')}` }, line];
   return [line];
 }

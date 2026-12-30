@@ -31,7 +31,7 @@ export const preset_cartesian_diver: Preset = {
   ],
   // The densities are the answer: chalked in once a guess is made.
   answerOnBoard: ['rho:'],
-  formulas: ['mechanics.density', 'mechanics.buoyant-force', 'mechanics.submerged-share', 'mechanics.boyle'],
+  formulas: ['mechanics.density', 'mechanics.buoyant-force', 'mechanics.weight', 'mechanics.submerged-share', 'mechanics.boyle'],
   programs: [{ program: 'ua-nus-2023-holovko', grade: 7, topic: 'Тема 3. Тиск твердих тіл, рідин і газів', match: 'same', quote: 'моделювання: … занурення і спливання підводного човна, риб' }],
   expect: 'reached',
 };

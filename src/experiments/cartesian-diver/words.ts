@@ -1,4 +1,5 @@
 import type { ExperimentLogEntry } from '../../core/experiment.js';
+import { G } from '../../domains/mechanics/constants.js';
 import type { MeasurementRecord } from '../../core/trace.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
@@ -61,6 +62,14 @@ export function board(c: DiverCommand, trace: readonly MeasurementRecord[], { in
     const after = r.inputs?.['after'] ?? 0;
     const out: BoardLine[] = [{ id: `dV:${i}`, title: t(locale, 'cartesian-diver-out-title'), formula: 'V = V₂ − V₁', numbers: `${vol(after)} − ${vol(before0)} = ${vol(r.value)}` }];
     if (m !== null) out.push({ id: `rho:${i}`, title: t(locale, 'cartesian-diver-board-title-2'), formula: 'ρ = m / V', numbers: `${gram(m)} / ${vol(r.value)} ≈ ${n(apply('mechanics.density', m, r.value) / 1000, 3)} ${gcm}` });
+    if (m !== null && r.value) {
+      const water = COMPONENTS.water.phases.liquid!.density!.value;
+      const FA = apply('mechanics.buoyant-force', water, G, r.value);
+      const P = apply('mechanics.weight', m, G);
+      const mean = apply('mechanics.density', m, r.value);
+      const N = (x: number) => `${n(x, 3)} ${t(locale, 'unit-sym-N')}`;
+      out.push({ id: `rhoF:${i}`, title: t(locale, 'cartesian-diver-board-buoyant'), formula: 'F_A = ρ_в·g·V, P = m·g', numbers: `${N(FA)} ${FA > P ? '>' : '<'} ${N(P)}${mean < water ? `; V_зан / V ≈ ${n(apply('mechanics.submerged-share', mean, water), 2)}` : ''}` });
+    }
     return out;
   }
   // The water that came in took the place of so much air: a column of the tube, S·Δh.

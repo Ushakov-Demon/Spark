@@ -29,3 +29,4 @@ fountain-model-say-2 = The water in the bottle is { $head } cm above the nozzle 
 fountain-model-board-title = the bottle below the nozzle
 fountain-model-board-numbers = no jet
 fountain-model-board-title-2 = the water H = { $head } { $u } above the nozzle
+fountain-model-board-energy = the energy of each kilogram of water: in the bottle at the height H and in the jet at h

@@ -50,3 +50,5 @@ balloon-lift-name-hot-air-2 = hot air
 balloon-lift-name-air-2 = air
 balloon-lift-board-title-3 = { $name }, { $size }: the densities
 balloon-lift-board-title-4 = { $name }, { $size }: the lifting force
+balloon-lift-board-buoyant = { $name }, { $size }: the air’s buoyant force
+balloon-lift-board-gas-mass = { $name }, { $size }: the mass of the gas in the balloon

@@ -94,3 +94,4 @@ paper-cups-answer-row = { $way ->
     } (витримує { $bears })
 paper-cups-answer-text = Вага Професора — { $P }. { $steps }
 paper-cups-scene-scale = Професор не в масштабі
+paper-cups-board-moment = момент ваги відносно середини дошки

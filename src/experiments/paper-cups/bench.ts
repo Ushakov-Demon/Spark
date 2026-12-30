@@ -15,7 +15,7 @@ import { apply } from '../../domains/apply.js';
  * it buckles — standing, and lying on its side; the Professor is weighed; then a board is laid on the cups and he stands
  * on it — the cups standing in two rows, him in the middle and at the board’s end; the cups on their sides. The board
  * shares his weight among the cups (the mechanics domain: the forces on equal supports, from the balance of forces and
- * moments); a cup holds while its share is below what it bears. The pupil chooses his mass and how many cups.
+ * moments); a cup holds while its share is below what it bears. The pupil chooses their own mass and how many cups.
  *
  * The cups are bodies of this experiment, not substances of the catalogue: what one bears is a measured cup’s.
  */

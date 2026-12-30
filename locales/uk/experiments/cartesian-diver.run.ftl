@@ -59,3 +59,4 @@ cartesian-diver-out-title-2 = вища, ніж спочатку, на
 cartesian-diver-out-title-3 = вгору на
 cartesian-diver-out-title-4 = { $what }: вода в трубці (d = { $d } мм) { $value }
 cartesian-diver-board-title-3 = густина водолаза (води — { $rho } { $gcm })
+cartesian-diver-board-buoyant = виштовхувальна сила на весь водолаз і його вага

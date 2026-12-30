@@ -11,6 +11,7 @@ export * from './area/palette-area.js';
 export * from './area/prism-side.js';
 export * from './area/prism-volume.js';
 export * from './area/rectangle-area.js';
+export * from './area/sphere-area.js';
 export * from './atmospheric-pressure/atmosphere-syringe.js';
 export * from './atmospheric-pressure/barometric.js';
 export * from './average-speed/average-speed.js';

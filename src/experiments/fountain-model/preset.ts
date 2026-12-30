@@ -20,7 +20,7 @@ export const preset_fountain_model: Preset = {
     ch('low', msg('fountain-model-choices-3')),
   ],
   // The share of the head the jet reached is the answer: chalked in once a guess is made.
-  answerOnBoard: ['fh:'],
+  answerOnBoard: ['fe:', 'fh:'],
   asides: [
     msg('fountain-model-asides'),
   ],

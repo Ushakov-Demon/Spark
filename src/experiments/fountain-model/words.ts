@@ -1,4 +1,6 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { G } from '../../domains/mechanics/constants.js';
+import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg, t } from '../../knowledge/messages.js';
@@ -36,5 +38,6 @@ export function board(c: FountainCommand, trace: readonly MeasurementRecord[], {
   if (!r || r.value === null) return [];
   const u = unit(locale);
   if (c.head <= 0) return [{ id: `fh0:${i}`, title: t(locale, 'fountain-model-board-title'), formula: `H = −${cm(-c.head)} ${u}`, numbers: t(locale, 'fountain-model-board-numbers') }];
-  return [{ id: `fh:${i}`, title: t(locale, 'fountain-model-board-title-2', { head: String(cm(c.head)), u }), formula: 'h / H', numbers: `${cm(r.value)} ${u} / ${cm(c.head)} ${u} ≈ ${sig(r.value / c.head, 2, locale)}` }];
+  const e = (h: number) => `${sig(apply('mechanics.potential-energy', 1, G, h), 3, locale)} ${t(locale, 'unit-sym-J')}`;
+  return [{ id: `fe:${i}`, title: t(locale, 'fountain-model-board-energy'), formula: 'Eп = m·g·h', numbers: `m = 1 ${t(locale, 'unit-sym-kg')}: m·g·H ≈ ${e(c.head)}; m·g·h ≈ ${e(r.value)}` }, { id: `fh:${i}`, title: t(locale, 'fountain-model-board-title-2', { head: String(cm(c.head)), u }), formula: 'h / H', numbers: `${cm(r.value)} ${u} / ${cm(c.head)} ${u} ≈ ${sig(r.value / c.head, 2, locale)}` }];
 }

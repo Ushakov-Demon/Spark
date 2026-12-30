@@ -19,7 +19,7 @@ export const preset_carts_mass: Preset = {
     { kind: 'bench', command: { type: 'lab.carts', mode: 'weigh', weights: 2, cart: 2 } },
   ],
   choices: [ch('speeds', msg('carts-mass-choices')), ch('same', msg('carts-mass-choices-2')), ch('faster', msg('carts-mass-choices-3'))],
-  answerOnBoard: ['cr:'],
+  answerOnBoard: ['cv:', 'cr:'],
   asides: [msg('carts-mass-aside-slammd')],
   formulas: ['mechanics.speed', 'mechanics.weight', 'mechanics.mass-ratio'],
   programs: [

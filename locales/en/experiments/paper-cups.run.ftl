@@ -94,3 +94,4 @@ paper-cups-answer-row = { $way ->
     } (it bears { $bears })
 paper-cups-answer-text = The Professor’s weight — { $P }. { $steps }
 paper-cups-scene-scale = the Professor not to scale
+paper-cups-board-moment = the moment of the weight about the board’s middle

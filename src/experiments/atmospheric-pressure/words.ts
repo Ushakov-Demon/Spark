@@ -52,7 +52,7 @@ export function board(c: AtmCommand, trace: readonly MeasurementRecord[], { inde
   const atmScale = earlier('scale')?.value;
   if (atmScale && c.step === 'sealed') {
     const v = c.pulled;
-    out.push({ id: `pa:${v}`, title: t(locale, 'atmospheric-pressure-board-title', { v: n(v) }), formula: 'p = F·l / V', numbers: `${n(r.value!, 2)} ${t(locale, 'unit-sym-N')} · ${n(atmScale, 3)} ${t(locale, 'unit-sym-m')} / 10⁻⁶ ${t(locale, 'unit-sym-m3')} ≈ ${n(apply('mechanics.atmosphere-syringe', r.value!, atmScale, 1e-6), 3)} ${t(locale, 'unit-sym-Pa')}` });
+    out.push({ id: `pa:${v}`, title: t(locale, 'atmospheric-pressure-board-title', { v: n(v) }), formula: 'p = F·l / V = F / S', numbers: `${n(r.value!, 2)} ${t(locale, 'unit-sym-N')} · ${n(atmScale, 3)} ${t(locale, 'unit-sym-m')} / 10⁻⁶ ${t(locale, 'unit-sym-m3')} = ${n(r.value!, 2)} ${t(locale, 'unit-sym-N')} / ${n(apply('mechanics.prism-side', 1e-6, atmScale) * 1e4, 3)} ${t(locale, 'unit-sym-cm2')} ≈ ${n(apply('mechanics.pressure', r.value!, apply('mechanics.prism-side', 1e-6, atmScale)), 3)} ${t(locale, 'unit-sym-Pa')}` });
   }
   return out;
 }

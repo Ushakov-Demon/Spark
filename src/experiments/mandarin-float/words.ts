@@ -1,4 +1,5 @@
 import type { MeasurementRecord } from '../../core/trace.js';
+import { G } from '../../domains/mechanics/constants.js';
 import { apply } from '../../domains/apply.js';
 import { sig } from '../../explain/format.js';
 import { tr, type Locale, type LocalizedText } from '../../knowledge/i18n.js';
@@ -53,6 +54,7 @@ export function board(c: MandarinCommand, trace: readonly MeasurementRecord[], {
   const rho = densityOf(r);
   return [
     { id: `mv:${i}`, title: t(locale, 'mandarin-float-board-volume', { part, liquid: c.salt > 0 ? 'salt' : 'water' }), formula: 'V = Δm / ρ_р', numbers: `${mass(r, locale)} / ${gcm3(rhoL, locale)} ≈ ${mL(volumeOf(r), locale)}` },
+    { id: `mdF:${i}`, title: t(locale, 'mandarin-float-board-buoyant', { part }), formula: 'F_A = ρ_р·g·V, P = m·g', numbers: `${sig(apply('mechanics.buoyant-force', rhoL, G, volumeOf(r)), 3, locale)} ${t(locale, 'unit-sym-N')} ${rho < rhoL ? '>' : '<'} ${sig(apply('mechanics.weight', r.inputs?.['mass'] ?? 0, G), 3, locale)} ${t(locale, 'unit-sym-N')}` },
     { id: `md:${i}`, title: t(locale, 'mandarin-float-board-density', { part }), formula: 'ρ = m / V', numbers: `${m} / ${mL(volumeOf(r), locale)} ≈ ${gcm3(rho, locale)} ${rho < rhoL ? '<' : '>'} ${gcm3(rhoL, locale)}` },
   ];
 }

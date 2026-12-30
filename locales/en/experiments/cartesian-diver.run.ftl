@@ -59,3 +59,4 @@ cartesian-diver-out-title-2 = above where it began by
 cartesian-diver-out-title-3 = up by
 cartesian-diver-out-title-4 = { $what }: the water in the tube (d = { $d } mm) { $value }
 cartesian-diver-board-title-3 = the diver’s density (water { $rho } { $gcm })
+cartesian-diver-board-buoyant = the buoyant force on the whole diver and its weight

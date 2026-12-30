@@ -18,7 +18,7 @@ export const preset_dyno_diy: Preset = {
   trick: msg('dyno-diy-trick'),
   answerOnBoard: ['da:'],
   asides: [msg('dyno-diy-aside-regnier')],
-  formulas: ['mechanics.weight', 'mechanics.hooke'],
+  formulas: ['mechanics.weight', 'mechanics.hooke', 'mechanics.stiffness'],
   programs: [{ program: 'ua-nus-2023-holovko', grade: 7, topic: 'Тема 2. Взаємодія тіл. Сила', match: 'same', quote: 'конструювання: терез; динамометра' }],
   expect: 'reached',
 };

@@ -44,3 +44,10 @@ formula-mechanics-prism-volume = Volume of a column
 formula-mechanics-prism-volume-beyond-curriculum = The volume of a column V = S·h comes from mathematics; in grade 7 physics it tells how much water went into a tube.
 formula-mechanics-prism-volume-explanation-novice = A column of liquid in a tube is its cross-section times its height.
 formula-mechanics-prism-volume-explanation-school = The volume of an upright column (a prism, a cylinder) is V = S·h. For a tube of diameter d the cross-section is S = π·d²/4, so a rise Δh is ΔV = π·d²/4·Δh.
+
+formula-mechanics-sphere-area = Area of a sphere
+formula-mechanics-sphere-area-r-name = radius of the sphere (the distance from the lamp)
+formula-mechanics-sphere-area-s-name = area of the sphere
+formula-mechanics-sphere-area-beyond-curriculum = The area of a sphere comes from geometry; in grade 7 physics a lamp’s light spreads over it when the illuminance is measured.
+formula-mechanics-sphere-area-explanation-novice = A lamp’s light goes out on every side. Twice as far it covers a sphere four times as large.
+formula-mechanics-sphere-area-explanation-school = The area of a sphere is S = 4π·r². Because of the square of the radius the same luminous flux twice as far falls on four times the area, so the illuminance is four times less.

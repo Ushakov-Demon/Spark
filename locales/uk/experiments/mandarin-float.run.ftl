@@ -79,3 +79,4 @@ mandarin-float-answer-row = { $part } { $liquid ->
        *[no] тоне
     }
 mandarin-float-answer-text = Густина мандарина зі шкіркою ≈ { $whole }, м’якуша ≈ { $flesh }, шкірки ≈ { $peel }; води — { $water }. { $steps }
+mandarin-float-board-buoyant = виштовхувальна сила і вага: { $part }

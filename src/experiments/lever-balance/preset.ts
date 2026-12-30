@@ -40,7 +40,7 @@ export const preset_liquid_density: Preset = varied(
     guided: true,
     bench: 'balance',
     asides: [msg('lever-balance-aside-hypatia')],
-    formulas: ['mechanics.density'],
+    formulas: ['mechanics.density', 'mechanics.weight'],
     quoteHas: 'густини',
     programs: [{ program: 'ua-nus-2023-kreminskyi', grade: 7, item: 'ЛР № 5', topic: 'Тема 3. Взаємодія тіл. Сили в природі', match: 'same', quote: '№ 5. Визначення густини речовини (твердих тіл, рідин).', textbook: { source: 'ua-textbook-2024-bariakhtar-physics-7', at: '§ 17, лабораторна робота № 5, с. 122' } }],
     expect: 'reached',

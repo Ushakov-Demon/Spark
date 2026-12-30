@@ -50,3 +50,5 @@ balloon-lift-name-hot-air-2 = гаряче повітря
 balloon-lift-name-air-2 = повітря
 balloon-lift-board-title-3 = { $name }, { $size }: густини
 balloon-lift-board-title-4 = { $name }, { $size }: піднімальна сила
+balloon-lift-board-buoyant = { $name }, { $size }: виштовхувальна сила повітря
+balloon-lift-board-gas-mass = { $name }, { $size }: маса газу в кулі

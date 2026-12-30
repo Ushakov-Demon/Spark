@@ -28,19 +28,9 @@ function applied(p: (typeof PRESETS)[number]): { board: string[]; run: string[];
  * takes it off the list.
  */
 const NAMED_NOT_APPLIED: Readonly<Record<string, readonly string[]>> = {
-  'light-meter': ['optics.illuminance'],
-  'carts-mass': ['mechanics.speed'],
-  'lever-balance': ['mechanics.weight'],
   'liquid-tower': ['mechanics.density'],
   'roots-gravity': ['mechanics.density', 'mechanics.weight'],
-  'scales-diy': ['mechanics.density', 'mechanics.weight'],
-  'dyno-diy': ['mechanics.hooke'],
-  'fountain-model': ['mechanics.potential-energy'],
-  'atmospheric-pressure': ['mechanics.pressure'],
-  'cartesian-diver': ['mechanics.buoyant-force', 'mechanics.submerged-share'],
-  'balloon-lift': ['mechanics.buoyant-force', 'mechanics.density'],
-  'paper-cups': ['mechanics.pressure', 'mechanics.moment'],
-  'mandarin-float': ['mechanics.buoyant-force'],
+  'paper-cups': ['mechanics.pressure'],
 };
 
 describe('the laws of a run: what it applied, not a list beside it', () => {

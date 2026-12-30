@@ -73,3 +73,4 @@ mandarin-float-answer-row = { $part } { $liquid ->
        *[no] sinks
     }
 mandarin-float-answer-text = The density of the mandarin in its peel ≈ { $whole }, of the flesh ≈ { $flesh }, of the peel ≈ { $peel }; of water — { $water }. { $steps }
+mandarin-float-board-buoyant = the buoyant force and the weight: { $part }

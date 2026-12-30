@@ -44,3 +44,10 @@ formula-mechanics-prism-volume = Об’єм стовпчика
 formula-mechanics-prism-volume-beyond-curriculum = Об’єм стовпчика V = S·h — з математики; у фізиці 7 класу ним знаходять, скільки води ввійшло в трубку.
 formula-mechanics-prism-volume-explanation-novice = Стовпчик рідини в трубці — це площа її перерізу, помножена на висоту.
 formula-mechanics-prism-volume-explanation-school = Об’єм прямого стовпчика (призми, циліндра) V = S·h. Для трубки діаметра d переріз S = π·d²/4, тож підйом на Δh — це ΔV = π·d²/4·Δh.
+
+formula-mechanics-sphere-area = Площа сфери
+formula-mechanics-sphere-area-r-name = радіус сфери (відстань від лампи)
+formula-mechanics-sphere-area-s-name = площа сфери
+formula-mechanics-sphere-area-beyond-curriculum = Площа сфери — з геометрії; у фізиці 7 класу на неї розподіляється світло лампи, коли вимірюють освітленість.
+formula-mechanics-sphere-area-explanation-novice = Світло лампи розходиться на всі боки. Удвічі далі воно вкриває вчетверо більшу сферу.
+formula-mechanics-sphere-area-explanation-school = Площа сфери S = 4π·r². Через квадрат радіуса той самий світловий потік на вдвічі більшій відстані падає на вчетверо більшу площу, тож освітленість учетверо менша.
