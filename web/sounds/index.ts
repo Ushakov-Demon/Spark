@@ -6,6 +6,7 @@
  * Off by the 🔇 button (remembered); browsers allow sound only after a click
  * or a key, which is always how these happen.
  */
+import { inShownUnits } from '../../src/scenarios/display-units.js';
 import { NUMBER_LOCALE, type Locale } from '../../src/knowledge/i18n.js';
 
 let ctx: AudioContext | null = null;
@@ -777,7 +778,8 @@ export function babble(text: string, v: VoiceId = voice, lang = 'uk'): number {
       // not begun to speak in a moment, there is no such voice — the cartoon voice says it instead.
       const sv = browserVoice(lang);
       speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
+      // (Read in the reader's units, as the bubble shows it.)
+      const u = new SpeechSynthesisUtterance(lang in NUMBER_LOCALE ? inShownUnits(text, lang as Locale) : text);
       if (sv) u.voice = sv;
       u.lang = sv?.lang ?? NUMBER_LOCALE[lang as Locale] ?? lang;
       u.pitch = 0.8;

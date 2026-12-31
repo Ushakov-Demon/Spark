@@ -5,6 +5,8 @@
  * bubbles, steam, flame, glowing hotplate, thermometer, gas at the electrodes —
  * so CSS animations run smoothly. It shows the state, it computes nothing.
  */
+import type { Locale } from '../src/knowledge/i18n.js';
+import { fromCelsius, shownScale, temperatureText } from '../src/scenarios/display-units.js';
 import { heldOn, professorSideSvg, professorSvg, type Held, type Mood } from './graphics/professor/index.js';
 import { blocksSvg, type TubePiece } from './graphics/scene/bodies.js';
 import { isGlass, LIQUID, METAL } from './graphics/scene/colors.js';
@@ -74,6 +76,8 @@ export interface SceneView {
   readonly running: boolean;
   /** Decimal separator for numbers on the drawing. */
   readonly decimal: ',' | '.';
+  /** The page's language. */
+  readonly locale: Locale;
   /** Solid pieces lying in the vessel (a metal block): colour and volume, m³. */
   readonly pieces?: readonly { readonly color: string; readonly volume: number; readonly share: number; readonly ball?: boolean; readonly melting?: number; readonly tube?: TubePiece; readonly inside?: boolean }[];
   /** Bumped when salt is poured in: grains sink and dissolve in a little cloud. */
@@ -715,7 +719,7 @@ export function createScene(): Scene {
         element.style.stroke = `rgb(${Math.round(110 + k3 * 145)}, ${Math.round(110 - k3 * 40)}, ${Math.round(115 - k3 * 80)})`;
       }
       const sp = $('sc-setpoint');
-      if (sp) sp.textContent = v.setpoint === undefined ? '' : `${Math.round(v.setpoint)} °C`;
+      if (sp) sp.textContent = v.setpoint === undefined ? '' : temperatureText(Math.round(v.setpoint), v.locale);
       // Power supply display and gas at the electrodes.
       const volts = $('sc-volts'), amps = $('sc-amps');
       if (volts) volts.textContent = v.current ? `${v.current.volts.toFixed(1)} V` : '';
@@ -846,7 +850,7 @@ export function createScene(): Scene {
       merc?.setAttribute('height', String(k4 * tubeH));
       $('sc-thermo')?.setAttribute('display', v.noThermometer ? 'none' : 'inline');
       const tt = $('sc-temp');
-      if (tt) tt.textContent = `${v.temperature.toFixed(1).replace('.', v.decimal)}°`;
+      if (tt) tt.textContent = `${fromCelsius(v.temperature).toFixed(1).replace('.', v.decimal).replace('-', '−')}${shownScale() === 'K' ? ' K' : '°'}`;
       // The Professor.
       const inHand = heldOn(v.bench?.kind, !v.noThermometer);
       if (v.professor.mood !== mood || inHand !== held) {

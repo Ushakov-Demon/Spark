@@ -120,5 +120,13 @@ export const fromShown = (shown: number, u: ControlUnit): number => shown * u.fa
 /** A value in the condition's own unit, as shown in `u`. */
 export const toShown = (value: number, u: ControlUnit): number => (value - u.offset) / u.factor;
 
+/** The size in SI of a unit of the families (a reading shown in imperial units uses the same definitions). */
+export function imperialSize(id: string): number {
+  const family = familyOf(id);
+  const u = family?.find((x) => x.id === id);
+  if (!u) throw new Error(`No unit ${id}`);
+  return u.size;
+}
+
 /** Every unit symbol the families use (each needs `unit-sym-<id>` in units.ftl). */
 export const UNIT_IDS: readonly string[] = FAMILIES.flatMap((f) => f.map((u) => u.id));

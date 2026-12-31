@@ -4,6 +4,7 @@
  * its conditions, how well it is checked and where it comes from.
  * Everything is read from the component models and the equipment catalog.
  */
+import { temperatureText } from '../src/scenarios/display-units.js';
 import { COMPONENTS, molarMass, type Component, type ComponentId, type Phase, type PhaseProps } from '../src/components/index.js';
 import type { EquipmentItem } from '../src/equipment/types.js';
 import { MATERIALS } from '../src/domains/thermal/materials.js';
@@ -81,7 +82,7 @@ class Cites {
 /** A value in the reader's units; measurement conditions and data notes (kept in English in the data) only for advanced readers. */
 function value(v: SourcedValue, c: Ctx, cites: Cites, unit = v.unit): string {
   const badge = v.verification === 'cross-checked' ? 'ok' : v.verification === 'estimate' ? 'est' : 'one';
-  const shown = unit === '' ? sig(v.value, 4, c.locale) : unit === 'm' && v.value < 0.1 ? `${sig(v.value * 1000, 3, c.locale)} ${tl(c.locale, 'unit-sym-mm')}` : unit === '°C' ? `${sig(v.value, 4, c.locale)} °C` : formatQuantity(v.value, unit, { locale: c.locale, level: 'school' });
+  const shown = unit === '' ? sig(v.value, 4, c.locale) : unit === 'm' && v.value < 0.1 ? `${sig(v.value * 1000, 3, c.locale)} ${tl(c.locale, 'unit-sym-mm')}` : unit === '°C' ? temperatureText(v.value, c.locale) : formatQuantity(v.value, unit, { locale: c.locale, level: 'school' });
   const deep = c.level === 'advanced' || c.level === 'expert';
   return `<span class="v">${esc(shown)}</span>${cites.mark(v)} <span class="ver ${badge}">${esc(t(T.verification[v.verification], c))}</span>${deep && v.conditions ? `<small> · ${esc(v.conditions)}</small>` : ''}${deep && v.note ? `<div class="vnote">${esc(v.note)}</div>` : ''}`;
 }
@@ -166,7 +167,7 @@ function equipmentHtml(item: EquipmentItem, c: Ctx, cites: Cites): string {
     }
     case 'cooler': {
       const s = item.spec;
-      add(tl(c.locale, 'reference-temperature'), `${s.setpoint.min === s.setpoint.max ? `${s.setpoint.default} °C` : `${s.setpoint.min}…${s.setpoint.max} °C`}${cites.mark(s.setpoint.data)}`);
+      add(tl(c.locale, 'reference-temperature'), `${s.setpoint.min === s.setpoint.max ? temperatureText(s.setpoint.default, c.locale) : `${temperatureText(s.setpoint.min, c.locale)}…${temperatureText(s.setpoint.max, c.locale)}`}${cites.mark(s.setpoint.data)}`);
       break;
     }
     case 'scale': {

@@ -5,6 +5,7 @@
  * them all) are written from it at build time, for people and for search engines alike. No spoilers:
  * the aim is the question; what the steps show is not written.
  */
+import { temperatureText } from '../src/scenarios/display-units.js';
 import { formatQuantity } from '../src/explain/index.js';
 import { tr, type Locale } from '../src/knowledge/i18n.js';
 import { getCurriculum } from '../src/knowledge/curricula.js';
@@ -45,7 +46,7 @@ export function planStepLabel(s: ProtocolStep, locale: Locale): string {
     : s.kind === 'hang' ? (s.into === 'air' ? u.measure.hangAir : u.measure.hangLiquid)
     : s.kind === 'bench' ? tr(BENCH_TEXT[s.command.type](s.command).button, locale)
     : s.kind === 'fresh' ? `🔄 ${tr(s.label ?? msg('sheet-start-afresh'), locale)}`
-    : `${s.label ? tr(s.label, locale) : tr(OPERATIONS[s.action].label, locale).replace('…', '')}${s.target !== undefined && OPERATIONS[s.action].target ? ` ${s.target} °C` : ''}`;
+    : `${s.label ? tr(s.label, locale) : tr(OPERATIONS[s.action].label, locale).replace('…', '')}${s.target !== undefined && OPERATIONS[s.action].target ? ` ${temperatureText(s.target, locale)}` : ''}`;
 }
 
 /** The topic of the experiment as its programme names it (without the book's number), or its own. */

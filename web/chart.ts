@@ -1,4 +1,6 @@
 /** Minimal live line chart (SVG): temperature over time. No dependencies. */
+import { fromCelsius, shownScale } from '../src/scenarios/display-units.js';
+
 export interface Series {
   readonly name: string;
   readonly className: string;
@@ -40,7 +42,7 @@ export function createChart(): Chart {
       const gridStep = vMax - vMin > 200 ? 50 : 20;
       for (let v = Math.ceil(vMin / gridStep) * gridStep; v <= vMax; v += gridStep) {
         parts.push(`<line class="grid" x1="${PAD.l}" x2="${W - PAD.r}" y1="${y(v)}" y2="${y(v)}"/>`);
-        parts.push(`<text class="axis" x="${PAD.l - 6}" y="${y(v) + 4}" text-anchor="end">${v}°</text>`);
+        parts.push(`<text class="axis" x="${PAD.l - 6}" y="${y(v) + 4}" text-anchor="end">${Math.round(fromCelsius(v))}${shownScale() === 'K' ? ' K' : '°'}</text>`);
       }
       const step = nice(tMax);
       for (let t = 0; t <= tMax + 1e-9; t += step) {

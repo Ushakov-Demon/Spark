@@ -17,6 +17,8 @@ import { SUBSTANCES, type SubstanceId } from '../substances/catalog.js';
 import type { SubstanceItem } from '../substances/types.js';
 import { LAB_VESSEL_ID, SAMPLE_ID } from './thermal-lab.js';
 import { apply } from '../domains/apply.js';
+import { imperialSize } from './control-units.js';
+import { degreesShown, displayUnits, temperatureText } from './display-units.js';
 
 /**
  * Measuring what is in the vessel and what a body weighs in air and in a
@@ -206,13 +208,45 @@ export function readingText(r: MeasurementRecord, locale: 'uk' | 'en'): string {
   return formatMeasured('force', r.value, 0.1, locale);
 }
 
-/** A reading as an instrument shows it: "1 657 г", "62 мл", "0,6 Н"; null — out of range. */
+/**
+ * A reading in imperial / US units (the reader's setting): the mass in ounces or pounds, a length in inches or feet,
+ * a volume in US fluid ounces or gallons, an area in square inches or feet — to the instrument's division turned into
+ * that unit (at most three places). Null — a quantity that stays in SI (a force, a pressure, a time).
+ */
+function imperialReading(quantity: MeasurementRecord['quantity'], value: number, division: number, locale: 'uk' | 'en'): string | null {
+  const pick = (units: readonly (readonly [string, number])[]): readonly [string, number] => units.find(([, size], i) => i === units.length - 1 || Math.abs(value) < units[i + 1]![1]) ?? units[0]!;
+  const families: Partial<Record<MeasurementRecord['quantity'], readonly (readonly [string, number])[]>> = {
+    mass: IMPERIAL.mass,
+    length: IMPERIAL.length,
+    volume: IMPERIAL.volume,
+    area: IMPERIAL.area,
+  };
+  const family = families[quantity];
+  if (!family) return null;
+  const [id, size] = pick(family);
+  const d = Math.min(3, Math.max(0, Math.ceil(-Math.log10(division / size) - 1e-9)));
+  return `${new Intl.NumberFormat(NUMBER_LOCALE[locale], { minimumFractionDigits: d, maximumFractionDigits: d }).format(value / size)} ${t(locale, `unit-sym-${id}`)}`;
+}
+
+/** The imperial / US units a reading may be shown in, by quantity, each with its size in SI (from control-units' definitions). */
+const IMPERIAL = {
+  mass: [['oz', imperialSize('oz')], ['lb', imperialSize('lb')]],
+  length: [['in', imperialSize('in')], ['ft', imperialSize('ft')]],
+  volume: [['floz-us', imperialSize('floz-us')], ['gal-us', imperialSize('gal-us')]],
+  area: [['in2', imperialSize('in') ** 2], ['ft2', imperialSize('ft') ** 2]],
+} as const;
+
+/** A reading as an instrument shows it: "1 657 г", "62 мл", "0,6 Н"; null — out of range. In the reader's units (display-units). */
 export function formatMeasured(quantity: MeasurementRecord['quantity'], value: number | null, division: number, locale: 'uk' | 'en'): string {
   if (value === null) return quantity === 'volume' ? (t(locale, 'measuring-format-measured')) : t(locale, 'measuring-format-measured-2');
-  // (A temperature is kept in kelvin and shown in degrees Celsius, to the division.)
+  // (A temperature is kept in kelvin and shown in the reader's scale, to the division.)
   if (quantity === 'temperature') {
-    const d = Math.max(0, Math.round(-Math.log10(division)));
-    return `${new Intl.NumberFormat(NUMBER_LOCALE[locale], { minimumFractionDigits: d, maximumFractionDigits: d }).format(value - ZERO_CELSIUS_IN_KELVIN)} ${t(locale, 'unit-sym-degC')}`;
+    const d = Math.max(0, Math.round(-Math.log10(degreesShown(division))));
+    return temperatureText(value - ZERO_CELSIUS_IN_KELVIN, locale, d);
+  }
+  if (displayUnits().system === 'imperial') {
+    const shown = imperialReading(quantity, value, division, locale);
+    if (shown) return shown;
   }
   // (From 2 m a length reads in metres: not «6 700,0 см».)
   if (quantity === 'length' && value >= 2) {

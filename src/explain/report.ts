@@ -134,7 +134,7 @@ export function buildMeasuredReport(input: {
   const t = (x: Parameters<typeof tr>[0]) => tr(x, input.locale);
   const out: Block[] = [h(1, input.title), ...(input.summary ?? [])];
   out.push(p(m.level(t(LEVEL_INFO[input.level].name), t(LEVEL_INFO[input.level].audience))));
-  if (input.measured.length) out.push(h(2, m.measured), list([...input.measured]));
+  if (input.measured.length) out.push(h(2, m.measured), list([...input.measured], true));
   // (In the order the experiment names its formulas.)
   const laws = lawsOf(input.laws, input.formulas);
   if (laws.length) {

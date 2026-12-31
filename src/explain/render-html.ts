@@ -20,7 +20,7 @@ export function renderHtml(blocks: readonly Block[]): string {
         case 'formula':
           return `<p class="formula"><code>${esc(b.plain)}</code></p>`;
         case 'list':
-          return `<ul>${b.items.map((i) => `<li>${lines(i)}</li>`).join('')}</ul>`;
+          return `<ul${b.si ? ' data-si' : ''}>${b.items.map((i) => `<li>${lines(i)}</li>`).join('')}</ul>`;
         case 'note':
           return `<p class="note ${b.tone}">${lines(b.text)}</p>`;
         case 'summary':

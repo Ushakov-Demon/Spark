@@ -257,7 +257,10 @@ details.more > summary { cursor: var(--cursor-point); color: var(--accent); }
 .expect input { width: 90px; }
 .summary h4, .messages h4 { margin: 12px 0 4px; }
 .add > summary { cursor: var(--cursor-point); font-weight: 600; }
-.add-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end; margin-top: 8px; }
+.add-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: end; margin-top: 8px; }
+/* (Fields fit their column: a longer label or unit, «Температура, °F», must not widen the page.) */
+.add-grid .mini-field { min-width: 0; }
+.add-grid .mini-field input, .add-grid .mini-field select { min-width: 0; width: 100%; box-sizing: border-box; }
 .add-grid > :first-child, .add-grid > .chips, .add-grid > button { grid-column: 1 / -1; }
 .add-error { color: var(--source); margin: 6px 0 0; }
 .phase { margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: var(--bg); border-left: 5px solid var(--water); }

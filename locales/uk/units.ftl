@@ -69,7 +69,8 @@ unit-sym-hp = к. с. (брит.)
 
 ## The system of units chosen in the header: what the conditions of an experiment may be put in.
 unit-system-label = Одиниці вимірювання
-unit-system-metric = Метричні (кг, м, °C)
-unit-system-imperial = Імперські й американські (lb, ft, °F)
+unit-system-metric = кг · м · °C
+unit-system-imperial = lb · ft · °F
 unit-temperature-label = Шкала температури
-unit-temperature-auto = Як у системі ({ $unit })
+unit-sym-in2 = дюйм²
+unit-sym-ft2 = фут²

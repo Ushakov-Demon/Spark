@@ -4,6 +4,7 @@
  * /equipment/ (every device and vessel). Read from the same data the lab uses: a new term,
  * substance or device appears here by itself. A card opens the full reference card.
  */
+import { temperatureText } from '../src/scenarios/display-units.js';
 import { COMPONENTS, type ComponentId } from '../src/components/index.js';
 import { EQUIPMENT } from '../src/equipment/catalog.js';
 import { CATEGORIES } from '../src/equipment/taxonomy.js';
@@ -106,8 +107,8 @@ function substancesHtml(c: Ctx): string {
     const cards = items
       .map((x) => {
         const facts = [
-          x.melt ? `${tl(c.locale, 'library-melts')} ${num(x.melt.point.value)} °C` : x.freezing ? `${tl(c.locale, 'library-freezes')} ${num(x.freezing.point.value)} °C` : null,
-          x.boiling ? `${tl(c.locale, 'library-boils')} ${num(x.boiling.point.value)} °C` : null,
+          x.melt ? `${tl(c.locale, 'library-melts')} ${temperatureText(x.melt.point.value, c.locale)}` : x.freezing ? `${tl(c.locale, 'library-freezes')} ${temperatureText(x.freezing.point.value, c.locale)}` : null,
+          x.boiling ? `${tl(c.locale, 'library-boils')} ${temperatureText(x.boiling.point.value, c.locale)}` : null,
           `ρ ${num(x.liquid.density.value)} ${tl(c.locale, 'unit-sym-kg-per-m3')}`,
         ].filter((f): f is string => !!f);
         const formula = formulaOf(x);

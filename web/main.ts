@@ -117,6 +117,9 @@ import {
   UNIT_SYSTEMS,
   TEMPERATURE_SCALES,
   scaleOf,
+  setDisplayUnits,
+  inSI,
+  temperatureText,
   controlUnits,
   fromShown,
   toShown,
@@ -170,6 +173,7 @@ import { UI } from './ui-text.js';
 import { createFinger } from './finger.js';
 import { glide, glideToTop } from './glide.js';
 import { answerLines } from '../src/scenarios/preset-kit.js';
+import { reshowUnits, watchUnits } from './units-view.js';
 import { instant, isOn, moving, setOn, store, type Switch } from './prefs.js';
 
 /** A phone (a touch screen, small): the lab lays itself out for it (see «a phone: the scene takes the screen»). */
@@ -1168,7 +1172,7 @@ function seededSay(): string {
   const name = lowerFirst(tr(c ? form(c.name, 'genitive') : localized(() => id), locale));
   const T = b.state.temperature;
   // Crystallising gives back the heat its dissolving took: a substance that cools water as it dissolves warms it as it crystallises.
-  return t().guide.seeded(name, `${sig(own.crystals * 1000, 2, locale)} ${tl(locale, 'unit-sym-g')}`, `${sig(T - 273.15, 3, locale)} °C`, (c?.inWater?.enthalpyOfSolution?.value ?? 0) >= 0);
+  return t().guide.seeded(name, `${sig(own.crystals * 1000, 2, locale)} ${tl(locale, 'unit-sym-g')}`, temperatureText(T - 273.15, locale), (c?.inWater?.enthalpyOfSolution?.value ?? 0) >= 0);
 }
 function saltLeftSay(): string {
   const mix = sampleOf(session.state).state.mixture!;
@@ -1278,14 +1282,9 @@ function buildAdd() {
     };
     state.append(b);
   }
-  const num = (value: number, min: number, max: number, step: number, set: (v: number) => void) => {
-    const i = el('input', { type: 'number', value: String(value), min: String(min), max: String(max), step: String(step), inputMode: 'decimal' });
-    i.onchange = () => {
-      const v = Number(i.value);
-      if (Number.isFinite(v) && v >= min && v <= max) set(v);
-      else i.value = String(value);
-    };
-    return i;
+  const num = (label: string, value: number, min: number, max: number, step: number, set: (v: number) => void) => {
+    const f = unitInput(label, value, min, max, step, set);
+    return el('label', { className: 'mini-field' }, el('span', {}, f.label), f.input);
   };
   const button = el('button', { type: 'button', className: 'primary' }, u.addButton);
   button.onclick = () => {
@@ -1305,8 +1304,8 @@ function buildAdd() {
     el('div', { className: 'add-grid' },
       el('label', { className: 'mini-field' }, el('span', {}, u.substance), sel),
       state,
-      el('label', { className: 'mini-field' }, el('span', {}, u.addAmount), num(addGrams, 1, 5000, 1, (v) => (addGrams = v))),
-      el('label', { className: 'mini-field' }, el('span', {}, u.addTemp), num(addTemp, -30, 300, 1, (v) => (addTemp = v))),
+      num(u.addAmount, addGrams, 1, 5000, 1, (v) => (addGrams = v)),
+      num(u.addTemp, addTemp, -30, 300, 1, (v) => (addTemp = v)),
       button,
       ...(hangs.length ? [el('div', { className: 'hang-buttons' }, ...hangs)] : []),
     ),
@@ -1674,6 +1673,7 @@ function sceneView(): SceneView {
     ...(params.cooler ? { setpoint: params.cooler.setpoint } : {}),
     running,
     decimal: (1.5).toLocaleString(NUMBER_LOCALE[locale]).charAt(1) as ',' | '.',
+    locale,
     professor,
     pieces: Object.values(session.state.entities).flatMap((e): NonNullable<SceneView['pieces']>[number][] => {
       if (!isThermalBody(e) || !e.id.startsWith(`${SAMPLE_ID}+`)) return [];
@@ -1823,7 +1823,7 @@ const renewButton = () => `${goOnPanel()}<button type="button" class="renew" dat
 function goOnPanel(): string {
   const u = t();
   const op = OPERATIONS[params.action];
-  const target = op.target && params.target !== undefined ? ` ${params.target} °C` : '';
+  const target = op.target && params.target !== undefined ? ` ${temperatureText(params.target, locale)}` : '';
   const g = goOnOf({
     answered: !!preset?.guided && !plan.length && presetAnswer !== null && presetAnswer !== 'computing',
     bench: !!preset?.bench,
@@ -1912,11 +1912,49 @@ function measuredDensity(): number | null {
 let unitSystem: UnitSystem = store.get('units') === 'imperial' ? 'imperial' : 'metric';
 /** The temperature scale: as the system has it ('auto'), or one set apart. */
 let temperatureScale: TemperatureScale = TEMPERATURE_SCALES.find((x) => x === store.get('temperature')) ?? 'auto';
+setDisplayUnits({ system: unitSystem, scale: temperatureScale });
 /** The unit each number with units is shown in (by its control's id), as the pupil chose it. */
 const varyUnits = new Map<string, string>();
 /** The units a number may be put in: its family's, in the chosen system (control-units.ts). */
 const unitsOfControl = (c: Extract<PresetControl, { kind: 'number' }>): readonly ControlUnit[] => controlUnits(c.unit, unitSystem, temperatureScale);
 /** A number's unit on the page: the chosen one, or — of the system's own units — the largest the value is at least one of. */
+/**
+ * A sandbox field in the reader's units. Its unit is read off its label («Маса, г», «Температура, °C», «Кількість, л»):
+ * the value stays in it, and is shown and typed in the system's unit that fits it (унції, °F…). Undefined — shown as it is.
+ */
+function fieldUnit(label: string, value: number): { readonly unit: ControlUnit; readonly label: string } | undefined {
+  for (const own of ['g', 'kg', 'L', 'degC']) {
+    const sym = tl(locale, `unit-sym-${own}`);
+    const at = label.lastIndexOf(`, ${sym}`);
+    const rest = at < 0 ? '' : label.slice(at + 2 + sym.length);
+    if (at < 0 || (rest && !rest.startsWith(' ('))) continue;
+    const units = controlUnits(own, unitSystem, temperatureScale);
+    const pool = units.filter((x) => !x.both).length ? units.filter((x) => !x.both) : units;
+    const unit = [...pool].sort((a, b) => b.factor - a.factor).find((x) => Math.abs(toShown(value, x)) >= 1) ?? [...pool].sort((a, b) => a.factor - b.factor)[0];
+    if (!unit || unit.id === own) return undefined;
+    // A range after it, «(20…1200)», in the same units; a number with its own unit there is the page's to show.
+    const range = rest.replace(/[−-]?\d+(?:[.,]\d+)?(?![\d.,]*\s?\p{L})/gu, (n) => String(Math.round(toShown(Number(n.replace('−', '-').replace(',', '.')), unit))));
+    return { unit, label: `${label.slice(0, at + 2)}${tl(locale, `unit-sym-${unit.id}`)}${range}` };
+  }
+  return undefined;
+}
+
+/** A number input for a sandbox value kept in its label's unit (`fieldUnit`): shown, limited and read in the reader's units. */
+function unitInput(label: string, value: number, min: number, max: number, step: number, set: (v: number) => void): { readonly input: HTMLInputElement; readonly label: string } {
+  const f = fieldUnit(label, value);
+  const show = (x: number) => (f ? Number(toShown(x, f.unit).toPrecision(4)) : x);
+  const input = el('input', { type: 'number', value: String(show(value)), min: String(show(min)), max: String(show(max)), step: f ? 'any' : String(step), inputMode: 'decimal' });
+  input.onchange = () => {
+    const typed = Number(input.value);
+    const v = f ? fromShown(typed, f.unit) : typed;
+    // (A little room at the ends: a limit shown rounded is still within it.)
+    const room = f ? (max - min) * 1e-3 : 0;
+    if (Number.isFinite(v) && v >= min - room && v <= max + room) set(Math.min(max, Math.max(min, v)));
+    else input.value = String(show(value));
+  };
+  return { input, label: f?.label ?? label };
+}
+
 function varyUnitOf(c: Extract<PresetControl, { kind: 'number' }>, value: number): ControlUnit | undefined {
   const units = unitsOfControl(c);
   if (!units.length || (units.length === 1 && units[0]!.id === c.unit)) return undefined;
@@ -2062,10 +2100,10 @@ function renderGuide(): boolean {
     // Salt is poured in and dissolves; a body is lowered in; a liquid is poured in.
     const salt = s.kind === 'add' && dissolves(SUBSTANCES[s.substance]);
     const liquid = s.kind === 'add' && !s.frozen && SUBSTANCES[s.substance].category.startsWith('liquid.');
-    const temp = s.kind === 'add' ? `${s.temperature} °C` : '';
+    const temp = s.kind === 'add' ? `${temperatureText(s.temperature, locale)}` : '';
     const opKind = s.kind === 'operation' ? (OPERATIONS[s.action].uses === 'supply' ? 'current' : s.heater || OPERATIONS[s.action].uses === 'heater' || (s.cooler && COOLERS[s.cooler.id].spec.hot) ? 'heat' : s.cooler || OPERATIONS[s.action].uses === 'cooler' ? 'cool' : 'wait') : 'wait';
     // «Нагріти до 40 °C», not «Нагріти до…»: the step's own target.
-    const op = s.kind === 'operation' ? (s.label ? tr(s.label, locale) : s.target !== undefined && OPERATIONS[s.action].target ? `${tr(OPERATIONS[s.action].label, locale).replace('…', '')} ${s.target} °C` : tr(OPERATIONS[s.action].label, locale)) : '';
+    const op = s.kind === 'operation' ? (s.label ? tr(s.label, locale) : s.target !== undefined && OPERATIONS[s.action].target ? `${tr(OPERATIONS[s.action].label, locale).replace('…', '')} ${temperatureText(s.target, locale)}` : tr(OPERATIONS[s.action].label, locale)) : '';
     // Time has passed since the last look at the marks (the ice melted): did the level change?
     const lastLevel = [...done].reverse().find((x) => x.record.quantity === 'volume');
     const waited = !!lastLevel && session.state.time > lastLevel.time + 1e-9 || history.length > 0 && !!lastLevel;
@@ -2191,7 +2229,8 @@ function pastBoard(): ReturnType<typeof boardLines> {
 }
 /** The board's lines of a step: all it worked out, or — where the experiment says so — only what was measured. */
 function stepBoard(p: LabParams, states: SystemState[], log: ExperimentResult<LabCommand>['log'], done: boolean): ReturnType<typeof boardLines> {
-  return preset?.board === 'measurements' ? measuredLines(log, locale) : boardLines(p, states, locale, weighingsOf(log).map((w) => w.scale), done, log);
+  // (The board is in SI, as the school programme has it, whatever units the reader chose.)
+  return inSI(() => (preset?.board === 'measurements' ? measuredLines(log, locale) : boardLines(p, states, locale, weighingsOf(log).map((w) => w.scale), done, log)));
 }
 /** A line of step `i`: its own id; when the steps differ only in the lid, its title says which. */
 function stepLine(l: ReturnType<typeof boardLines>[number], p: LabParams, i: number): ReturnType<typeof boardLines>[number] {
@@ -2578,10 +2617,10 @@ function render() {
   const markers: { v: number; label: string }[] = [];
   const op = OPERATIONS[params.action];
   const heating = op.direction === 'heating';
-  if (sub.freezing && op.markers.includes('freezing') && (!heating || params.startTemp <= sub.freezing.point.value)) markers.push({ v: sub.freezing.point.value, label: `${u.meltLine} ${sub.freezing.point.value} °C` });
-  if (sub.boiling && op.markers.includes('boiling')) markers.push({ v: sub.boiling.point.value, label: `${u.boilLine} ${sub.boiling.point.value} °C` });
-  if (!sub.boiling && sub.decomposes && op.markers.includes('smoke')) markers.push({ v: sub.decomposes.value, label: `${tl(locale, 'main-smoke')} ${sub.decomposes.value} °C` });
-  if (params.target !== undefined && op.target) markers.push({ v: params.target, label: `${u.targetLine} ${params.target} °C` });
+  if (sub.freezing && op.markers.includes('freezing') && (!heating || params.startTemp <= sub.freezing.point.value)) markers.push({ v: sub.freezing.point.value, label: `${u.meltLine} ${temperatureText(sub.freezing.point.value, locale)}` });
+  if (sub.boiling && op.markers.includes('boiling')) markers.push({ v: sub.boiling.point.value, label: `${u.boilLine} ${temperatureText(sub.boiling.point.value, locale)}` });
+  if (!sub.boiling && sub.decomposes && op.markers.includes('smoke')) markers.push({ v: sub.decomposes.value, label: `${tl(locale, 'main-smoke')} ${temperatureText(sub.decomposes.value, locale)}` });
+  if (params.target !== undefined && op.target) markers.push({ v: params.target, label: `${u.targetLine} ${temperatureText(params.target, locale)}` });
   const sampleName = tr(b?.state.mixture && b.label ? b.label : sub.name, locale);
   $('#legend').innerHTML = [['water', sampleName], ['pot', u.potTemp], ...(h?.spec.method === 'contact' ? [['source', tr(h.name, locale)]] : [])]
     .map(([c, n]) => `<span class="key ${c}">${n}</span>`)
@@ -2602,12 +2641,12 @@ function renderProtocol() {
   const u = t();
   const D = (s: number) => formatDuration(s, locale);
   const place = (p: LabParams) =>
-    p.supply ? `${tr(SUPPLIES[p.supply.id].name, locale)}, ${formatQuantity(supplyVoltage(SUPPLIES[p.supply.id], p.supply.knob), 'V', { locale, level: 'school' })}` : p.heater ? tr(HEATERS[p.heater.id].name, locale) : p.cooler ? `${tr(COOLERS[p.cooler.id].name, locale)}, ${p.cooler.setpoint} °C` : u.justRoom;
+    p.supply ? `${tr(SUPPLIES[p.supply.id].name, locale)}, ${formatQuantity(supplyVoltage(SUPPLIES[p.supply.id], p.supply.knob), 'V', { locale, level: 'school' })}` : p.heater ? tr(HEATERS[p.heater.id].name, locale) : p.cooler ? `${tr(COOLERS[p.cooler.id].name, locale)}, ${temperatureText(p.cooler.setpoint, locale)}` : u.justRoom;
   // When the steps differ only in the lid (the lid experiment), each row says which one it was.
   const lids = new Set([...history.map((h) => !!h.params.lid), !!params.lid]);
   const lidNote = (p: LabParams) => (lids.size > 1 ? (p.lid ? u.withLid : u.withoutLid) : '');
   const what = (p: LabParams) =>
-    `${tr(OPERATIONS[p.action].label, locale).replace('…', '')}${lidNote(p)}${p.target !== undefined && OPERATIONS[p.action].target ? ` ${p.target} °C` : ''}${p.duration !== undefined && OPERATIONS[p.action].duration ? `, ${p.duration} ${tl(locale, 'unit-sym-min')}` : ''}`;
+    `${tr(OPERATIONS[p.action].label, locale).replace('…', '')}${lidNote(p)}${p.target !== undefined && OPERATIONS[p.action].target ? ` ${temperatureText(p.target, locale)}` : ''}${p.duration !== undefined && OPERATIONS[p.action].duration ? `, ${p.duration} ${tl(locale, 'unit-sym-min')}` : ''}`;
   const adds = (a: readonly Added[]) => a.map((x) => `<span class="added">${u.added(tr(x.what, locale).toLowerCase(), formatQuantity(x.mass, 'kg', { locale, level: 'school' }))}</span>`).join('');
   const outcome = (st: LabStatus, r: ExperimentResult<LabCommand>, p: LabParams) =>
     st.kind === 'reached' && OPERATIONS[p.action].duration ? `✓ ${D(st.at)}` : st.kind === 'reached' ? u.stepReached(D(st.at)) : st.kind === 'will-reach' ? u.stepStopped(D(r.final.time - r.initial.time)) : u.stepFailed;
@@ -2621,7 +2660,7 @@ function renderProtocol() {
           c.type === 'lab.weigh' ? u.weigh.row(formatReading(c.scale, r.value, locale))
           : c.type === 'lab.read-level' ? u.measure.rowLevel(formatMeasured('volume', r.value, r.inputs?.['division'] ?? 1e-6, locale))
           : c.type === 'lab.hang' ? u.measure.rowHang(formatMeasured('force', r.value, 0.1, locale), c.into)
-          : c.type === 'lab.ohm' ? `Ω ${formatMeasured('resistance', r.value, r.inputs?.['division'] ?? 0.01, locale)} (${sig(r.inputs?.['temperature'] ?? 20, 3, locale)} °C)`
+          : c.type === 'lab.ohm' ? `Ω ${formatMeasured('resistance', r.value, r.inputs?.['division'] ?? 0.01, locale)} (${temperatureText(r.inputs?.['temperature'] ?? 20, locale)})`
           : '';
         return `<span class="weighed"${look}>${text}</span>`;
       })
@@ -2936,7 +2975,7 @@ function openAdding(error?: string) {
         const p = portion(x.id as SubstanceId);
         // Frozen — a piece of ice, not the bottle.
         const pic = p.frozen ? blockSvg('#dff1ff', formulaOf(x)) : shelfPic(x);
-        return { key: x.id, name: tr(x.name, locale), note: `${g(p.grams)} · ${String(p.temp).replace('-', '−')} °C${p.frozen ? ` · ${u.addFrozen}` : ''}`, pic, action: u.choose.add };
+        return { key: x.id, name: tr(x.name, locale), note: `${g(p.grams)} · ${temperatureText(p.temp, locale)}${p.frozen ? ` · ${u.addFrozen}` : ''}`, pic, action: u.choose.add };
       }),
     },
     (card, pic) => void dropIn(card.key as SubstanceId, pic),
@@ -3005,15 +3044,11 @@ function buildShelf() {
       }),
     );
   const number = (label: string, value: number, min: number, max: number, step: number, apply: (v: number) => void, after: () => void = rebuild) => {
-    const i = el('input', { type: 'number', value: String(value), min: String(min), max: String(max), step: String(step), inputMode: 'decimal' });
-    i.onchange = () => {
-      const v = Number(i.value);
-      if (Number.isFinite(v) && v >= min && v <= max) {
-        apply(v);
-        after();
-      } else i.value = String(value);
-    };
-    return el('label', { className: 'mini-field' }, el('span', {}, label), i);
+    const f = unitInput(label, value, min, max, step, (v) => {
+      apply(v);
+      after();
+    });
+    return el('label', { className: 'mini-field' }, el('span', {}, f.label), f.input);
   };
   /** One selectable card with a picture; the "i" button opens the reference card. */
   const card = (o: { name: LocalizedText; note?: string | undefined; badge?: string; selected: boolean; pic: string; ref?: string; onPick: () => void }) => {
@@ -3281,7 +3316,7 @@ function buildShelf() {
   );
 
   // 6. Conditions.
-  if (!query) section('conditions', tl(locale, 'main-conditions'), `${params.roomTemp} °C`, number(u.room, params.roomTemp, -20, 45, 1, (x) => (params = { ...params, roomTemp: x })));
+  if (!query) section('conditions', tl(locale, 'main-conditions'), `${temperatureText(params.roomTemp, locale)}`, number(u.room, params.roomTemp, -20, 45, 1, (x) => (params = { ...params, roomTemp: x })));
 
   shelf.scrollTop = scroll;
 }
@@ -3330,7 +3365,7 @@ function deviceChoices(matches: Matches = everything): { title: string; groups: 
   const started = experimentStarted();
   const v = vesselItem();
   const room = (selected: boolean, pick: () => void): Choice[] =>
-    matches(localized((l: Locale) => UI[l].justRoom)) ? [{ key: 'room', name: localized((l: Locale) => UI[l].justRoom), look: { device: 'none', icon: 'room' }, note: `${params.roomTemp} °C`, selected, pick }] : [];
+    matches(localized((l: Locale) => UI[l].justRoom)) ? [{ key: 'room', name: localized((l: Locale) => UI[l].justRoom), look: { device: 'none', icon: 'room' }, note: `${temperatureText(params.roomTemp, locale)}`, selected, pick }] : [];
   if (uses === 'supply') {
     return {
       title: u.supplyWhat,
@@ -3399,7 +3434,7 @@ function deviceChoices(matches: Matches = everything): { title: string; groups: 
               name: x.name,
               look: { device: x.look as DeviceKind, icon: x.look },
               ref: `equipment:${x.id}`,
-              note: `${x.spec.setpoint.min}…${x.spec.setpoint.max} °C`,
+              note: `${temperatureText(x.spec.setpoint.min, locale)}…${temperatureText(x.spec.setpoint.max, locale)}`,
               selected: x.id === params.cooler?.id,
               pick: () => {
                 const { heater: _h, ...rest } = params;
@@ -3433,7 +3468,7 @@ function deviceChoices(matches: Matches = everything): { title: string; groups: 
             name: x.name,
             look: { device: x.look as DeviceKind, icon: x.look },
             ref: `equipment:${x.id}`,
-            note: x.spec.setpoint.max > x.spec.setpoint.min ? `${x.spec.setpoint.min}…${x.spec.setpoint.max} °C` : `${x.spec.setpoint.default} °C`,
+            note: x.spec.setpoint.max > x.spec.setpoint.min ? `${temperatureText(x.spec.setpoint.min, locale)}…${temperatureText(x.spec.setpoint.max, locale)}` : temperatureText(x.spec.setpoint.default, locale),
             selected: x.id === params.cooler?.id,
             pick: () => {
               lastCooler = { id: x.id as CoolerId, setpoint: x.spec.setpoint.default };
@@ -3498,7 +3533,7 @@ function substanceChoices(matches: Matches = everything): ChoiceGroup[] {
               name: x.name,
               look: { substance: x },
               ref: `substance:${x.id}`,
-              note: [x.freezing ? `${u.meltLine} ${num(x.freezing.point.value)} °C` : null, x.boiling ? `${u.boilLine} ${num(x.boiling.point.value)} °C` : null].filter(Boolean).join(' · ') || undefined,
+              note: [x.freezing ? `${u.meltLine} ${temperatureText(x.freezing.point.value, locale)}` : null, x.boiling ? `${u.boilLine} ${temperatureText(x.boiling.point.value, locale)}` : null].filter(Boolean).join(' · ') || undefined,
               ...(hasEstimate([x.liquid.specificHeat, x.freezing?.point, x.boiling?.point]) ? { badge: u.estimateBadge } : {}),
               selected: x.id === params.substance,
               sample: true,
@@ -3822,6 +3857,15 @@ $('#exp-share').onclick = () => presetGiven && void shareExperiment(presetGiven,
 $('#top-share').onclick = () => presetGiven && void shareExperiment(presetGiven, $<HTMLButtonElement>('#top-share'));
 $('#top-sheet').onclick = () => $<HTMLButtonElement>('#exp-sheet').click();
 
+/** The units changed: everything that shows a number is drawn again in them. */
+function unitsChanged() {
+  buildShelf();
+  buildAdd();
+  renderVary();
+  render();
+  reshowUnits();
+}
+
 function buildHeader() {
   // The system of units: the conditions of every experiment are offered in its units.
   const units = $<HTMLSelectElement>('#units');
@@ -3832,21 +3876,25 @@ function buildHeader() {
   units.onchange = () => {
     unitSystem = units.value === 'imperial' ? 'imperial' : 'metric';
     store.set('units', unitSystem);
+    setDisplayUnits({ system: unitSystem, scale: temperatureScale });
     varyUnits.clear();
     buildHeader();
-    renderVary();
+    unitsChanged();
   };
-  // The temperature scale: as the system has it, or one set apart.
+  // The temperature scale: three to choose, the system's own chosen by itself. Choosing the system's own keeps it
+  // following the system ('auto'); another is set apart.
   const temp = $<HTMLSelectElement>('#temperature');
   temp.innerHTML = '';
-  for (const x of TEMPERATURE_SCALES)
-    temp.append(el('option', { value: x, selected: x === temperatureScale }, x === 'auto' ? tl(locale, 'unit-temperature-auto', { unit: tl(locale, `unit-sym-${scaleOf(unitSystem, 'auto')}`) }) : tl(locale, `unit-sym-${x}`)));
+  const shown = scaleOf(unitSystem, temperatureScale);
+  for (const x of TEMPERATURE_SCALES.filter((x) => x !== 'auto')) temp.append(el('option', { value: x, selected: x === shown }, tl(locale, `unit-sym-${x}`)));
   temp.setAttribute('aria-label', tl(locale, 'unit-temperature-label'));
   temp.title = tl(locale, 'unit-temperature-label');
   temp.onchange = () => {
-    temperatureScale = TEMPERATURE_SCALES.find((x) => x === temp.value) ?? 'auto';
+    const picked = TEMPERATURE_SCALES.find((x) => x === temp.value) ?? 'auto';
+    temperatureScale = picked === scaleOf(unitSystem, 'auto') ? 'auto' : picked;
     store.set('temperature', temperatureScale);
-    renderVary();
+    setDisplayUnits({ system: unitSystem, scale: temperatureScale });
+    unitsChanged();
   };
   const lang = $<HTMLSelectElement>('#language');
   lang.innerHTML = '';
@@ -3954,7 +4002,7 @@ function planLabel(steps: readonly ProtocolStep[]): string {
       break;
     }
     // The step's own name, or the operation's — with its target ("охолодити до 22 °C").
-    parts.push(s.label ? lowerFirst(tr(s.label, locale)) : `${tr(OPERATIONS[s.action].label, locale).replace('…', '').toLowerCase()}${s.target !== undefined ? ` ${s.target} °C` : ''}`);
+    parts.push(s.label ? lowerFirst(tr(s.label, locale)) : `${tr(OPERATIONS[s.action].label, locale).replace('…', '').toLowerCase()}${s.target !== undefined ? ` ${temperatureText(s.target, locale)}` : ''}`);
     break;
   }
   return parts.join(tl(locale, 'main-then'));
@@ -5245,6 +5293,7 @@ function renderLibrary(toTop = true) {
 }
 window.addEventListener('hashchange', () => renderLibrary());
 
+watchUnits(() => locale);
 buildHeader();
 buildInfo();
 renderLibrary();

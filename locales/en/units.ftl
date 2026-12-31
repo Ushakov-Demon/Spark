@@ -69,7 +69,8 @@ unit-sym-hp = hp
 
 ## The system of units chosen in the header: what the conditions of an experiment may be put in.
 unit-system-label = Units of measurement
-unit-system-metric = Metric (kg, m, °C)
-unit-system-imperial = Imperial and US (lb, ft, °F)
+unit-system-metric = kg · m · °C
+unit-system-imperial = lb · ft · °F
 unit-temperature-label = Temperature scale
-unit-temperature-auto = As the system ({ $unit })
+unit-sym-in2 = in²
+unit-sym-ft2 = ft²
