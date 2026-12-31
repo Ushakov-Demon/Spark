@@ -38,11 +38,11 @@ describe('display units', () => {
   it('numbers written into texts, in the units chosen', () => {
     expect(inShownUnits('Розчинилося 31,9 г при 20 °C', 'uk')).toBe('Розчинилося 31,9 г при 20 °C');
     setDisplayUnits({ system: 'imperial', scale: 'auto' });
-    expect(inShownUnits('Розчинилося 31,9 г, а 18,1 г лежить на дні: при 20 °C 100 г води', 'uk')).toBe('Розчинилося 1,13 унц., а 0,638 унц. лежить на дні: при 68 °F 3,53 унц. води');
+    expect(inShownUnits('Розчинилося 31,9 г, а 18,1 г лежить на дні: при 20 °C 100 г води', 'uk')).toBe('Розчинилося 1,13 oz, а 0,638 oz лежить на дні: при 68 °F 3,53 oz води');
     expect(inShownUnits('Рівновага — 47,2 °C!', 'uk')).toBe('Рівновага — 117,0 °F!');
     expect(inShownUnits('a 2–3 cm stone, 1,657 g, −18 °C, 100 mL', 'en')).toBe('a 0.79–1.2 in stone, 3.653 lb, 0 °F, 3.38 US fl oz');
     expect(inShownUnits('густина 1 000 кг/м³, швидкість 3 м/с, 5 хв', 'uk')).toBe('густина 1 000 кг/м³, швидкість 3 м/с, 5 хв');
-    expect(inShownUnits('розчиняє ≈ 62 г.', 'uk')).toBe('розчиняє ≈ 2,2 унц.');
+    expect(inShownUnits('розчиняє ≈ 62 г.', 'uk')).toBe('розчиняє ≈ 2,2 oz.');
     const once = inShownUnits('m = 400 г', 'uk');
     expect(inShownUnits(once, 'uk')).toBe(once);
     expect(inSI(() => inShownUnits('400 г', 'uk'))).toBe('400 г');

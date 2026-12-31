@@ -146,7 +146,7 @@ export function inShownUnits(text: string, locale: Locale): string {
     return /^-[0.,]*$/.test(s) ? s.slice(1) : s.replace('-', '−');
   };
   return text.replace(re, (whole, from: string | undefined, dash: string | undefined, value: string, gap: string, symbol: string, next: string) => {
-    // («унц.» before the sentence's full stop: one stop, not two.)
+    // (A symbol ending in a stop before the sentence's own: one stop, not two.)
     const sym = (id: string) => { const x = t(locale, `unit-sym-${id}`); return next && x.endsWith('.') ? x.slice(0, -1) : x; };
     const [family, size] = bySymbol.get(symbol)!;
     if (family === 'temperature') {
