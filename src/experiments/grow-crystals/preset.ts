@@ -11,6 +11,7 @@ export const preset_grow_crystals: Preset = varied(
     title: msg('grow-crystals-title'),
     formulas: ['thermal.crystals-on-cooling'],
     programs: [{ program: 'ua-nus-2023-hryhorovych-chemistry', grade: 9, item: 'Тема 1. Досліджуємо розчинність речовин і розчини', match: 'same', quote: 'Вирощування кристалів.' }],
+    asides: [msg('grow-crystals-aside-naica')],
     expect: 'reached',
   },
   {

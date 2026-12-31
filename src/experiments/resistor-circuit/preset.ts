@@ -52,6 +52,7 @@ export const preset_conductor_resistance: Preset = varied(
     answerOnBoard: ['R:'],
     formulas: ['electrical.ohm-resistance'],
     programs: [{ program: 'ua-nus-2023-kreminskyi', grade: 8, item: 'ЛР № 6', topic: 'Тема 3. Електричні явища. Електричний струм', match: 'same', quote: '№ 6. Вимірювання опору провідника за допомогою амперметра й вольтметра.' }],
+    asides: [msg('resistor-circuit-aside-ohm-copley')],
     expect: 'reached',
   },
   {
@@ -83,6 +84,7 @@ export const preset_consumer_power: Preset = varied(
     answerOnBoard: ['P:'],
     formulas: ['electrical.power', 'electrical.ohm-resistance'],
     programs: [{ program: 'ua-nus-2023-kreminskyi', grade: 8, item: 'ЛР № 9', topic: 'Тема 3. Електричні явища. Електричний струм', match: 'same', quote: '№ 9. Вимірювання потужності споживача електроенергії.' }],
+    asides: [msg('resistor-circuit-aside-watt')],
     expect: 'reached',
   },
   {

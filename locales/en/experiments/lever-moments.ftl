@@ -7,3 +7,4 @@ lever-moments-choices = When the moments on both sides are equal: F₁·l₁ = F
 lever-moments-choices-2 = When the forces on both sides are the same
 lever-moments-choices-3 = When the arms on both sides are the same
 lever-moments-setup = A lever ruler on an axis in a stand, 100 g weights, a dynamometer
+lever-moments-aside-hiero-ship = Plutarch told how King Hiero of Syracuse challenged Archimedes to move a ship, and Archimedes built a block-and-tackle for it. Under Hiero Syracuse also built the Syracusia — said to be the largest ship of antiquity.

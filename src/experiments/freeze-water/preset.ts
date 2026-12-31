@@ -14,6 +14,7 @@ export const preset_freeze_water: Preset = {
   formulas: ['thermal.latent-heat', 'thermal.heat-for-temperature-change'],
   quoteHas: 'плавлен',
   programs: [{ program: 'oxfordaqa-igcse-sciences', item: 'Physics RP 3', match: 'related', quote: 'Cooling curves (P). Investigating the cooling curve of stearic acid.' }],
+  asides: [msg('freeze-water-aside-mpemba')],
   expect: 'reached',
 };
 

@@ -19,6 +19,7 @@ export const preset_weigh_the_water: Preset = {
   choices: [ch('heavier', msg('weigh-the-water-choices')), ch('lighter', msg('weigh-the-water-choices-2')), ch('same', msg('weigh-the-water-choices-3'))],
   formulas: ['thermal.latent-heat'],
   quoteHas: 'плавлен',
+  asides: [msg('weigh-the-water-aside-grave')],
   expect: 'reached',
 };
 

@@ -12,6 +12,7 @@ export const preset_joule_heating: Preset = {
   params: { ...room, ...beaker, action: 'pass-current', substance: 'sea-water', startTemp: 20, supply: supply(1), duration: 10 },
   choices: [ch('few', msg('joule-heating-choices')), ch('tens', msg('joule-heating-choices-2')), ch('boils', msg('joule-heating-choices-3'))],
   formulas: ['electrical.joule-power', 'electrical.cell-current'],
+  asides: [msg('joule-heating-aside-joule-water')],
   expect: 'reached',
 };
 

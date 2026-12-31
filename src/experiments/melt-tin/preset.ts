@@ -14,6 +14,7 @@ export const preset_melt_tin: Preset = {
   formulas: ['thermal.latent-heat', 'thermal.heat-for-temperature-change'],
   programs: [{ program: 'ua-nus-2023-hryhorovych-chemistry', grade: 7, item: 'Тема 3. Досліджуємо речовини та суміші', match: 'related', quote: 'Визначення фізичних властивостей речовин (пластичність, крихкість / твердість, електропровідність, колір, температура кипіння / плавлення).' }],
   quoteHas: 'плавлен',
+  asides: [msg('melt-tin-aside-tin-pest')],
   expect: 'reached',
 };
 

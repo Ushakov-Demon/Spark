@@ -25,6 +25,7 @@ export const preset_electromagnet: Preset = varied(
     answerOnBoard: ['mB:'],
     formulas: ['electrical.compass-field'],
     programs: [{ program: 'ua-nus-2023-kreminskyi', grade: 9, item: 'ЛР № 4', topic: 'Тема 2. Магнітні та електромагнітні явища', match: 'same', quote: '№ 4. Виготовлення електромагніта та вивчення його магнітного поля.' }],
+    asides: [msg('electromagnet-aside-sturgeon')],
     expect: 'reached',
   },
   {

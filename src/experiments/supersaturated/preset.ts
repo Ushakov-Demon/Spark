@@ -25,6 +25,7 @@ export const preset_supersaturated: Preset = {
   ],
   formulas: ['thermal.heat-of-solution', 'thermal.crystals-on-cooling'],
   programs: [{ program: 'ua-nus-2023-hryhorovych-chemistry', grade: 9, item: 'Тема 1. Досліджуємо розчинність речовин і розчини', match: 'same', quote: 'Виготовлення та дослідження пересичених розчинів.' }],
+  asides: [msg('supersaturated-aside-hand-warmer')],
   expect: 'reached',
 };
 

@@ -18,6 +18,7 @@ export const preset_electromagnetic_induction: Preset = varied(
     answerOnBoard: ['iE:'],
     formulas: ['electrical.induced-emf'],
     programs: [{ program: 'ua-nus-2023-kreminskyi', grade: 9, item: 'ЛР № 5', topic: 'Тема 2. Магнітні та електромагнітні явища', match: 'same', quote: '№ 5. Дослідження явища електромагнітної індукції.' }],
+    asides: [msg('electromagnetic-induction-aside-faraday-ring')],
     expect: 'reached',
   },
   {

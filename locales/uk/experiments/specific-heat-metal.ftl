@@ -8,3 +8,4 @@ specific-heat-metal-build-question-2 = Циліндр із { $value } масою
 specific-heat-metal-build-choices-4 = Так, ≈ { $c } Дж/(кг·°C)
 specific-heat-metal-build-choices-5 = Менша за табличну
 specific-heat-metal-build-choices-6 = Більша за табличну
+specific-heat-metal-aside-guinea-pig = У 1780 році Антуан Лавуазьє розтоплював сніг теплом, яке виділяла під час дихання морська свинка. Так він виміряв теплоту дихання.

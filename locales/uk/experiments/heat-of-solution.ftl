@@ -7,3 +7,4 @@ heat-of-solution-plan-label-2 = Взяти другий стакан зі 100 м
 heat-of-solution-choices = Обидва охолонуть
 heat-of-solution-choices-2 = Перший охолоне, другий нагріється
 heat-of-solution-choices-3 = Обидва нагріються
+heat-of-solution-aside-fahrenheit-zero = Нуль шкали Фаренгейта (1724) — це температура замерзання розсолу з льоду, води та амонію хлориду (нашатиря). Такий розсіл замерзає набагато нижче за чисту воду.

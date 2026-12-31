@@ -8,3 +8,4 @@ salt-in-pot-plan-label-2 = Into a muffle furnace at 900 °C
 salt-in-pot-choices = It melts if you wait
 salt-in-pot-choices-2 = It will not melt: it cannot get that hot
 salt-in-pot-choices-3 = The pot burns through first
+salt-in-pot-aside-raoult = In 1887 the French chemist François-Marie Raoult stated his law: a dissolved substance lowers the vapour pressure of the solvent, the more so the larger its share among the particles. That is why salty water boils a little above 100 °C.

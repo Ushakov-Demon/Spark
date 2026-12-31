@@ -14,6 +14,7 @@ export const preset_specific_heat_water: Preset = varied(
     choices: [ch('table', msg('specific-heat-water-choices')), ch('more', msg('specific-heat-water-choices-2')), ch('less', msg('specific-heat-water-choices-3'))],
     formulas: ['thermal.heat-for-temperature-change', 'thermal.energy-from-power'],
     programs: [{ program: 'ua-nus-2023-kreminskyi', grade: 8, item: 'ЛР № 4', topic: 'Тема 2. Внутрішня енергія. Теплові явища', match: 'related', quote: '№ 4. Визначення питомої теплоємності речовини.' }],
+    asides: [msg('specific-heat-water-aside-joule-waterfall')],
     expect: 'reached',
   },
   {

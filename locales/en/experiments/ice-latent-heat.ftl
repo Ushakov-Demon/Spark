@@ -8,3 +8,4 @@ ice-latent-heat-plan-label-2 = Wait for the ice to melt
 ice-latent-heat-choices = Yes, ≈ 334 kJ/kg
 ice-latent-heat-choices-2 = Less than in the table
 ice-latent-heat-choices-3 = More than in the table
+ice-latent-heat-aside-ice-king = Frederic Tudor of Boston was known as the «Ice King». On 10 February 1806 his brig Favorite sailed with ice for Martinique. On 12 May 1833 the brig Tuscany carried ice from Boston all the way to Calcutta, and part of the cargo arrived: ice melts slowly, because melting takes a lot of heat.

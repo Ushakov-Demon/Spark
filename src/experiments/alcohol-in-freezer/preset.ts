@@ -14,6 +14,7 @@ export const preset_alcohol_in_freezer: Preset = {
   choices: [ch('yes', msg('alcohol-in-freezer-choices')), ch('no', msg('alcohol-in-freezer-choices-2'))],
   formulas: ['thermal.latent-heat'],
   quoteHas: 'плавлен',
+  asides: [msg('alcohol-in-freezer-aside-fahrenheit-spirit')],
   expect: 'impossible',
 };
 

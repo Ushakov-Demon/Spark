@@ -18,6 +18,7 @@ export const preset_grand_chain: Preset = {
   ],
   choices: [ch('more', msg('grand-chain-choices')), ch('less', msg('grand-chain-choices-2')), ch('same', msg('grand-chain-choices-3'))],
   formulas: ['electrical.cell-current', 'thermal.heat-for-temperature-change'],
+  asides: [msg('grand-chain-aside-joule-equivalent')],
   expect: 'reached',
 };
 

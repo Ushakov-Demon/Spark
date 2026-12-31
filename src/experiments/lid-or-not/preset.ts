@@ -18,6 +18,7 @@ export const preset_lid_or_not: Preset = {
   choices: [ch('lid', msg('lid-or-not-choices')), ch('no-lid', msg('lid-or-not-choices-2')), ch('equal', msg('preset-choice-equal'))],
   formulas: ['thermal.heat-for-temperature-change', 'thermal.latent-heat'],
   quoteHas: 'пароутвор',
+  asides: [msg('lid-or-not-aside-papin')],
   expect: 'reached',
 };
 

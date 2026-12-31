@@ -23,6 +23,7 @@ export const preset_mass_fraction: Preset = {
   answerOnBoard: ['fraction:'],
   formulas: ['thermal.mass-fraction'],
   programs: [{ program: 'ua-nus-2023-hryhorovych-chemistry', grade: 9, item: 'Тема 1. Досліджуємо розчинність речовин і розчини', match: 'same', quote: 'Виготовлення розчинів із заданою масовою часткою розчиненої речовини.' }],
+  asides: [msg('mass-fraction-aside-saline')],
   expect: 'reached',
 };
 

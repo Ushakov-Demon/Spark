@@ -382,8 +382,8 @@ describe('ready-made experiments with values to change', () => {
     expect(answer.text.uk).toContain('На клиностаті за ті самі дві години — 0°');
   });
 
-  it('every grade 7 experiment has its LZ', () => {
-    expect(PRESETS.filter((p) => p.grade === 7 && !p.asides?.length).map((p) => p.id)).toEqual([]);
+  it('every experiment, of every grade, has its LZ (only the sandbox goes without)', () => {
+    expect(PRESETS.filter((p) => !p.asides?.length).map((p) => p.id)).toEqual([]);
   });
 
   it('every story told after «Чому так?» is written in both languages', () => {

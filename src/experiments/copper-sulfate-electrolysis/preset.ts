@@ -14,6 +14,7 @@ export const preset_copper_sulfate_electrolysis: Preset = {
   choices: [ch('copper', msg('copper-sulfate-electrolysis-choices')), ch('hydrogen', msg('copper-sulfate-electrolysis-choices-2')), ch('chlorine', msg('copper-sulfate-electrolysis-choices-3'))],
   formulas: ['electrical.faraday-moles'],
   programs: [{ program: 'ua-nus-2023-kreminskyi', grade: 9, item: 'ЛР № 3', topic: 'Тема 1. Електричний струм у різних середовищах', match: 'related', quote: '№ 3. Визначення електрохімічного еквівалента речовини.' }, { program: 'ua-nus-2023-hryhorovych-chemistry', grade: 9, item: 'Тема 2. Досліджуємо хімічні реакції в розчинах', match: 'same', quote: 'Дослідження електропровідності розчинів електролітів і неелектролітів.' }, { program: 'oxfordaqa-igcse-sciences', item: 'Chemistry RP 1', match: 'same', quote: 'Electrolysis (C). Investigating the products formed at the anode and cathode in the electrolysis of copper sulfate solution.' }],
+  asides: [msg('copper-sulfate-electrolysis-aside-electroplating')],
   expect: 'reached',
 };
 

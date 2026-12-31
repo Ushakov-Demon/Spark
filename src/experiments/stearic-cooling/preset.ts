@@ -15,6 +15,7 @@ export const preset_stearic_cooling: Preset = {
   formulas: ['thermal.latent-heat'],
   quoteHas: 'плавлен',
   programs: [{ program: 'oxfordaqa-igcse-sciences', item: 'Physics RP 3', match: 'same', quote: 'Cooling curves (P). Investigating the cooling curve of stearic acid.' }],
+  asides: [msg('stearic-cooling-aside-chevreul')],
   expect: 'reached',
 };
 

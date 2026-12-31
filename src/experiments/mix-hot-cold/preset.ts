@@ -12,6 +12,7 @@ export const preset_mix_hot_cold: Preset = varied(
     formulas: ['thermal.equilibrium-temperature'],
     quoteHas: 'змішування',
     programs: [{ program: 'ua-nus-2023-holovko', grade: 8, topic: 'Тема 1. Теплові явища', match: 'same', quote: 'теплового балансу за умов змішування води різної температури' }, { program: 'ua-nus-2023-kreminskyi', grade: 8, item: 'ЛР № 3', topic: 'Тема 2. Внутрішня енергія. Теплові явища', match: 'same', quote: '№ 3. Вивчення теплового балансу за умов змішування води різної температури.' }],
+    asides: [msg('mix-hot-cold-aside-dewar-flask')],
     expect: 'reached',
   },
   {

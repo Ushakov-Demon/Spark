@@ -8,3 +8,4 @@ specific-heat-metal-build-question-2 = A cylinder of { $value } of { $mass } g w
 specific-heat-metal-build-choices-4 = Yes, ≈ { $c } J/(kg·°C)
 specific-heat-metal-build-choices-5 = Less than in the table
 specific-heat-metal-build-choices-6 = More than in the table
+specific-heat-metal-aside-guinea-pig = In 1780 Antoine Lavoisier melted snow with the heat given off by a guinea pig’s breathing. So he measured the heat of breathing.

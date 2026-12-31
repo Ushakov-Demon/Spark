@@ -17,6 +17,7 @@ export const preset_which_metal: Preset = {
   formulas: ['thermal.heat-for-temperature-change', 'thermal.equilibrium-temperature'],
   quoteHas: 'баланс',
   programs: [{ program: 'ua-nus-2023-kreminskyi', grade: 8, item: 'ЛР № 4', topic: 'Тема 2. Внутрішня енергія. Теплові явища', match: 'related', quote: '№ 4. Визначення питомої теплоємності речовини.' }],
+  asides: [msg('which-metal-aside-dulong-petit')],
   expect: 'reached',
 };
 

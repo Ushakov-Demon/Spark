@@ -20,3 +20,5 @@ two-resistors-source-options-5 = 1.5 V
 two-resistors-source-options-6 = 2.5 V
 two-resistors-setup = A source, a key, two resistors (2 and 4 Ω), an ammeter, a voltmeter, connecting wires
 two-resistors-parallel-question = We connect the same resistors (2 and 4 Ω) in parallel — each on its own branch — to a { $source } V source. We measure the current in the branch of the first resistor, of the second and before the fork, and the voltage each time. How do the branch currents relate to the total current?
+two-resistors-aside-christmas-tree = The first known electrically lit Christmas tree was switched on in December 1882 in New York by Edward Johnson, an associate of Edison: 80 red, white and blue bulbs the size of walnuts, wired by hand.
+two-resistors-aside-pearl-street = On 4 September 1882 Edison’s Pearl Street Station started in New York: 400 lamps for 82 customers, 110 V direct current. Two years later there were 10,164 lamps for 508 customers.

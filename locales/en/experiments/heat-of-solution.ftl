@@ -7,3 +7,4 @@ heat-of-solution-plan-label-2 = Take a second beaker with 100 mL of water
 heat-of-solution-choices = Both will cool down
 heat-of-solution-choices-2 = The first cools, the second warms up
 heat-of-solution-choices-3 = Both will warm up
+heat-of-solution-aside-fahrenheit-zero = Zero on Fahrenheit’s scale (1724) was the freezing temperature of a brine of ice, water and ammonium chloride (sal ammoniac). Such a brine freezes far below pure water.

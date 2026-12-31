@@ -19,6 +19,7 @@ export const preset_electrochemical_equivalent: Preset = varied(
       { program: 'ua-nus-2023-kreminskyi', grade: 9, item: 'ЛР № 3', topic: 'Тема 1. Електричний струм у різних середовищах', match: 'same', quote: '№ 3. Визначення електрохімічного еквівалента речовини.' },
       { program: 'ua-nus-2023-holovko', grade: 8, topic: 'Тема 2. Електричні явища', match: 'related', quote: 'електричного струму в розчинах електролітів та газах' },
     ],
+    asides: [msg('electrochemical-equivalent-aside-ion')],
     expect: 'reached',
   },
   {

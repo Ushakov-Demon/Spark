@@ -17,3 +17,5 @@ resistor-circuit-consumer-power-choices-2 = Twice
 resistor-circuit-consumer-power-choices-3 = It stays the same
 resistor-circuit-build-question-2 = The circuit has a source, a key, a resistor (the consumer), an ammeter and a voltmeter. We set the source to { $volts }, write down the instruments each time and find the power P = U · I. How many times does the power grow if the voltage across the resistor is doubled?
 resistor-circuit-setup = A source, a key, a resistor, an ammeter, a voltmeter, connecting wires
+resistor-circuit-aside-ohm-copley = The current in Ohm’s experiments came from a thermocouple — two different metals joined together. Recognition came late: Ohm received the Royal Society’s Copley Medal only in 1841.
+resistor-circuit-aside-watt = The unit of power is named after the Scottish inventor James Watt. William Siemens proposed the name in August 1882 in an address to the British Association, and the watt entered the International System of Units in 1960.

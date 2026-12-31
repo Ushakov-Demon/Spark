@@ -6,3 +6,4 @@ which-metal-question = We drop 100 g of aluminium from boiling water into water.
 which-metal-choices = Aluminium warms it more
 which-metal-choices-2 = Copper warms it more
 which-metal-choices-3 = The same — the mass is the same
+which-metal-aside-dulong-petit = In 1819 Pierre Dulong and Alexis Petit noticed that a metal’s specific heat times its atomic weight is almost the same for many solid elements — about 25 J per mole and kelvin. Lighter atoms, larger specific heat: aluminium holds more heat per kilogram than copper.

@@ -6,3 +6,4 @@ grow-crystals-build-question = We put { $salt } g of copper sulfate into 100 mL 
 grow-crystals-build-choices = None — it stays dissolved
 grow-crystals-build-choices-2 = Part of it
 grow-crystals-build-choices-3 = All of it — { $salt } g
+grow-crystals-aside-naica = In April 2000 miners at Naica, Mexico, cutting a new tunnel, broke into a cave of giant gypsum crystals. The largest is 11.4 m long and weighs about 12 t. They grew in a hot saturated solution: the air there reaches 58 °C at 90–99 % humidity.

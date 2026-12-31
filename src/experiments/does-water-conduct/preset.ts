@@ -18,6 +18,7 @@ export const preset_does_water_conduct: Preset = {
   choices: [ch('well', msg('does-water-conduct-choices')), ch('barely', msg('does-water-conduct-choices-2')), ch('never', msg('does-water-conduct-choices-3'))],
   formulas: ['electrical.cell-resistance', 'electrical.cell-current'],
   programs: [{ program: 'ua-nus-2023-hryhorovych-chemistry', grade: 9, item: 'Тема 2. Досліджуємо хімічні реакції в розчинах', match: 'same', quote: 'Дослідження електропровідності розчинів електролітів і неелектролітів.' }],
+  asides: [msg('does-water-conduct-aside-arrhenius')],
   expect: 'reached',
 };
 

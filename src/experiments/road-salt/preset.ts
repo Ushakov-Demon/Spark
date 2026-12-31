@@ -15,6 +15,7 @@ export const preset_road_salt: Preset = {
   formulas: ['thermal.latent-heat'],
   programs: [{ program: 'ua-nus-2023-hryhorovych-chemistry', grade: 9, item: 'Тема 2. Досліджуємо хімічні реакції в розчинах', match: 'same', quote: 'Дослідження зміни температури кипіння (плавлення / замерзання) розчинів порівняно з розчинником залежно від умісту в розчині неелектролітів / електролітів різного типу.' }],
   quoteHas: 'плавлен',
+  asides: [msg('road-salt-aside-new-hampshire')],
   expect: 'impossible',
 };
 

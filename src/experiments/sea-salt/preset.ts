@@ -18,6 +18,7 @@ export const preset_sea_salt: Preset = {
   formulas: ['thermal.latent-heat'],
   programs: [{ program: 'ua-nus-2023-hryhorovych-chemistry', grade: 7, item: 'Тема 3. Досліджуємо речовини та суміші', match: 'same', quote: 'Способи й особливості виділення солі й цукру з їх розчинів.' }],
   quoteHas: 'пароутвор',
+  asides: [msg('sea-salt-aside-salt-march')],
   expect: 'reached',
 };
 

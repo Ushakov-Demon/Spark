@@ -18,6 +18,7 @@ export const preset_series_circuit: Preset = varied(
     answerOnBoard: ['sum:'],
     formulas: ['electrical.series-voltage', 'electrical.ohm-resistance'],
     programs: [{ program: 'ua-nus-2023-kreminskyi', grade: 8, item: 'ЛР № 7', topic: 'Тема 3. Електричні явища. Електричний струм', match: 'same', quote: '№ 7. Дослідження електричного кола з послідовним з’єднанням провідників.' }],
+    asides: [msg('two-resistors-aside-christmas-tree')],
     expect: 'reached',
   },
   {
@@ -48,6 +49,7 @@ export const preset_parallel_circuit: Preset = varied(
     answerOnBoard: ['sum:'],
     formulas: ['electrical.parallel-current', 'electrical.ohm-resistance'],
     programs: [{ program: 'ua-nus-2023-kreminskyi', grade: 8, item: 'ЛР № 8', topic: 'Тема 3. Електричні явища. Електричний струм', match: 'same', quote: '№ 8. Дослідження електричного кола з паралельним з’єднанням провідників.' }],
+    asides: [msg('two-resistors-aside-pearl-street')],
     expect: 'reached',
   },
   {

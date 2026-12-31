@@ -15,6 +15,7 @@ export const preset_specific_heat_metal: Preset = varied(
     formulas: ['thermal.heat-for-temperature-change', 'thermal.specific-heat-by-balance'],
     quoteHas: 'баланс',
     programs: [{ program: 'ua-nus-2023-holovko', grade: 8, topic: 'Тема 1. Теплові явища', match: 'same', quote: 'визначення: питомої теплоємності твердого тіла' }, { program: 'ua-nus-2023-kreminskyi', grade: 8, item: 'ЛР № 4', topic: 'Тема 2. Внутрішня енергія. Теплові явища', match: 'same', quote: '№ 4. Визначення питомої теплоємності речовини.' }],
+    asides: [msg('specific-heat-metal-aside-guinea-pig')],
     expect: 'reached',
   },
   {

@@ -26,6 +26,7 @@ export const preset_resistance_temperature: Preset = {
   board: 'measurements',
   formulas: ['electrical.resistance-temperature', 'electrical.temperature-coefficient'],
   programs: [{ program: 'ua-nus-2023-kreminskyi', grade: 9, item: 'ЛР № 1', topic: 'Тема 1. Електричний струм у різних середовищах', match: 'same', quote: '№ 1. Дослідження залежності електричного опору провідника від температури.' }],
+  asides: [msg('resistance-temperature-aside-siemens')],
   expect: 'reached',
 };
 

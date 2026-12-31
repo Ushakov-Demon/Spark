@@ -15,6 +15,7 @@ export const preset_alcohol_vs_water: Preset = {
   formulas: ['thermal.heat-for-temperature-change'],
   programs: [{ program: 'ua-nus-2023-hryhorovych-chemistry', grade: 7, item: 'Тема 3. Досліджуємо речовини та суміші', match: 'related', quote: 'Визначення фізичних властивостей речовин (пластичність, крихкість / твердість, електропровідність, колір, температура кипіння / плавлення).' }],
   predict: true,
+  asides: [msg('alcohol-vs-water-aside-aqua-ardens')],
   expect: 'reached',
 };
 

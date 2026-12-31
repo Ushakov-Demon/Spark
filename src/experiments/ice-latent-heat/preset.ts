@@ -19,6 +19,7 @@ export const preset_ice_latent_heat: Preset = {
   formulas: ['thermal.latent-heat', 'thermal.heat-for-temperature-change'],
   quoteHas: 'плавлен',
   programs: [{ program: 'ua-nus-2023-holovko', grade: 8, topic: 'Тема 1. Теплові явища', match: 'related', quote: 'зміни агрегатних станів внаслідок поглинання / виділення тепла' }, { program: 'ua-nus-2023-kreminskyi', grade: 8, item: 'ЛР № 5', topic: 'Тема 2. Внутрішня енергія. Теплові явища', match: 'same', quote: '№ 5. Вимірювання питомої теплоти плавлення льоду.' }],
+  asides: [msg('ice-latent-heat-aside-ice-king')],
   expect: 'reached',
 };
 

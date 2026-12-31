@@ -19,6 +19,7 @@ export const preset_diode_black_box: Preset = {
   answerOnBoard: ['boxR:'],
   formulas: ['electrical.ohm-resistance'],
   programs: [{ program: 'ua-nus-2023-kreminskyi', grade: 9, item: 'ЛР № 2', topic: 'Тема 1. Електричний струм у різних середовищах', match: 'same', quote: '№ 2. Дослідження електричного опору кола з напівпровідниковим діодом (дослідження «чорної скриньки»).' }],
+  asides: [msg('diode-black-box-aside-braun-fleming')],
   expect: 'reached',
 };
 

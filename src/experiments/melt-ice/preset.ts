@@ -13,6 +13,7 @@ export const preset_melt_ice: Preset = varied(
     formulas: ['thermal.latent-heat'],
     quoteHas: 'плавлен',
     programs: [{ program: 'ua-nus-2023-kreminskyi', grade: 8, item: 'ЛР № 5', topic: 'Тема 2. Внутрішня енергія. Теплові явища', match: 'related', quote: '№ 5. Вимірювання питомої теплоти плавлення льоду.' }],
+    asides: [msg('melt-ice-aside-ice-calorimeter')],
     expect: 'reached',
   },
   {

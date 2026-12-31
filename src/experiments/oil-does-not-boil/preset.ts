@@ -13,6 +13,7 @@ export const preset_oil_does_not_boil: Preset = {
   params: { ...room, vessel: 'pot', size: 1, material: 'steel', liters: 0.3, action: 'boil', substance: 'sunflower-oil', startTemp: 20, heater: hotplate },
   choices: [ch('boils', msg('oil-does-not-boil-choices')), ch('smokes', msg('oil-does-not-boil-choices-2'))],
   formulas: ['thermal.heat-for-temperature-change'],
+  asides: [msg('oil-does-not-boil-aside-franklin')],
   expect: 'decomposes',
 };
 

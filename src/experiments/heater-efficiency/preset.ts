@@ -15,6 +15,7 @@ export const preset_heater_efficiency: Preset = varied(
     choicesAt: 'end',
     formulas: ['thermal.heat-for-temperature-change', 'thermal.energy-from-power'],
     programs: [{ program: 'ua-nus-2023-kreminskyi', grade: 8, item: 'ЛР № 10', topic: 'Тема 3. Електричні явища', match: 'same', quote: '№ 10. Визначення ККД електричного нагрівника.' }, { program: 'ua-nus-2023-holovko', grade: 8, topic: 'Тема 1. Теплові явища', match: 'same', quote: 'визначення: питомої теплоємності твердого тіла; ККД нагрівника' }],
+    asides: [msg('heater-efficiency-aside-rumford')],
     expect: 'reached',
   },
   {
