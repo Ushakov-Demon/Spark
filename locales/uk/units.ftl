@@ -74,3 +74,5 @@ unit-system-imperial = lb · ft · °F
 unit-temperature-label = Шкала температури
 unit-sym-in2 = in²
 unit-sym-ft2 = ft²
+unit-sym-J-per-kg = Дж/кг
+unit-sym-J-per-kg-degC = Дж/(кг·°C)

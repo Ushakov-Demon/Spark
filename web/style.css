@@ -772,6 +772,9 @@ body.console-open .console-fab { bottom: calc(var(--console-h, 260px) + 10px); }
 .bl-title { opacity: 0.85; font-size: 0.8em; }
 .bl-formula { font-size: 1.25em; letter-spacing: 0.02em; }
 .bl-numbers { overflow-wrap: anywhere; }
+/* Where the numbers come from: small, under them. */
+.bl-where { font-size: 0.62em; opacity: 0.78; line-height: 1.25; margin-top: 2px; overflow-wrap: anywhere; }
+.bl-where:empty { display: none; }
 .chalk-in { animation: chalk 1.1s steps(18, end) both; }
 @keyframes chalk { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 .bl-value { display: inline-block; }

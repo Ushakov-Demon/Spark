@@ -2249,7 +2249,8 @@ function boardNow(): ReturnType<typeof boardLines> {
   const given: ReturnType<typeof boardLines> = (preset?.given ?? []).map((g) => ({ id: g.id, title: tr(g.title, locale), formula: tr(g.formula, locale) }));
   const lines = [...given, ...pastBoard(), ...stepBoard(stepP, [...r.samples, r.final], r.log, finished).map((l) => stepLine(l, stepP, history.length))].map((l) => {
     if (!hidden || !l.numbers || !hidden.some((h) => l.id.split(':').slice(1).join(':').startsWith(h))) return l;
-    const { numbers: _, ...rest } = l;
+    // (Where the numbers come from goes with them: it may name the answer too.)
+    const { numbers: _, where: _w, ...rest } = l;
     return rest;
   });
   // While an instrument is still moving, what it will show is not on the board yet.
@@ -3963,7 +3964,7 @@ function explain() {
         level,
         locale,
         country: 'UA',
-        measured: boardNow().map((l) => `${l.title}: ${l.formula}${l.numbers ? ` ${l.numbers}` : ''}`),
+        measured: boardNow().map((l) => `${l.title}: ${l.formula}${l.numbers ? ` ${l.numbers}` : ''}${l.where ? ` (${l.where})` : ''}`),
         formulas,
         laws: LAB_KNOWLEDGE.laws,
       }),

@@ -74,3 +74,5 @@ unit-system-imperial = lb · ft · °F
 unit-temperature-label = Temperature scale
 unit-sym-in2 = in²
 unit-sym-ft2 = ft²
+unit-sym-J-per-kg = J/kg
+unit-sym-J-per-kg-degC = J/(kg·°C)

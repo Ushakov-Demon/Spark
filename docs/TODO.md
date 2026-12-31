@@ -86,6 +86,7 @@
     - [ ] В посуде ещё: `joule-heating`, `does-water-conduct`, `electrolysis`, `copper-sulfate-electrolysis`, `resistance-temperature`, `grand-chain`, `archimedes-salt`, `floating-conditions`.
     - [ ] Без условий оставлены: `mass-fraction` (варианты 5 / 10 / 11 / 50 % построены на ошибке «5 г на 45 г воды»), `alcohol-in-freezer` (менять нечего: морозилка −24…−16 °C, спирт не замерзает при любом объёме).
     - [ ] Нагревателя сильнее 3,7 кВт в каталоге нет: 100 л воды на бытовой плите не закипают. Нужен ли промышленный котёл — решить.
+    - [ ] Строка «де» на доске (`where`) пока только у общей доски посуды (`lab-board.ts`); добавить её и единицы в числах доскам опытов стенда (`words.ts` → `board`).
     - [ ] Узкие пределы «по прибору» (против § 9): `mix-hot-cold`, `specific-heat-metal`, `lever-balance`.
     - [ ] На стенде: `relative-motion`, `wind-speed`, `snail-speed`, `windlass`, `coin-inertia`, `carts-mass`, `weight-in-lift`, `friction-*`, `drag-form`, `liquid-tower`, `roots-gravity`, `scales-diy`, `dyno-diy`, `rubber-motor`, `block-pressure`, `communicating-vessels`, `fountain-model`, `hydraulic-press`, `cartesian-diver`, `rolling-energy`, `ball-bounce`, `lever-moments`, `gear-train`.
 - [ ] Программы: дословные цитаты там, где опыт подходит (у `lid-or-not`, `joule-heating` своих нет — только через формулы).

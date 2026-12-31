@@ -55,3 +55,23 @@ lab-board-melting = melting{ $grams ->
         [none] {""}
        *[other] : { $grams } g melted
     }
+
+## Where the numbers on the board come from. $what — the substance: «spirit».
+lab-board-where-heat = c — specific heat of { $what } (from the table); m — { $mass }; Δt — from { $from } to { $to } °C
+lab-board-where-mass = mass of { $what }
+lab-board-where-mass-volume = mass of { $what }: ρ·V = { $rho } kg/m³ · { $volume } m³
+lab-board-where-melt = λ — specific latent heat of fusion of { $what } (from the table); m — how much { $freeze ->
+        [yes] { $melt ->
+            [yes] set
+           *[no] froze
+        }
+       *[no] { $melt ->
+            [yes] melted
+           *[no] thawed
+        }
+    }
+lab-board-where-boil = L — specific latent heat of vaporisation of { $what } (from the table); m — mass of the steam that boiled off
+lab-board-where-heater = P — power of the heater; t — how many seconds it heated
+lab-board-where-efficiency = Q — heat the substance in the vessel got; E — how much the heater gave
+lab-board-where-ohm = U — voltage of the supply; R — resistance of the liquid between the electrodes
+lab-board-where-joule = I — current; R — resistance of the liquid; t — how many seconds the current flowed

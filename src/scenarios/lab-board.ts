@@ -35,6 +35,8 @@ export interface BoardLine {
   readonly formula: string;
   /** The formula with the numbers put in, and the result — written once the phase is over (the formula has done its work). */
   readonly numbers?: string;
+  /** Where the numbers come from, written under them with them: «c — питома теплоємність спирту (з таблиці), m = ρ·V…». */
+  readonly where?: string;
 }
 
 type Phase = 'solid' | 'liquid' | 'mix';
@@ -55,6 +57,7 @@ export function boardLines(p: LabParams, states: readonly SystemState[], locale:
   const n = (x: number, d = 3) => sig(x, d, locale).replace('-', '−');
   // Δt to a tenth of a degree (as a thermometer reads): rounded to whole degrees the product would not match (864 · 0,1 · 30 ≠ 2 620).
   const dt = (x: number) => sig(Math.round(Math.abs(x) * 10) / 10, 6, locale);
+  const u = (key: string) => tl(locale, `unit-sym-${key}`);
   const kJ = (j: number) => (Math.abs(j) >= 1e4 ? `${n(j / 1000)} ${tl(locale, 'unit-sym-kJ')}` : `${n(j)} ${tl(locale, 'unit-sym-J')}`);
   const out: BoardLine[] = [];
   if (!states.length) return out;
@@ -67,6 +70,12 @@ export function boardLines(p: LabParams, states: readonly SystemState[], locale:
   // A step in which liquid was poured into the sample (its mass grew) is mixing, not heat flow: left out of Δt.
   // (Evaporation only takes mass away; a block put in is a body of its own.)
   const jumpless = (j: number) => (bodyMass(bodies[j]!) > bodyMass(bodies[j - 1]!) + 1e-7 ? 0 : C(bodies[j]!.state.temperature) - C(bodies[j - 1]!.state.temperature));
+  // The mass of the liquid as poured: from its volume and density (m = ρ·V), when nothing has gone or come yet.
+  const rho = sub.liquid?.density.value;
+  const massWhere = (from: number, ph: Phase, m: number, what: string) =>
+    from === 0 && ph === 'liquid' && rho && Math.abs(m - (rho * p.liters) / 1000) < 0.01 * m
+      ? tl(locale, 'lab-board-where-mass-volume', { what, rho: n(rho), volume: n(p.liters / 1000) })
+      : tl(locale, 'lab-board-where-mass', { what });
   let start = 0;
   let k = 0;
   for (let i = 1; i <= bodies.length; i++) {
@@ -88,7 +97,12 @@ export function boardLines(p: LabParams, states: readonly SystemState[], locale:
           id,
           title: tl(locale, dm > 0 ? 'lab-board-freezing' : 'lab-board-melting', { grams: over ? n(m * 1000) : 'none', melt: sub.melt ? 'yes' : 'no' }),
           formula: 'Q = λ·m',
-          ...(over ? { numbers: `${n(lambda)} · ${n(m)} ≈ ${kJ(apply('thermal.latent-heat', kilograms(m), lambda))}` } : {}),
+          ...(over
+            ? {
+                numbers: `${n(lambda)} ${u('J-per-kg')} · ${n(m)} ${u('kg')} ≈ ${kJ(apply('thermal.latent-heat', kilograms(m), lambda))}`,
+                where: tl(locale, 'lab-board-where-melt', { what: iceName, freeze: dm > 0 ? 'yes' : 'no', melt: sub.melt ? 'yes' : 'no' }),
+              }
+            : {}),
         });
       }
     } else {
@@ -98,7 +112,8 @@ export function boardLines(p: LabParams, states: readonly SystemState[], locale:
       // Heat flow only: a jump at the moment something was poured in (mixing) is not warming.
       let dT = 0;
       for (let j = Math.max(1, start); j < i; j++) dT += jumpless(j);
-      const m = bodyMass(b);
+      // What was warmed: the mass as the phase began (by its end some of it may have gone to the air as vapour).
+      const m = bodyMass(a);
       if (c && Math.abs(dT) >= 0.05) {
         // A solution by its own name ("розчину мідного купоросу"), not the water it was made from.
         const what = ph === 'solid' ? iceName : b.state.mixture?.solutes.length && b.label ? tl(locale, 'lab-board-lines-what', { of: b.label.uk.startsWith('Розчин ') ? b.label.uk.slice(6) : '' }) : name;
@@ -106,7 +121,12 @@ export function boardLines(p: LabParams, states: readonly SystemState[], locale:
           id,
           title: dT > 0 ? (tl(locale, 'lab-board-lines-title', { what })) : tl(locale, 'lab-board-lines-title-2', { what }),
           formula: 'Q = c·m·Δt',
-          ...(over ? { numbers: `${n(c)} · ${n(m)} · ${dt(dT)} ≈ ${kJ(apply('thermal.heat-for-temperature-change', kilograms(m), specificHeat(c), Math.abs(dT)))}` } : {}),
+          ...(over
+            ? {
+                numbers: `${n(c)} ${u('J-per-kg-degC')} · ${n(m)} ${u('kg')} · ${dt(dT)} ${u('degC')} ≈ ${kJ(apply('thermal.heat-for-temperature-change', kilograms(m), specificHeat(c), Math.abs(dT)))}`,
+                where: tl(locale, 'lab-board-where-heat', { what, mass: massWhere(start, ph, m, what), from: n(C(a.state.temperature)), to: n(C(b.state.temperature)) }),
+              }
+            : {}),
         });
       }
     }
@@ -181,7 +201,7 @@ export function boardLines(p: LabParams, states: readonly SystemState[], locale:
   const L = sub.boiling?.latentHeat.value;
   // A tenth of a gram: less is the very first bubbles, not boiling yet worth a line.
   if (L && steam >= 1e-4) {
-    out.push({ id: 'boil', title: tl(locale, 'lab-board-boil-lines-title-2', { steam: finished ? tl(locale, 'lab-board-boil-lines-title', { steam: n(steam * 1000) }) : '' }), formula: 'Q = L·m', ...(finished ? { numbers: `${n(L)} · ${n(steam)} ≈ ${kJ(apply('thermal.latent-heat', kilograms(steam), L))}` } : {}) });
+    out.push({ id: 'boil', title: tl(locale, 'lab-board-boil-lines-title-2', { steam: finished ? tl(locale, 'lab-board-boil-lines-title', { steam: n(steam * 1000) }) : '' }), formula: 'Q = L·m', ...(finished ? { numbers: `${n(L)} ${u('J-per-kg')} · ${n(steam)} ${u('kg')} ≈ ${kJ(apply('thermal.latent-heat', kilograms(steam), L))}`, where: tl(locale, 'lab-board-where-boil', { what: name }) } : {}) });
   }
 
   // A current through the liquid: Ohm's law and the heat it releases (Joule–Lenz).
@@ -191,8 +211,8 @@ export function boardLines(p: LabParams, states: readonly SystemState[], locale:
     const R = sup.state.resistance;
     const t = sup.state.time;
     const amps = I < 0.1 ? `${n(I * 1000, 2)} ${tl(locale, 'unit-sym-mA')}` : `${n(I, 3)} ${tl(locale, 'unit-sym-A')}`;
-    out.push({ id: 'ohm', title: tl(locale, 'lab-board-ohm-lines-title'), formula: 'I = U/R', ...(finished ? { numbers: `${n(apply('electrical.ohm-voltage', I, R), 3)} ${tl(locale, 'unit-sym-V')} / ${n(R, 3)} ${tl(locale, 'unit-sym-ohm')} ≈ ${amps}` } : {}) });
-    if (t > 0) out.push({ id: 'joule', title: tl(locale, 'lab-board-joule-lines-title'), formula: 'Q = I²·R·t', ...(finished ? { numbers: `${n(I, 3)}² · ${n(R, 3)} · ${n(t, 3)} ≈ ${kJ(apply('thermal.energy-from-power', watts(apply('electrical.joule-power', I, R)), seconds(t)))}` } : {}) });
+    out.push({ id: 'ohm', title: tl(locale, 'lab-board-ohm-lines-title'), formula: 'I = U/R', ...(finished ? { numbers: `${n(apply('electrical.ohm-voltage', I, R), 3)} ${tl(locale, 'unit-sym-V')} / ${n(R, 3)} ${tl(locale, 'unit-sym-ohm')} ≈ ${amps}`, where: tl(locale, 'lab-board-where-ohm') } : {}) });
+    if (t > 0) out.push({ id: 'joule', title: tl(locale, 'lab-board-joule-lines-title'), formula: 'Q = I²·R·t', ...(finished ? { where: tl(locale, 'lab-board-where-joule'), numbers: `(${n(I, 3)} ${u('A')})² · ${n(R, 3)} ${u('ohm')} · ${n(t, 3)} ${u('s')} ≈ ${kJ(apply('thermal.energy-from-power', watts(apply('electrical.joule-power', I, R)), seconds(t)))}` } : {}) });
   }
   // The heater: how much it gave (E = P·t) and how much of it the substance got (efficiency) — at the end of the step.
   const first = states[0]!;
@@ -204,13 +224,13 @@ export function boardLines(p: LabParams, states: readonly SystemState[], locale:
     return e0 && (isHeater(e0) || isBurner(e0)) ? sum + (e as typeof e0).state.energyDelivered - e0.state.energyDelivered : sum;
   }, 0);
   if (finished && E > 1 && t > 0) {
-    out.push({ id: 'heater', title: tl(locale, 'lab-board-heater-lines-title'), formula: 'E = P·t', numbers: `${n(apply('mechanics.power', E, t))} · ${n(t)} ≈ ${kJ(E)}` });
+    out.push({ id: 'heater', title: tl(locale, 'lab-board-heater-lines-title'), formula: 'E = P·t', numbers: `${n(apply('mechanics.power', E, t))} ${u('W')} · ${n(t)} ${u('s')} ≈ ${kJ(E)}`, where: tl(locale, 'lab-board-where-heater') });
     // What the substance itself got: the change of the energy stored in the sample and what was added to it.
     const useful = Object.values(last.entities).reduce((sum, e) => {
       const e0 = first.entities[e.id];
       return isThermalBody(e) && e0 && isThermalBody(e0) && (e.id === SAMPLE_ID || e.id.startsWith(`${SAMPLE_ID}+`)) ? sum + bodyEnergy(e) - bodyEnergy(e0) : sum;
     }, 0);
-    if (useful > 0) out.push({ id: 'efficiency', title: tl(locale, 'lab-board-efficiency-lines-title'), formula: 'η = Q/E', numbers: `${kJ(useful)} / ${kJ(E)} ≈ ${Math.round(apply('mechanics.efficiency', useful, E) * 100)} %` });
+    if (useful > 0) out.push({ id: 'efficiency', title: tl(locale, 'lab-board-efficiency-lines-title'), formula: 'η = Q/E', numbers: `${kJ(useful)} / ${kJ(E)} ≈ ${Math.round(apply('mechanics.efficiency', useful, E) * 100)} %`, where: tl(locale, 'lab-board-where-efficiency') });
   }
 
   out.push(...measuredLines(log, locale));

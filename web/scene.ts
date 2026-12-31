@@ -97,7 +97,7 @@ export interface SceneView {
   /** Being set up over the table: what is not on it yet (the device, the vessel with its thermometer). */
   readonly away?: { readonly device?: boolean; readonly vessel?: boolean };
   /** The blackboard on the wall: formulas of the current step with its numbers (latest last). */
-  readonly board?: { readonly empty: string; readonly front: string; readonly back: string; readonly lines: readonly { readonly id: string; readonly title: string; readonly formula: string; readonly numbers?: string }[] };
+  readonly board?: { readonly empty: string; readonly front: string; readonly back: string; readonly lines: readonly { readonly id: string; readonly title: string; readonly formula: string; readonly numbers?: string; readonly where?: string }[] };
   /** The vessel was just weighed: the scales on the table and what their display shows. */
   readonly scale?: { readonly look: 'kitchen-scale' | 'lab-balance'; readonly display: string; /** What is on it: the vessel (by default), or the cathode taken out of the cell. */ readonly load?: 'cathode' };
   /** `act` — an idle scene the Professor plays when nobody does anything ("pace", "glasses"…). */
@@ -766,12 +766,12 @@ export function createScene(): Scene {
         if (!e) {
           e = document.createElement('div');
           e.className = 'board-line chalk-in';
-          e.innerHTML = '<div class="bl-title"></div><div class="bl-formula"></div><div class="bl-numbers"></div>';
+          e.innerHTML = '<div class="bl-title"></div><div class="bl-formula"></div><div class="bl-numbers"></div><div class="bl-where"></div>';
           written.set(l.id, e);
         }
         // The latest at the bottom; move a line only when the order changed (moving restarts its chalk).
         if (boardLines.children[idx] !== e) boardLines.insertBefore(e, boardLines.children[idx] ?? null);
-        const [ti, fo, nu] = Array.from(e.children) as HTMLElement[];
+        const [ti, fo, nu, wh] = Array.from(e.children) as HTMLElement[];
         if (ti!.textContent !== l.title) ti!.textContent = l.title;
         // F_A, A_к, ρ_рідини: the part after «_» is written as a subscript.
         if (fo!.dataset['f'] !== l.formula) {
@@ -812,6 +812,12 @@ export function createScene(): Scene {
             }
           }
           nu!.textContent = num;
+        }
+        // Where those numbers come from: in smaller chalk under them, written with them.
+        const where = (l.numbers && l.where) || '';
+        if (wh!.textContent !== where) {
+          if (where && !wh!.textContent) wh!.classList.add('chalk-in');
+          wh!.textContent = where;
         }
       });
       boardEmpty.textContent = lines.length ? '' : (v.board?.empty ?? '');

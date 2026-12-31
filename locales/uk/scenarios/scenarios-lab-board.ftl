@@ -61,3 +61,23 @@ lab-board-melting = плавлення{ $grams ->
            *[no] розтануло
         } { $grams } г
     }
+
+## Where the numbers on the board come from. $what — the substance (genitive): «спирту».
+lab-board-where-heat = c — питома теплоємність { $what } (з таблиці); m — { $mass }; Δt — від { $from } до { $to } °C
+lab-board-where-mass = маса { $what }
+lab-board-where-mass-volume = маса { $what }: ρ·V = { $rho } кг/м³ · { $volume } м³
+lab-board-where-melt = λ — питома теплота плавлення { $what } (з таблиці); m — скільки { $freeze ->
+        [yes] { $melt ->
+            [yes] затверділо
+           *[no] замерзло
+        }
+       *[no] { $melt ->
+            [yes] розплавилося
+           *[no] розтануло
+        }
+    }
+lab-board-where-boil = L — питома теплота пароутворення { $what } (з таблиці); m — маса пари, що википіла
+lab-board-where-heater = P — потужність нагрівача; t — скільки секунд він грів
+lab-board-where-efficiency = Q — теплота, що дісталася речовині в посудині; E — скільки віддав нагрівач
+lab-board-where-ohm = U — напруга джерела; R — опір рідини між електродами
+lab-board-where-joule = I — струм; R — опір рідини; t — скільки секунд ішов струм
