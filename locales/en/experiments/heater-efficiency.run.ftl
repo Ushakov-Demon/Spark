@@ -1,0 +1,5 @@
+## What the experiment says while it runs: steps, board, answer. These come with the experiment when it is opened; its card is in heater-efficiency.ftl.
+
+heater-efficiency-answer-why = The heater gives its heat to what it touches — the water. But the water, warming up, warms the glass, and the glass and the water’s surface give heat to the air; and the heater itself has to warm up first. The hotter the water against the room, the faster it loses heat — so the efficiency is lower when heating to a higher temperature or for longer. A vessel that conducts heat poorly, a lid and a heater fully under water give a higher efficiency.
+heater-efficiency-answer-say = Efficiency ≈ { $eta }!
+heater-efficiency-answer-text = In { $t } the heater spent E = P·t = { $P } kJ. The water ({ $m } g) warmed by { $dT } °C and got Q = c·m·Δt = { $Q } kJ. The efficiency η = Q / E ≈ { $eta }. The rest went into warming the glass and the heater itself and into the room’s air — see «Where the energy went». The better the heater is immersed and the less heat the vessel gives away, the higher the efficiency.

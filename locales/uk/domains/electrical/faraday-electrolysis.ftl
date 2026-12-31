@@ -21,3 +21,11 @@ formula-electrical-electrochemical-equivalent-t-name = час електролі
 formula-electrical-electrochemical-equivalent-k-name = електрохімічний еквівалент
 formula-electrical-electrochemical-equivalent-explanation-novice = Що довше й сильніше йде струм, то більше міді осідає на електроді. Поділи масу міді на струм і час — вийде, скільки міді приносить кожен кулон.
 formula-electrical-electrochemical-equivalent-explanation-school = За першим законом Фарадея m = k·I·t, тож k = Δm/(I·t). Для міді k ≈ 0,33 мг/Кл: кожен іон Cu²⁺ несе два заряди електрона.
+
+formula-electrical-faraday-equivalent = Електрохімічний еквівалент за молярною масою
+formula-electrical-faraday-equivalent-m-name = молярна маса речовини
+formula-electrical-faraday-equivalent-z-name = скільки електронів на один йон
+formula-electrical-faraday-equivalent-f-name = стала Фарадея
+formula-electrical-faraday-equivalent-k-name = електрохімічний еквівалент
+formula-electrical-faraday-equivalent-explanation-novice = Кожен йон міді забирає на катоді два електрони. Тож скільки міді виділить один кулон заряду, можна порахувати заздалегідь — з маси її атомів.
+formula-electrical-faraday-equivalent-explanation-school = Щоб виділити один моль речовини, через розчин має пройти z·F кулонів (F ≈ 96 485 Кл/моль — заряд моля електронів). Тож один кулон виділяє k = M/(z·F) кілограмів: для міді (z = 2) це ≈ 0,33 мг/Кл.

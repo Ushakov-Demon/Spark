@@ -1,5 +1,5 @@
 import { msg } from '../../knowledge/messages.js';
-import { ch, DENSITY_TABLE, INTERACTION, room, varied } from '../../scenarios/preset-kit.js';
+import { DENSITY_TABLE, INTERACTION, room, varied } from '../../scenarios/preset-kit.js';
 import { SUBSTANCES, type SubstanceId } from '../../substances/catalog.js';
 import type { Preset } from '../../scenarios/presets.js';
 import { defineVesselCard } from '../types.js';

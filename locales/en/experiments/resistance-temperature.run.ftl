@@ -1,0 +1,5 @@
+## What the experiment says while it runs: steps, board, answer. These come with the experiment when it is opened; its card is in resistance-temperature.ftl.
+
+resistance-temperature-answer-why = A current in a metal is the ordered motion of free electrons through a crystal lattice of ions. The electrons keep bumping into the ions and giving them energy — that is the resistance. As the metal warms, the ions vibrate harder and get in the electrons’ way more often, so the resistance grows. Near room temperature almost evenly: by the same share α per degree, for copper ≈ 0.4 % per degree.
+resistance-temperature-answer-say = Warmed by { $t } — the resistance grew: α ≈ { $alpha } per degree!
+resistance-temperature-answer-text = { $list }. The hotter the water (and the copper wire in it), the larger the coil’s resistance. The temperature coefficient of resistance α = (R − R₀) / (R₀·Δt) = ({ $R } − { $R2 }) / ({ $R2 } · { $t }) ≈ { $alpha } 1/°C, and the table gives { $table } 1/°C for copper: the resistance grows by about { $alpha2 } % per degree. A glowing lamp filament does the same, only much more.

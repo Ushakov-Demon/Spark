@@ -1,0 +1,5 @@
+## What the experiment says while it runs: steps, board, answer. These come with the experiment when it is opened; its card is in specific-heat-metal.ftl.
+
+specific-heat-metal-answer-j = J/(kg·°C)
+specific-heat-metal-answer-why = The hot metal gives heat to the water until their temperatures are equal: c_metal·m_metal·(100 − θ) = c_w·m_w·(θ − 20). A metal’s specific heat is small, so cooling by many degrees it gives little heat — and the water warms only a little. The metal’s c is found from that equality.
+specific-heat-metal-answer-text = The water warmed from { $t1 } to { $th } °C and took Q = c_w·m_w·(θ − t₁) ≈ { $CW } kJ. The cylinder gave as much, cooling from { $tb } to { $th } °C. So c = Q / (m·(t₂ − θ)) ≈ { $naive } — { $value } than the table’s { $table }. Part of the heat went into the calorimeter itself — it warmed too (≈ { $cup } kJ). Counting it, c ≈ { $full }; the rest is heat exchange with the air and the cylinder cooling a little while it was carried from the boiling water.

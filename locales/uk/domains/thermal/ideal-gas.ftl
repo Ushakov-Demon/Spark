@@ -16,3 +16,12 @@ law-ideal-gas-statement-school = p·V = (m/M)·R·T, або для густин�
 law-ideal-gas-history-when = 1834
 law-ideal-gas-story-school = Рівняння вперше записав французький інженер і фізик Еміль Клапейрон 1834 року.
 law-ideal-gas-limits-school = Добре справджується для більшості газів за звичайних умов; гірше — під великим тиском і близько до зрідження.
+
+formula-thermal-gas-volume = Об’єм газу за кількістю речовини
+formula-thermal-gas-volume-r-name = універсальна газова стала
+formula-thermal-gas-volume-t-name = температура газу
+formula-thermal-gas-volume-p-name = тиск газу
+formula-thermal-gas-volume-v-name = об’єм газу
+formula-thermal-gas-volume-beyond = Рівняння стану ідеального газу вивчають у 10 класі; тут ним рахують, скільки мілілітрів газу дав електроліз.
+formula-thermal-gas-volume-explanation-novice = Гази займають багато місця: моль будь-якого газу за кімнатної температури й звичайного тиску займає близько 24 літрів.
+formula-thermal-gas-volume-explanation-school = З рівняння стану pV = nRT об’єм V = nRT/p. За 20 °C і нормального атмосферного тиску тисячна моля газу займає ≈ 24 мл — незалежно від того, водень це чи кисень.

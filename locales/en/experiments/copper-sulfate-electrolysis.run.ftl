@@ -1,0 +1,5 @@
+## What the experiment says while it runs: steps, board, answer. These come with the experiment when it is opened; its card is in copper-sulfate-electrolysis.ftl.
+
+copper-sulfate-electrolysis-answer-why = At the cathode the electrons go to whatever is reduced most easily. Copper ions Cu²⁺ take electrons more readily than water does (their potential is +0.34 V against a negative one for hydrogen from water) — so copper settles on the cathode, not hydrogen. At the graphite anode water gives up electrons — oxygen comes off. The solution slowly pales: its copper moves onto the cathode.
+copper-sulfate-electrolysis-answer-say = The cathode turned copper-coloured!
+copper-sulfate-electrolysis-answer-text = { $cu } g of copper settled on the cathode: Cu²⁺ ions take electrons and become metal (Cu²⁺ + 2e⁻ → Cu). No hydrogen there — copper is reduced more easily than water (0.34 V against −0.83 V). About { $o2 } mL of oxygen formed at the anode, and sulfuric acid stays in the solution. This is how copper is refined and objects are plated — electroplating.

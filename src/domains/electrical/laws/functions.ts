@@ -3,6 +3,7 @@ export * from './electric-power/power.js';
 export * from './electromagnet/compass-field.js';
 export * from './electromagnetic-induction/induced-emf.js';
 export * from './faraday-electrolysis/electrochemical-equivalent.js';
+export * from './faraday-electrolysis/faraday-equivalent.js';
 export * from './faraday-electrolysis/faraday-moles.js';
 export * from './joule-lenz/joule-power.js';
 export * from './ohm/cell-current.js';

@@ -34,6 +34,19 @@ export const WORK: LocalizedText = msg('preset-kit-work');
 export const MEDIA: LocalizedText = msg('preset-kit-media');
 export const MAGNETIC: LocalizedText = msg('preset-kit-magnetic');
 export const ELECTRIC: LocalizedText = msg('preset-kit-electric');
+export const THERMAL: LocalizedText = msg('preset-thermal');
+export const SOLUTIONS: LocalizedText = msg('preset-solutions');
+/** The experiments for everyone, beyond a grade. */
+export const FUN: LocalizedText = msg('preset-fun');
+
+/** The lab's electric hotplate at full power, W. */
+export const hotplate = { id: 'electric-hotplate', rating: 2000, knob: 1 } as const;
+/** The bench power supply, its knob turned this far (0–1). */
+export const supply = (knob: number) => ({ id: 'bench-supply', knob }) as const;
+/** A steel pot with a litre of water. */
+export const pot = { vessel: 'pot', size: 2, material: 'steel', liters: 1 } as const;
+/** Metals for the specific-heat lab work: what a school set of calorimeter cylinders has. */
+export const METALS_FOR_HEAT: readonly Choice[] = (['aluminium', 'copper', 'iron', 'brass', 'steel'] as const).map((id) => ({ id, label: SUBSTANCES[id].name }));
 /** "у 3 рази", "у 2,4 раза", "у 5 разів" — "3 times". */
 export const times = (x: number, l: Locale): string => t(l, 'count-times', { v: sig(x, 2, l), k: Number(sig(x, 2, 'en').replace(/,/g, '')) });
 /** Every solid body on the shelf (what a density table lists), by density: the choices of «what is it made of?». */

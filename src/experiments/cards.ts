@@ -61,6 +61,36 @@ import { card as mysteryMetalCard } from './mystery-metal/preset.js';
 import { card as floatingConditionsCard } from './floating-conditions/preset.js';
 import { card as hydrostaticWeighingCard } from './hydrostatic-weighing/preset.js';
 import { card as archimedesSaltCard } from './archimedes-salt/preset.js';
+import { card as massFractionCard } from './mass-fraction/preset.js';
+import { card as growCrystalsCard } from './grow-crystals/preset.js';
+import { card as heatOfSolutionCard } from './heat-of-solution/preset.js';
+import { card as supersaturatedCard } from './supersaturated/preset.js';
+import { card as mixHotColdCard } from './mix-hot-cold/preset.js';
+import { card as specificHeatWaterCard } from './specific-heat-water/preset.js';
+import { card as whichMetalCard } from './which-metal/preset.js';
+import { card as specificHeatMetalCard } from './specific-heat-metal/preset.js';
+import { card as meltIceCard } from './melt-ice/preset.js';
+import { card as iceLatentHeatCard } from './ice-latent-heat/preset.js';
+import { card as freezeWaterCard } from './freeze-water/preset.js';
+import { card as stearicCoolingCard } from './stearic-cooling/preset.js';
+import { card as meltTinCard } from './melt-tin/preset.js';
+import { card as saltInPotCard } from './salt-in-pot/preset.js';
+import { card as roadSaltCard } from './road-salt/preset.js';
+import { card as alcoholVsWaterCard } from './alcohol-vs-water/preset.js';
+import { card as lidOrNotCard } from './lid-or-not/preset.js';
+import { card as seaSaltCard } from './sea-salt/preset.js';
+import { card as jouleHeatingCard } from './joule-heating/preset.js';
+import { card as boilALitreCard } from './boil-a-litre/preset.js';
+import { card as heaterEfficiencyCard } from './heater-efficiency/preset.js';
+import { card as doesWaterConductCard } from './does-water-conduct/preset.js';
+import { card as electrolysisCard } from './electrolysis/preset.js';
+import { card as copperSulfateElectrolysisCard } from './copper-sulfate-electrolysis/preset.js';
+import { card as resistanceTemperatureCard } from './resistance-temperature/preset.js';
+import { card as electrochemicalEquivalentCard } from './electrochemical-equivalent/preset.js';
+import { card as oilDoesNotBoilCard } from './oil-does-not-boil/preset.js';
+import { card as alcoholInFreezerCard } from './alcohol-in-freezer/preset.js';
+import { card as weighTheWaterCard } from './weigh-the-water/preset.js';
+import { card as grandChainCard } from './grand-chain/preset.js';
 
 /**
  * The experiments' cards (each module's preset.ts), in the order of the modules (index.ts; a test keeps the two
@@ -69,4 +99,4 @@ import { card as archimedesSaltCard } from './archimedes-salt/preset.js';
 export const CARDS: readonly ExperimentCard[] = [calendarsCard, rootsGravityCard, scalesDiyCard, dynoDiyCard, rubberMotorCard, solarSystemCard, airColumnCard, solarNoonCard, liquidTowerCard, dragFormCard, cartsMassCard, contactForcesCard, coinInertiaCard, snailSpeedCard, strobePhotoCard, windSpeedCard, windlassCard, smallBodiesCard, ballBounceCard, weightInLiftCard, addingForcesCard, bodiesInLiquidsCard, relativeMotionCard, depthPressureCard, communicatingVesselsCard, hydrostaticParadoxCard, hydraulicPressCard, atmosphericPressureCard, diodeBlackBoxCard, electromagnetCard, electromagneticInductionCard, leverMomentsCard, slopeEfficiencyCard, resistorCircuitCard, twoResistorsCard, hookeSpringCard, slidingFrictionCard, blockPressureCard, leverBalanceCard, motionLabWorksCard, cartesianDiverCard, fountainModelCard, stairsPowerCard, rollingEnergyCard, gearTrainExperimentCard, pulleyExperimentCard, balloonLiftCard, mandarinFloatCard, paperCupsCard, bulkDensityCard, mapScaleCard, leafAreaCard, readThermometerCard, lightMeterCard, plantMotionCard, newtonCannonCard, massGravityCard];
 
 /** The cards of the experiments in the vessel (VESSEL_EXPERIMENTS, in the same order): their presets only — the vessel is the lab's own. */
-export const VESSEL_CARDS: readonly VesselCard[] = [iceLevelCard, mysteryMetalCard, floatingConditionsCard, hydrostaticWeighingCard, archimedesSaltCard];
+export const VESSEL_CARDS: readonly VesselCard[] = [iceLevelCard, mysteryMetalCard, floatingConditionsCard, hydrostaticWeighingCard, archimedesSaltCard, massFractionCard, growCrystalsCard, heatOfSolutionCard, supersaturatedCard, mixHotColdCard, specificHeatWaterCard, whichMetalCard, specificHeatMetalCard, meltIceCard, iceLatentHeatCard, freezeWaterCard, stearicCoolingCard, meltTinCard, saltInPotCard, roadSaltCard, alcoholVsWaterCard, lidOrNotCard, seaSaltCard, jouleHeatingCard, boilALitreCard, heaterEfficiencyCard, doesWaterConductCard, electrolysisCard, copperSulfateElectrolysisCard, resistanceTemperatureCard, electrochemicalEquivalentCard, oilDoesNotBoilCard, alcoholInFreezerCard, weighTheWaterCard, grandChainCard];

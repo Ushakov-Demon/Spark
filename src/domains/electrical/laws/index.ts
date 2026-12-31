@@ -8,6 +8,7 @@ import law_electromagneticInduction from './electromagnetic-induction/law.js';
 import formula_electromagneticInduction_inducedEmf from './electromagnetic-induction/induced-emf.js';
 import law_faradayElectrolysis from './faraday-electrolysis/law.js';
 import formula_faradayElectrolysis_electrochemicalEquivalent from './faraday-electrolysis/electrochemical-equivalent.js';
+import formula_faradayElectrolysis_faradayEquivalent from './faraday-electrolysis/faraday-equivalent.js';
 import formula_faradayElectrolysis_faradayMoles from './faraday-electrolysis/faraday-moles.js';
 import law_jouleLenz from './joule-lenz/law.js';
 import formula_jouleLenz_joulePower from './joule-lenz/joule-power.js';
@@ -44,6 +45,7 @@ export const ELECTRICAL_FORMULAS: readonly FormulaSpec[] = [
   formula_electromagnet_compassField,
   formula_electromagneticInduction_inducedEmf,
   formula_faradayElectrolysis_electrochemicalEquivalent,
+  formula_faradayElectrolysis_faradayEquivalent,
   formula_faradayElectrolysis_faradayMoles,
   formula_jouleLenz_joulePower,
   formula_ohm_cellCurrent,

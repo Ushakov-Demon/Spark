@@ -21,3 +21,7 @@ law-specific-heat-statement-expert = c = δQ/(m·dT). The model treats c as cons
 law-specific-heat-story-novice = The Scottish scientist Joseph Black mixed hot and cold substances and noticed that their temperatures changed by different amounts.
 law-specific-heat-story-school = In 1760 Joseph Black noticed that when equal masses of different substances at different temperatures are mixed, their temperatures change unequally although they exchange equal heat. That is how the idea of heat capacity appeared. He wrote that mercury has «less capacity for the matter of heat» than water.
 law-specific-heat-story-advanced = Black introduced heat capacity in 1760 while analysing Fahrenheit’s mixing experiments, and in 1761 discovered latent heat of melting and boiling. His lectures were published by John Robison after Black’s death.
+
+formula-thermal-specific-heat-from-heat = Specific heat from the quantity of heat
+formula-thermal-specific-heat-from-heat-explanation-novice = How much heat it takes to warm a kilogram of a substance by one degree. Divide the heat by the mass and by how many degrees it got warmer.
+formula-thermal-specific-heat-from-heat-explanation-school = From Q = c·m·ΔT the specific heat is c = Q/(m·ΔT). A heater of power P gives Q = P·t in the time t; if part of the heat goes to the vessel and the air, c comes out larger than the table's.

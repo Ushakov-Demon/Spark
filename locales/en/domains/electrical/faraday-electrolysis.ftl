@@ -21,3 +21,11 @@ formula-electrical-electrochemical-equivalent-t-name = time of the electrolysis
 formula-electrical-electrochemical-equivalent-k-name = electrochemical equivalent
 formula-electrical-electrochemical-equivalent-explanation-novice = The longer and stronger the current, the more copper settles on the electrode. Divide the copper’s mass by the current and the time: that is how much copper each coulomb brings.
 formula-electrical-electrochemical-equivalent-explanation-school = By Faraday’s first law m = k·I·t, so k = Δm/(I·t). For copper k ≈ 0.33 mg/C: each Cu²⁺ ion carries two electron charges.
+
+formula-electrical-faraday-equivalent = Electrochemical equivalent from the molar mass
+formula-electrical-faraday-equivalent-m-name = molar mass of the substance
+formula-electrical-faraday-equivalent-z-name = electrons per ion
+formula-electrical-faraday-equivalent-f-name = Faraday constant
+formula-electrical-faraday-equivalent-k-name = electrochemical equivalent
+formula-electrical-faraday-equivalent-explanation-novice = Each copper ion takes two electrons at the cathode. So how much copper one coulomb of charge sets free can be worked out beforehand, from the mass of its atoms.
+formula-electrical-faraday-equivalent-explanation-school = To set free one mole of a substance, z·F coulombs must pass through the solution (F ≈ 96 485 C/mol, the charge of a mole of electrons). So one coulomb sets free k = M/(z·F) kilograms: for copper (z = 2) it is ≈ 0.33 mg/C.

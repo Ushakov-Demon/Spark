@@ -60,6 +60,36 @@ import { mysteryMetal } from './mystery-metal/index.js';
 import { floatingConditions } from './floating-conditions/index.js';
 import { hydrostaticWeighing } from './hydrostatic-weighing/index.js';
 import { archimedesSalt } from './archimedes-salt/index.js';
+import { massFraction } from './mass-fraction/index.js';
+import { growCrystals } from './grow-crystals/index.js';
+import { heatOfSolution } from './heat-of-solution/index.js';
+import { supersaturated } from './supersaturated/index.js';
+import { mixHotCold } from './mix-hot-cold/index.js';
+import { specificHeatWater } from './specific-heat-water/index.js';
+import { whichMetal } from './which-metal/index.js';
+import { specificHeatMetal } from './specific-heat-metal/index.js';
+import { meltIce } from './melt-ice/index.js';
+import { iceLatentHeat } from './ice-latent-heat/index.js';
+import { freezeWater } from './freeze-water/index.js';
+import { stearicCooling } from './stearic-cooling/index.js';
+import { meltTin } from './melt-tin/index.js';
+import { saltInPot } from './salt-in-pot/index.js';
+import { roadSalt } from './road-salt/index.js';
+import { alcoholVsWater } from './alcohol-vs-water/index.js';
+import { lidOrNot } from './lid-or-not/index.js';
+import { seaSalt } from './sea-salt/index.js';
+import { jouleHeating } from './joule-heating/index.js';
+import { boilALitre } from './boil-a-litre/index.js';
+import { heaterEfficiency } from './heater-efficiency/index.js';
+import { doesWaterConduct } from './does-water-conduct/index.js';
+import { electrolysis } from './electrolysis/index.js';
+import { copperSulfateElectrolysis } from './copper-sulfate-electrolysis/index.js';
+import { resistanceTemperature } from './resistance-temperature/index.js';
+import { electrochemicalEquivalent } from './electrochemical-equivalent/index.js';
+import { oilDoesNotBoil } from './oil-does-not-boil/index.js';
+import { alcoholInFreezer } from './alcohol-in-freezer/index.js';
+import { weighTheWater } from './weigh-the-water/index.js';
+import { grandChain } from './grand-chain/index.js';
 import { registerExperiment } from './registry.js';
 import type { CommandOf, ExperimentModule } from './types.js';
 
@@ -77,7 +107,7 @@ export type ExperimentCommand = CommandOf<(typeof EXPERIMENTS)[number]>;
  * The experiments in the vessel written as modules: a card and answers each (VesselExperiment), their cards beside
  * (cards.ts, VESSEL_CARDS) — the lab's own vessel, scales, cylinder and dynamometer run them.
  */
-export const VESSEL_EXPERIMENTS = [iceLevel, mysteryMetal, floatingConditions, hydrostaticWeighing, archimedesSalt] as const;
+export const VESSEL_EXPERIMENTS = [iceLevel, mysteryMetal, floatingConditions, hydrostaticWeighing, archimedesSalt, massFraction, growCrystals, heatOfSolution, supersaturated, mixHotCold, specificHeatWater, whichMetal, specificHeatMetal, meltIce, iceLatentHeat, freezeWater, stearicCooling, meltTin, saltInPot, roadSalt, alcoholVsWater, lidOrNot, seaSalt, jouleHeating, boilALitre, heaterEfficiency, doesWaterConduct, electrolysis, copperSulfateElectrolysis, resistanceTemperature, electrochemicalEquivalent, oilDoesNotBoil, alcoholInFreezer, weighTheWater, grandChain] as const;
 
 // Every module, registered: the tests and the scripts have the whole lab.
 for (const m of EXPERIMENTS) registerExperiment(m as unknown as ExperimentModule<never>);

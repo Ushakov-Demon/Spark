@@ -4012,6 +4012,11 @@ function buildShelfTabs() {
   if (shelfTab === 'experiments') buildPresets();
 }
 // The experiment's title in the kitchen: the list of experiments scrolls (smoothly) to it — shown if filtered away.
+/** The subject and grade tabs of the list set to where an experiment stands (kept, if they already show it). */
+function tabsFor(p: Preset) {
+  if (!presetSubjects(p).includes(presetSubject)) presetSubject = presetSubjects(p)[0] ?? presetSubject;
+  if (!presetGradesIn(p, presetSubject).includes(presetGrade)) presetGrade = presetGradesIn(p, presetSubject)[0] ?? null;
+}
 $('#exp-title').onclick = () => {
   const p = presetGiven;
   if (!p) return;
@@ -4024,8 +4029,7 @@ $('#exp-title').onclick = () => {
   if (!cardOf()) {
     query = '';
     $<HTMLInputElement>('#search').value = '';
-    if (!presetSubjects(p).includes(presetSubject)) presetSubject = presetSubjects(p)[0] ?? presetSubject;
-    presetGrade = presetGradesIn(p, presetSubject)[0] ?? null;
+    tabsFor(p);
     buildPresets();
   }
   const card = cardOf();
@@ -4283,6 +4287,8 @@ function startPreset(chosen: Preset, chosenValues: PresetValues = {}) {
   speed = OPERATIONS[p.params.action].speed;
   $<HTMLSelectElement>('#speed').value = String(speed);
   buildShelf();
+  // The list's tabs show where the opened experiment stands (it may come by a link from another grade or subject).
+  tabsFor(chosen);
   buildPresets();
   buildExpect();
   newSession();

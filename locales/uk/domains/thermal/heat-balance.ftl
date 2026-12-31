@@ -13,3 +13,12 @@ law-heat-balance-statement-advanced = Наслідок закону збереж
 law-heat-balance-story-novice = Змішувати гаряче й холодне і точно вимірювати результат почав ще Джозеф Блек у 1760 році.
 law-heat-balance-story-school = Метод змішування — головний інструмент калориметрії з часів дослідів Джозефа Блека. Окремого «відкривача» в рівняння немає: воно випливає із закону збереження енергії.
 law-heat-balance-limits-school = Правильне, лише якщо під час змішування теплота не виходить назовні. Під час доливання модель вважає змішування миттєвим.
+
+formula-thermal-specific-heat-by-balance = Питома теплоємність за тепловим балансом
+formula-thermal-specific-heat-by-balance-cw-name = питома теплоємність води
+formula-thermal-specific-heat-by-balance-mw-name = маса води
+formula-thermal-specific-heat-by-balance-t1-name = початкова температура води
+formula-thermal-specific-heat-by-balance-m-name = маса тіла
+formula-thermal-specific-heat-by-balance-t2-name = початкова температура тіла
+formula-thermal-specific-heat-by-balance-explanation-novice = Гаряче тіло, опущене у воду, віддає їй теплоту, поки обоє не стануть однаково теплими. Скільки теплоти взяла вода, стільки й віддало тіло — звідси дізнаються, скільки теплоти потрібно тілу на градус.
+formula-thermal-specific-heat-by-balance-explanation-school = Без втрат теплота, яку отримала вода, Q = c_в·m_в·(θ − t₁), дорівнює теплоті, яку віддало тіло, Q = c·m·(t₂ − θ). Звідси c = c_в·m_в·(θ − t₁) / (m·(t₂ − θ)). Калориметр і повітря теж забирають частину теплоти, тож без їхнього внеску c виходить трохи меншою.

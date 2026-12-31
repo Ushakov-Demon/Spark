@@ -224,6 +224,8 @@ export function createScene(): Scene {
   let lastView: SceneView | null = null;
   let shownFill: number | null = null;
   let fillAnim = 0;
+  /** The level the running animation goes to. */
+  let fillTo = 0;
   /** The hung body going down into the liquid or up out of it: where it is (0 — in the air, 1 — in the liquid), the dial's last reading meanwhile. */
   let hangAt = 0;
   let hangAnim = 0;
@@ -492,20 +494,30 @@ export function createScene(): Scene {
         hangFade = 1;
       }
       hangShown = v.hang ? { into: v.hang.into, display: v.hang.display } : null;
+      // A new level while the old animation still runs (the vessel set up anew and filled again in one go, or a running
+      // experiment): the animation gives way, so it never carries the level off to a value that is gone.
+      if (fillAnim && (v.running || Math.abs(v.fill - fillTo) > 0.002)) {
+        cancelAnimationFrame(fillAnim);
+        fillAnim = 0;
+      }
       if (shownFill === null || v.running || v.device !== lastDevice) shownFill = v.fill;
       lastDevice = v.device;
       const grew = (v.pieces?.length ?? 0) > piecesShown;
+      // Crystals or powder poured in raise the level without waves: only a liquid poured or a body dropped sets it rocking.
+      const poured = v.crystals <= (prevView?.crystals ?? 0) + 1e-3;
       if (Math.abs(v.fill - shownFill) > 0.002 && !fillAnim) {
         const from = shownFill;
         const to = v.fill;
+        fillTo = to;
         const t0 = performance.now() + (grew ? 420 : fillWait);
         fillWait = 0;
+        const swing = poured || grew ? 0.22 : 0;
         // It comes to the new level and rocks about it a few times, dying away — then lies still.
         const tick = (now: number) => {
           const k = Math.max(0, Math.min(1, (now - t0) / 1800));
           // (Up to it first — over a third of the time — then a few small, dying swings about it.)
           const rise = 1 - (1 - Math.min(1, k / 0.35)) ** 3;
-          shownFill = k >= 1 ? to : from + (to - from) * (rise + 0.22 * Math.exp(-4 * k) * Math.sin(5 * Math.PI * Math.max(0, k - 0.2)));
+          shownFill = k >= 1 ? to : from + (to - from) * (rise + swing * Math.exp(-4 * k) * Math.sin(5 * Math.PI * Math.max(0, k - 0.2)));
           draw({ ...lastView!, fill: shownFill });
           fillAnim = k < 1 ? requestAnimationFrame(tick) : 0;
         };

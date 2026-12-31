@@ -1,0 +1,8 @@
+## stearic-cooling
+
+stearic-cooling-title = How does stearic acid set?
+stearic-cooling-question = Melt stearic acid in a test tube over a spirit lamp, then let it cool in the room. What happens to the temperature while the melt sets?
+stearic-cooling-plan-label = Cool in the room
+stearic-cooling-choices = It holds still until it has all set
+stearic-cooling-choices-2 = It falls steadily
+stearic-cooling-choices-3 = It rises a little

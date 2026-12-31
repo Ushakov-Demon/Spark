@@ -1,0 +1,5 @@
+## What the experiment says while it runs: steps, board, answer. These come with the experiment when it is opened; its card is in mass-fraction.ftl.
+
+mass-fraction-answer-why = The mass fraction is the share of the solution’s mass the dissolved substance makes: w = m(salt) / m(solution). The solution is the water and the salt together, so 5 g of salt in 45 g of water is 5 / 50 = 10 %, not 5 / 45. Dissolving does not lose any mass: the scales show the sum of the water’s and the salt’s, though the salt can no longer be seen.
+mass-fraction-answer-say = Exactly { $w }!
+mass-fraction-answer-text = The scales showed the salt added: m(salt) = m₂ − m₁ = { $salt }. All the salt dissolved, so the solution is the water and the salt together: m(solution) = { $water } + { $dissolved } = { $water2 }. The mass fraction w = m(salt) / m(solution) = { $dissolved } / { $water2 } ≈ { $w }. A common slip is dividing by the water: { $dissolved } / { $water } ≈ { $dissolved2 }. But the fraction is taken of the whole solution. To make a solution of mass m with a fraction w, take w·m of the substance and (1 − w)·m of water.
