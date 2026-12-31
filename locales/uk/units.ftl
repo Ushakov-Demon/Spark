@@ -50,3 +50,26 @@ unit-sym-deg = °
 unit-sym-h = год
 unit-sym-day = доба
 unit-sym-km-per-s = км/с
+unit-sym-oz = унц.
+unit-sym-lb = фунт
+unit-sym-st = стоун
+unit-sym-in = дюйм
+unit-sym-ft = фут
+unit-sym-yd = ярд
+unit-sym-mi = миля
+unit-sym-floz-us = рід. унц. (США)
+unit-sym-pt-uk = пінта (брит.)
+unit-sym-gal-us = гал. (США)
+unit-sym-degF = °F
+unit-sym-K = К
+unit-sym-km-per-h = км/год
+unit-sym-mph = миль/год
+unit-sym-kW = кВт
+unit-sym-hp = к. с. (брит.)
+
+## The system of units chosen in the header: what the conditions of an experiment may be put in.
+unit-system-label = Одиниці вимірювання
+unit-system-metric = Метричні (кг, м, °C)
+unit-system-imperial = Імперські й американські (lb, ft, °F)
+unit-temperature-label = Шкала температури
+unit-temperature-auto = Як у системі ({ $unit })

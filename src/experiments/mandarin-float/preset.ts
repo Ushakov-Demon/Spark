@@ -29,9 +29,9 @@ export const preset_mandarin_float: Preset = varied(
   {
     // Any mandarin (or orange, or pomelo): its size and its peel; any salt for the peeled one.
     controls: [
-      { id: 'diameter', label: msg('mandarin-float-diameter-label'), kind: 'number', unit: 'm', min: 0.005, max: 1, step: 0, value: 0.07, units: [{ id: 'cm', factor: 0.01 }, { id: 'm', factor: 1 }] },
-      { id: 'peel', label: msg('mandarin-float-peel-label'), kind: 'number', unit: 'm', min: 0.0001, max: 0.45, step: 0, value: 0.004, units: [{ id: 'mm', factor: 0.001 }, { id: 'cm', factor: 0.01 }], maxBy: (v) => 0.45 * Number(v['diameter']) },
-      { id: 'salt', label: msg('mandarin-float-salt-label'), kind: 'number', unit: 'kg', min: 0.001, max: 1, step: 0, value: 0.1, units: [{ id: 'g', factor: 0.001 }, { id: 'kg', factor: 1 }] },
+      { id: 'diameter', label: msg('mandarin-float-diameter-label'), kind: 'number', unit: 'm', min: 0.005, max: 1, step: 0, value: 0.07 },
+      { id: 'peel', label: msg('mandarin-float-peel-label'), kind: 'number', unit: 'm', min: 0.0001, max: 0.45, step: 0, value: 0.004, maxBy: (v) => 0.45 * Number(v['diameter']) },
+      { id: 'salt', label: msg('mandarin-float-salt-label'), kind: 'number', unit: 'kg', min: 0.001, max: 1, step: 0, value: 0.1 },
     ],
     build: (v) => {
       const diameter = Number(v['diameter']);

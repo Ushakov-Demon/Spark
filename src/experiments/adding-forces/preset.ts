@@ -27,7 +27,7 @@ export const preset_adding_forces: Preset = varied(
   },
   {
     // (Any load: beyond its 5 N the dynamometer gives way to a force gauge. Up to what a wooden ruler holds.)
-    controls: [{ id: 'mass', label: msg('adding-forces-mass'), kind: 'number', unit: 'kg', min: 0.01, max: 2, step: 0, value: 0.2, units: [{ id: 'g', factor: 0.001 }, { id: 'kg', factor: 1 }] }],
+    controls: [{ id: 'mass', label: msg('adding-forces-mass'), kind: 'number', unit: 'kg', min: 0.01, max: 2, step: 0, value: 0.2 }],
     build: (v) => {
       const mass = Number(v['mass']);
       return {

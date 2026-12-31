@@ -50,3 +50,26 @@ unit-sym-deg = °
 unit-sym-h = h
 unit-sym-day = day
 unit-sym-km-per-s = km/s
+unit-sym-oz = oz
+unit-sym-lb = lb
+unit-sym-st = st
+unit-sym-in = in
+unit-sym-ft = ft
+unit-sym-yd = yd
+unit-sym-mi = mi
+unit-sym-floz-us = US fl oz
+unit-sym-pt-uk = UK pt
+unit-sym-gal-us = US gal
+unit-sym-degF = °F
+unit-sym-K = K
+unit-sym-km-per-h = km/h
+unit-sym-mph = mph
+unit-sym-kW = kW
+unit-sym-hp = hp
+
+## The system of units chosen in the header: what the conditions of an experiment may be put in.
+unit-system-label = Units of measurement
+unit-system-metric = Metric (kg, m, °C)
+unit-system-imperial = Imperial and US (lb, ft, °F)
+unit-temperature-label = Temperature scale
+unit-temperature-auto = As the system ({ $unit })

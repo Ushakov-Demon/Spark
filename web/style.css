@@ -904,6 +904,7 @@ body.console-open .console-fab { bottom: calc(var(--console-h, 260px) + 10px); }
 @keyframes talk { from { transform: scaleY(1); } to { transform: scaleY(1.9) translateY(1px); } }
 @media (prefers-reduced-motion: reduce) { .scene-prof.talking .p-mouth { animation: none; } }
 select.voice-pick { max-width: 9rem; }
+select.units-pick { max-width: 12rem; }
 
 /* ---------- steam and smoke: puffs that rise, swell and melt away ---------- */
 .scene .steam { transition: opacity 0.6s; }

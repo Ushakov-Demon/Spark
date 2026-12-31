@@ -6,7 +6,6 @@ import { HOUR } from './shared.js';
 import { mmPerS, spanText } from './shared.js';
 import { defineCard } from '../types.js';
 
-const HOURS = [{ id: 'min', factor: 1 / 60 }, { id: 'h', factor: 1 }, { id: 'day', factor: 24 }];
 /** The snail by which the shoot is measured: on a flat plastic sheet (the snail-speed experiment). */
 export const snailSpeed = () => SNAIL_PATH.flat.value / SNAIL_TIME;
 
@@ -31,8 +30,8 @@ export const preset_plant_motion: Preset = varied(
     // Any two moments for the photos after the first, in minutes, hours or days — up to 23 days, when the shoot reaches
     // the tallest moso's 28 m (0,5 m + 1,19 m a day); any slow-motion camera.
     controls: [
-      { id: 't1', label: msg('plant-motion-t1'), kind: 'number', unit: 'h', min: 0, max: 552, step: 0, value: 6, units: HOURS },
-      { id: 't2', label: msg('plant-motion-t2'), kind: 'number', unit: 'h', min: 0, max: 552, step: 0, value: 24, units: HOURS },
+      { id: 't1', label: msg('plant-motion-t1'), kind: 'number', unit: 'h', min: 0, max: 552, step: 0, value: 6 },
+      { id: 't2', label: msg('plant-motion-t2'), kind: 'number', unit: 'h', min: 0, max: 552, step: 0, value: 24 },
       { id: 'fps', label: msg('plant-motion-fps'), kind: 'number', unit: '', min: 10, max: 1e6, step: 0, value: 240 },
     ],
     build: (v) => {

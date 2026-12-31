@@ -5,11 +5,6 @@ import type { Preset } from '../../scenarios/presets.js';
 import { defineCard } from '../types.js';
 import { blockName, blockOf, massText, MG_BLOCKS, type MgBlock } from './shared.js';
 
-const MASS_UNITS = [
-  { id: 'g', factor: 0.001 },
-  { id: 'kg', factor: 1 },
-  { id: 't', factor: 1000 },
-];
 
 export const preset_mass_gravity: Preset = varied(
   {
@@ -34,7 +29,7 @@ export const preset_mass_gravity: Preset = varied(
   {
     // Any first mass (the instrument suits it), each next twice as much; and the «what if…» — a block of another substance, as heavy as the third body.
     controls: [
-      { id: 'mass', label: msg('mass-gravity-mass'), kind: 'number', unit: 'kg', min: 0.001, max: 1e6, step: 0, value: 0.1, units: MASS_UNITS },
+      { id: 'mass', label: msg('mass-gravity-mass'), kind: 'number', unit: 'kg', min: 0.001, max: 1e6, step: 0, value: 0.1 },
       { id: 'block', label: msg('mass-gravity-block-label'), kind: 'choice', value: 'wood', options: MG_BLOCKS.map((b) => ch(b, blockName(b))) },
     ],
     build: (v) => {

@@ -29,7 +29,7 @@ export const preset_paper_cups: Preset = varied(
   {
     // Anyone on the cups (the Professor by default), and any number of cups.
     controls: [
-      { id: 'mass', label: msg('paper-cups-mass-label'), kind: 'number', unit: 'kg', min: 1, max: 1000, step: 0, value: 75, units: [{ id: 'kg', factor: 1 }, { id: 't', factor: 1000 }] },
+      { id: 'mass', label: msg('paper-cups-mass-label'), kind: 'number', unit: 'kg', min: 1, max: 1000, step: 0, value: 75 },
       { id: 'cups', label: msg('paper-cups-cups-label'), kind: 'number', unit: '', min: 1, max: 200, step: 1, value: 8 },
     ],
     build: (v) => {

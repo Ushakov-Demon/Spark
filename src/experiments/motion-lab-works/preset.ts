@@ -6,8 +6,6 @@ import { massText } from '../pulley/shared.js';
 import { BODY_MASS, CIRCLE_RADIUS, MOTION_SETUP, PENDULUM_BALLS, PENDULUM_LONGEST, PENDULUM_SHORTEST, pendulumLength, ROLL_PATH, SHORT_PENDULUM, SHORT_THREAD, SWING, THREAD_LENGTH, WIDEST_CIRCLE } from './shared.js';
 import { defineCard } from '../types.js';
 
-const LENGTH_UNITS = [{ id: 'cm', factor: 0.01 }, { id: 'm', factor: 1 }];
-const BALL_UNITS = [{ id: 'g', factor: 0.001 }, { id: 'kg', factor: 1 }];
 
 export const preset_average_speed: Preset = varied(
   {
@@ -67,9 +65,9 @@ export const preset_rotation_period: Preset = varied(
   {
     // More turns timed — the same slip of the stopwatch shared among more of them: a truer period.
     controls: [
-      { id: 'thread', label: msg('motion-lab-works-length-label'), kind: 'number', unit: 'm', min: 0.1, max: PENDULUM_LONGEST, step: 0, value: THREAD_LENGTH.value, units: LENGTH_UNITS },
-      { id: 'radius', label: msg('motion-lab-works-radius-label'), kind: 'number', unit: 'm', min: 0.01, max: PENDULUM_LONGEST * SHORT_THREAD * WIDEST_CIRCLE, step: 0, value: CIRCLE_RADIUS.value, units: LENGTH_UNITS },
-      { id: 'mass', label: msg('motion-lab-works-body-label'), kind: 'number', unit: 'kg', min: 0.001, max: 1000, step: 0, value: BODY_MASS, units: BALL_UNITS },
+      { id: 'thread', label: msg('motion-lab-works-length-label'), kind: 'number', unit: 'm', min: 0.1, max: PENDULUM_LONGEST, step: 0, value: THREAD_LENGTH.value },
+      { id: 'radius', label: msg('motion-lab-works-radius-label'), kind: 'number', unit: 'm', min: 0.01, max: PENDULUM_LONGEST * SHORT_THREAD * WIDEST_CIRCLE, step: 0, value: CIRCLE_RADIUS.value },
+      { id: 'mass', label: msg('motion-lab-works-body-label'), kind: 'number', unit: 'kg', min: 0.001, max: 1000, step: 0, value: BODY_MASS },
       { id: 'turns', label: msg('motion-lab-works-turns-label'), kind: 'choice', options: [ch('10', msg('motion-lab-works-turns-options')), ch('20', msg('motion-lab-works-turns-options-2'))], value: '10' },
     ],
     build: (v) => {
@@ -114,11 +112,11 @@ export const preset_pendulum: Preset = varied(
   {
     // More swings timed — the same slip of the stopwatch shared among more of them: a truer period.
     controls: [
-      { id: 'length', label: msg('motion-lab-works-length-label'), kind: 'number', unit: 'm', min: PENDULUM_SHORTEST / SHORT_PENDULUM, max: PENDULUM_LONGEST, step: 0, value: 1, units: LENGTH_UNITS },
-      { id: 'swing', label: msg('motion-lab-works-swing-label'), kind: 'number', unit: 'm', min: 0.001, max: PENDULUM_LONGEST * SWING.widest, step: 0, value: SWING.narrow, units: LENGTH_UNITS },
-      { id: 'swing2', label: msg('motion-lab-works-swing2-label'), kind: 'number', unit: 'm', min: 0.001, max: PENDULUM_LONGEST * SWING.widest, step: 0, value: SWING.wide, units: LENGTH_UNITS },
-      { id: 'mass', label: msg('motion-lab-works-mass-label'), kind: 'number', unit: 'kg', min: 0.001, max: 1000, step: 0, value: PENDULUM_BALLS.light, units: BALL_UNITS },
-      { id: 'mass2', label: msg('motion-lab-works-mass2-label'), kind: 'number', unit: 'kg', min: 0.001, max: 1000, step: 0, value: PENDULUM_BALLS.heavy, units: BALL_UNITS },
+      { id: 'length', label: msg('motion-lab-works-length-label'), kind: 'number', unit: 'm', min: PENDULUM_SHORTEST / SHORT_PENDULUM, max: PENDULUM_LONGEST, step: 0, value: 1 },
+      { id: 'swing', label: msg('motion-lab-works-swing-label'), kind: 'number', unit: 'm', min: 0.001, max: PENDULUM_LONGEST * SWING.widest, step: 0, value: SWING.narrow },
+      { id: 'swing2', label: msg('motion-lab-works-swing2-label'), kind: 'number', unit: 'm', min: 0.001, max: PENDULUM_LONGEST * SWING.widest, step: 0, value: SWING.wide },
+      { id: 'mass', label: msg('motion-lab-works-mass-label'), kind: 'number', unit: 'kg', min: 0.001, max: 1000, step: 0, value: PENDULUM_BALLS.light },
+      { id: 'mass2', label: msg('motion-lab-works-mass2-label'), kind: 'number', unit: 'kg', min: 0.001, max: 1000, step: 0, value: PENDULUM_BALLS.heavy },
       { id: 'count', label: msg('motion-lab-works-count-label'), kind: 'choice', options: [ch('10', msg('motion-lab-works-turns-options')), ch('20', msg('motion-lab-works-turns-options-2')), ch('30', msg('motion-lab-works-count-options'))], value: '20' },
     ],
     build: (v) => {

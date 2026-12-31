@@ -8,6 +8,7 @@ import { CATEGORIES } from '../../src/equipment/taxonomy.js';
 import { RECIPES } from '../../src/recipes/index.js';
 import { GLOSSARY } from '../../src/knowledge/glossary.js';
 import { PRESETS } from '../../src/scenarios/presets.js';
+import { UNIT_IDS, UNIT_SYSTEMS } from '../../src/scenarios/control-units.js';
 
 const code = ['src', 'web', 'scripts'].flatMap((d) => readdirSync(d, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.ts')).map((f) => [`${d}/${f}`, readFileSync(`${d}/${f}`, 'utf8')] as const));
 
@@ -49,8 +50,9 @@ describe('messages (locales/*.ftl)', () => {
     for (const l of LOCALES) {
       expect(GLOSSARY.flatMap((x) => [`term-${x.id}`, `term-${x.id}-text`, ...(x.more ? [`term-${x.id}-more`] : [])]).filter((id) => !hasMessage(l, id)), l).toEqual([]);
       expect(GLOSSARY.filter((x) => !attribute(l, `term-${x.id}`, 'stems')).map((x) => x.id), l).toEqual([]);
-      const units = PRESETS.flatMap((p) => p.vary?.controls ?? []).flatMap((c) => (c.kind === 'number' ? [c.unit, ...(c.units ?? []).map((u) => u.id)] : [])).filter(Boolean);
+      const units = [...PRESETS.flatMap((p) => p.vary?.controls ?? []).flatMap((c) => (c.kind === 'number' ? [c.unit] : [])), ...UNIT_IDS].filter(Boolean);
       expect(units.filter((u) => !hasMessage(l, `unit-sym-${u}`)), l).toEqual([]);
+      expect(UNIT_SYSTEMS.filter((x) => !hasMessage(l, `unit-system-${x}`)), l).toEqual([]);
     }
   });
 

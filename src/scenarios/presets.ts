@@ -88,11 +88,6 @@ export interface Preset {
  * amount, a temperature, a material from a short list. The preset is built from the chosen values (its
  * setup, plan, question and choices follow them); the answer is worked out from the run as always.
  */
-/** A unit a number may be put in: its symbol (`unit-sym-<id>` in units.ftl) and how many of the control's own units it is. */
-export interface ControlUnit {
-  readonly id: string;
-  readonly factor: number;
-}
 export type PresetControl = {
   readonly id: string;
   readonly label: LocalizedText;
@@ -100,10 +95,10 @@ export type PresetControl = {
   readonly hidden?: boolean;
 } & (
   // A number within its frame; `step` 0 — any value at all (the pupil's own measurement), otherwise kept on its step.
-  // `unit` — its symbol's id (`unit-sym-<id>` in units.ftl; '' — a bare number). `units` — the units it may be put in
-  // (a number and a unit to choose): the value is kept in the one of factor 1.
+  // `unit` — its symbol's id (`unit-sym-<id>` in units.ftl; '' — a bare number); the value is kept in it. The units it may
+  // be put in come from its family, in the system chosen in the header (control-units.ts) — no experiment lists them.
   // `maxBy` — where the top of the frame hangs on the other conditions (`max` — the widest it can be).
-  | { readonly kind: 'number'; readonly unit: string; readonly min: number; readonly max: number; readonly step: number; readonly value: number; readonly units?: readonly ControlUnit[]; readonly maxBy?: (v: PresetValues) => number }
+  | { readonly kind: 'number'; readonly unit: string; readonly min: number; readonly max: number; readonly step: number; readonly value: number; readonly maxBy?: (v: PresetValues) => number }
   | { readonly kind: 'choice'; readonly options: readonly Choice[]; readonly value: string }
   // A place on the Earth, as «name|latitude|longitude»: the default for Ukrainian, another for English (an example each).
   | { readonly kind: 'place'; readonly value: string; readonly en: string }

@@ -29,12 +29,12 @@ export const preset_leaf_area: Preset = varied(
   {
     // Any card, any leaf (its form and length), any two palettes.
     controls: [
-      { id: 'a', label: msg('leaf-area-card-a'), kind: 'number', unit: 'm', min: 0.001, max: 1, step: 0, value: 0.06, units: [{ id: 'mm', factor: 0.001 }, { id: 'cm', factor: 0.01 }, { id: 'm', factor: 1 }] },
-      { id: 'b', label: msg('leaf-area-card-b'), kind: 'number', unit: 'm', min: 0.001, max: 1, step: 0, value: 0.04, units: [{ id: 'mm', factor: 0.001 }, { id: 'cm', factor: 0.01 }, { id: 'm', factor: 1 }] },
+      { id: 'a', label: msg('leaf-area-card-a'), kind: 'number', unit: 'm', min: 0.001, max: 1, step: 0, value: 0.06 },
+      { id: 'b', label: msg('leaf-area-card-b'), kind: 'number', unit: 'm', min: 0.001, max: 1, step: 0, value: 0.04 },
       { id: 'form', label: msg('leaf-area-form'), kind: 'choice', value: 'ovate', options: FORMS.map((f) => ch(f, formName(f))) },
-      { id: 'length', label: msg('leaf-area-length'), kind: 'number', unit: 'm', min: 0.01, max: 1, step: 0, value: 0.1, units: [{ id: 'mm', factor: 0.001 }, { id: 'cm', factor: 0.01 }, { id: 'm', factor: 1 }] },
-      { id: 'side1', label: msg('leaf-area-side1'), kind: 'number', unit: 'm', min: 0.0005, max: 0.05, step: 0, value: 0.01, units: [{ id: 'mm', factor: 0.001 }, { id: 'cm', factor: 0.01 }] },
-      { id: 'side2', label: msg('leaf-area-side2'), kind: 'number', unit: 'm', min: 0.0005, max: 0.05, step: 0, value: 0.005, units: [{ id: 'mm', factor: 0.001 }, { id: 'cm', factor: 0.01 }] },
+      { id: 'length', label: msg('leaf-area-length'), kind: 'number', unit: 'm', min: 0.01, max: 1, step: 0, value: 0.1 },
+      { id: 'side1', label: msg('leaf-area-side1'), kind: 'number', unit: 'm', min: 0.0005, max: 0.05, step: 0, value: 0.01 },
+      { id: 'side2', label: msg('leaf-area-side2'), kind: 'number', unit: 'm', min: 0.0005, max: 0.05, step: 0, value: 0.005 },
     ],
     build: (v) => {
       const form = (FORMS as string[]).includes(String(v['form'])) ? (String(v['form']) as LeafForm) : 'ovate';

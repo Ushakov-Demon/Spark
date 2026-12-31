@@ -41,11 +41,6 @@ export const preset_pulley: Preset = varied(
         max: 1e6,
         step: 0,
         value: 0.3,
-        units: [
-          { id: 'g', factor: 0.001 },
-          { id: 'kg', factor: 1 },
-          { id: 't', factor: 1000 },
-        ],
       },
       {
         id: 'lift',
@@ -56,10 +51,6 @@ export const preset_pulley: Preset = varied(
         max: 1e4,
         step: 0,
         value: 0.1,
-        units: [
-          { id: 'cm', factor: 0.01 },
-          { id: 'm', factor: 1 },
-        ],
       },
     ],
     build: (v) => {

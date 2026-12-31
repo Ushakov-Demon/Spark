@@ -112,6 +112,14 @@ import {
   presetGradesIn,
   presetTopicIn,
   type ControlUnit,
+  type UnitSystem,
+  type TemperatureScale,
+  UNIT_SYSTEMS,
+  TEMPERATURE_SCALES,
+  scaleOf,
+  controlUnits,
+  fromShown,
+  toShown,
   type Preset,
   type PresetControl,
   type ProtocolStep,
@@ -1900,15 +1908,24 @@ function measuredDensity(): number | null {
  * temperature, a material) — only before it starts. Changing one starts it again with the new values;
  * "↺" brings back its own.
  */
+/** The system of units the conditions are put in (chosen in the header): metric or imperial/US. */
+let unitSystem: UnitSystem = store.get('units') === 'imperial' ? 'imperial' : 'metric';
+/** The temperature scale: as the system has it ('auto'), or one set apart. */
+let temperatureScale: TemperatureScale = TEMPERATURE_SCALES.find((x) => x === store.get('temperature')) ?? 'auto';
 /** The unit each number with units is shown in (by its control's id), as the pupil chose it. */
 const varyUnits = new Map<string, string>();
-/** A number's unit on the page: the chosen one, or the largest the value is at least one of. */
+/** The units a number may be put in: its family's, in the chosen system (control-units.ts). */
+const unitsOfControl = (c: Extract<PresetControl, { kind: 'number' }>): readonly ControlUnit[] => controlUnits(c.unit, unitSystem, temperatureScale);
+/** A number's unit on the page: the chosen one, or — of the system's own units — the largest the value is at least one of. */
 function varyUnitOf(c: Extract<PresetControl, { kind: 'number' }>, value: number): ControlUnit | undefined {
-  if (!c.units?.length) return undefined;
-  const chosen = c.units.find((x) => x.id === varyUnits.get(c.id));
+  const units = unitsOfControl(c);
+  if (!units.length || (units.length === 1 && units[0]!.id === c.unit)) return undefined;
+  const chosen = units.find((x) => x.id === varyUnits.get(c.id));
   if (chosen) return chosen;
-  const fit = [...c.units].sort((a, b) => b.factor - a.factor).find((x) => Math.abs(value) >= x.factor);
-  return fit ?? [...c.units].sort((a, b) => a.factor - b.factor)[0];
+  const own = units.filter((x) => !x.both);
+  const pool = own.length ? own : units;
+  const fit = [...pool].sort((a, b) => b.factor - a.factor).find((x) => Math.abs(toShown(value, x)) >= 1);
+  return fit ?? [...pool].sort((a, b) => a.factor - b.factor)[0];
 }
 
 /** The experiment whose conditions the reader unfolded: they stay open while its values change (each change redraws them). */
@@ -1925,7 +1942,7 @@ function renderVary() {
     box.hidden = true;
     return;
   }
-  const key = `${locale}|${chosen.id}|${JSON.stringify(presetVals)}|${[...varyUnits].join()}`;
+  const key = `${locale}|${unitSystem}|${temperatureScale}|${chosen.id}|${JSON.stringify(presetVals)}|${[...varyUnits].join()}`;
   box.hidden = false;
   if (box.dataset['k'] === key) return;
   box.dataset['k'] = key;
@@ -1947,8 +1964,11 @@ function renderVary() {
       }
       // A number with units: the number in the unit shown, and the unit to choose.
       const inUnit = c.kind === 'number' ? varyUnitOf(c, Number(vals[c.id])) : undefined;
-      if (c.kind === 'number' && inUnit && c.units)
-        return `<label class="vary-item">${label}<input type="number" data-vary="${c.id}" step="any" value="${Number((Number(vals[c.id]) / inUnit.factor).toPrecision(10))}"/><select data-vary-unit="${c.id}">${c.units.map((x) => `<option value="${x.id}"${x.id === inUnit.id ? ' selected' : ''}>${tl(locale, `unit-sym-${x.id}`)}</option>`).join('')}</select></label>`;
+      // One unit only (a temperature in the chosen scale): the number in it, no choice.
+      if (c.kind === 'number' && inUnit && unitsOfControl(c).length === 1)
+        return `<label class="vary-item">${label}<input type="number" data-vary="${c.id}" step="any" value="${Number(toShown(Number(vals[c.id]), inUnit).toPrecision(6))}"/><span class="muted">${tl(locale, `unit-sym-${inUnit.id}`)}</span></label>`;
+      if (c.kind === 'number' && inUnit)
+        return `<label class="vary-item">${label}<input type="number" data-vary="${c.id}" step="any" value="${Number(toShown(Number(vals[c.id]), inUnit).toPrecision(6))}"/><select data-vary-unit="${c.id}">${unitsOfControl(c).map((x) => `<option value="${x.id}"${x.id === inUnit.id ? ' selected' : ''}>${tl(locale, `unit-sym-${x.id}`)}</option>`).join('')}</select></label>`;
       return c.kind === 'number'
         ? `<label class="vary-item">${label}<input type="number" data-vary="${c.id}" min="${c.min}" max="${controlMax(c, vals)}" step="${c.step || 'any'}" value="${vals[c.id]}"/><span class="muted">${unit}</span></label>`
         : `<label class="vary-item">${label}<select data-vary="${c.id}">${c.options.map((o) => `<option value="${o.id}"${o.id === vals[c.id] ? ' selected' : ''}>${tr(o.label, locale)}</option>`).join('')}</select></label>`;
@@ -1979,18 +1999,19 @@ $('#vary').addEventListener('change', (e) => {
     const id = unitSel.dataset['varyUnit']!;
     varyUnits.set(id, unitSel.value);
     const c = presetGiven.vary.controls.find((x) => x.id === id);
-    const unit = c?.kind === 'number' ? c.units?.find((x) => x.id === unitSel.value) : undefined;
+    const unit = c?.kind === 'number' ? unitsOfControl(c).find((x) => x.id === unitSel.value) : undefined;
     const shown = Number(String(unitSel.closest('label')?.querySelector<HTMLInputElement>('[data-vary]')?.value ?? '').replace(',', '.'));
     if (!c || c.kind !== 'number' || !unit || !Number.isFinite(shown)) return renderVary();
-    return startPreset(presetGiven, { ...presetVals, [id]: Math.min(controlMax(c, boundedValues(presetGiven, presetVals)), Math.max(c.min, shown * unit.factor)) });
+    return startPreset(presetGiven, { ...presetVals, [id]: Math.min(controlMax(c, boundedValues(presetGiven, presetVals)), Math.max(c.min, fromShown(shown, unit))) });
   }
   const el = (e.target as HTMLElement).closest<HTMLInputElement | HTMLSelectElement>('[data-vary]');
   if (!el || !presetGiven?.vary) return;
   const c = presetGiven.vary.controls.find((x) => x.id === el.dataset['vary']);
   if (!c || c.kind === 'place') return;
   // A number is kept within the experiment's frame (and on its step, if it has one: step 0 — any value); put in a unit — turned into the control's own.
-  const shownIn = c.kind === 'number' ? c.units?.find((x) => x.id === el.closest('label')?.querySelector<HTMLSelectElement>('[data-vary-unit]')?.value) : undefined;
-  const raw = Number(String(el.value).replace(',', '.')) * (shownIn?.factor ?? 1);
+  const shownIn = c.kind === 'number' ? (unitsOfControl(c).find((x) => x.id === el.closest('label')?.querySelector<HTMLSelectElement>('[data-vary-unit]')?.value) ?? varyUnitOf(c, Number(presetVals[c.id] ?? c.value))) : undefined;
+  const typed = Number(String(el.value).replace(',', '.'));
+  const raw = shownIn ? fromShown(typed, shownIn) : typed;
   const value = c.kind === 'number' ? Math.min(controlMax(c, boundedValues(presetGiven, presetVals)), Math.max(c.min, c.step ? Math.round(raw / c.step) * c.step : raw)) : el.value;
   startPreset(presetGiven, { ...presetVals, [c.id]: Number.isFinite(value as number) || typeof value === 'string' ? value : c.value });
 });
@@ -3802,6 +3823,31 @@ $('#top-share').onclick = () => presetGiven && void shareExperiment(presetGiven,
 $('#top-sheet').onclick = () => $<HTMLButtonElement>('#exp-sheet').click();
 
 function buildHeader() {
+  // The system of units: the conditions of every experiment are offered in its units.
+  const units = $<HTMLSelectElement>('#units');
+  units.innerHTML = '';
+  for (const x of UNIT_SYSTEMS) units.append(el('option', { value: x, selected: x === unitSystem }, tl(locale, `unit-system-${x}`)));
+  units.setAttribute('aria-label', tl(locale, 'unit-system-label'));
+  units.title = tl(locale, 'unit-system-label');
+  units.onchange = () => {
+    unitSystem = units.value === 'imperial' ? 'imperial' : 'metric';
+    store.set('units', unitSystem);
+    varyUnits.clear();
+    buildHeader();
+    renderVary();
+  };
+  // The temperature scale: as the system has it, or one set apart.
+  const temp = $<HTMLSelectElement>('#temperature');
+  temp.innerHTML = '';
+  for (const x of TEMPERATURE_SCALES)
+    temp.append(el('option', { value: x, selected: x === temperatureScale }, x === 'auto' ? tl(locale, 'unit-temperature-auto', { unit: tl(locale, `unit-sym-${scaleOf(unitSystem, 'auto')}`) }) : tl(locale, `unit-sym-${x}`)));
+  temp.setAttribute('aria-label', tl(locale, 'unit-temperature-label'));
+  temp.title = tl(locale, 'unit-temperature-label');
+  temp.onchange = () => {
+    temperatureScale = TEMPERATURE_SCALES.find((x) => x === temp.value) ?? 'auto';
+    store.set('temperature', temperatureScale);
+    renderVary();
+  };
   const lang = $<HTMLSelectElement>('#language');
   lang.innerHTML = '';
   for (const l of LOCALES) lang.append(el('option', { value: l, selected: l === locale }, tl(l, 'language-name')));

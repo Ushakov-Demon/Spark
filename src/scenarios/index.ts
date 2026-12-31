@@ -10,6 +10,7 @@ export * from './protocol.js';
 export * from './lab-fixes.js';
 export * from './lab-knowledge.js';
 export * from './presets.js';
+export * from './control-units.js';
 export * from './choices.js';
 export * from './preset-answers.js';
 export * from './recording.js';

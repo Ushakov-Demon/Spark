@@ -4,7 +4,6 @@ import type { Preset } from '../../scenarios/presets.js';
 import { degC, timeText } from './shared.js';
 import { defineCard } from '../types.js';
 
-const SECONDS = [{ id: 's', factor: 1 }, { id: 'min', factor: 60 }];
 
 export const preset_read_thermometer: Preset = varied(
   {
@@ -31,9 +30,9 @@ export const preset_read_thermometer: Preset = varied(
     controls: [
       { id: 'water', label: msg('read-thermometer-water'), kind: 'number', unit: 'degC', min: 1, max: 99, step: 0, value: 45 },
       { id: 'room', label: msg('read-thermometer-room'), kind: 'number', unit: 'degC', min: 1, max: 60, step: 0, value: 22 },
-      { id: 't1', label: msg('read-thermometer-t1'), kind: 'number', unit: 's', min: 0, max: 3600, step: 0, value: 3, units: SECONDS },
-      { id: 't2', label: msg('read-thermometer-t2'), kind: 'number', unit: 's', min: 0, max: 3600, step: 0, value: 15, units: SECONDS },
-      { id: 't3', label: msg('read-thermometer-t3'), kind: 'number', unit: 's', min: 0, max: 3600, step: 0, value: 60, units: SECONDS },
+      { id: 't1', label: msg('read-thermometer-t1'), kind: 'number', unit: 's', min: 0, max: 3600, step: 0, value: 3 },
+      { id: 't2', label: msg('read-thermometer-t2'), kind: 'number', unit: 's', min: 0, max: 3600, step: 0, value: 15 },
+      { id: 't3', label: msg('read-thermometer-t3'), kind: 'number', unit: 's', min: 0, max: 3600, step: 0, value: 60 },
     ],
     build: (v) => {
       const water = Number(v['water']);

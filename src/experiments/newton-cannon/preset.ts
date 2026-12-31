@@ -4,8 +4,6 @@ import type { Preset } from '../../scenarios/presets.js';
 import { degText, kmText, speedText } from './shared.js';
 import { defineCard } from '../types.js';
 
-const SPEED = [{ id: 'm-per-s', factor: 1 }, { id: 'km-per-s', factor: 1000 }];
-const HEIGHT = [{ id: 'm', factor: 1 }, { id: 'km', factor: 1000 }];
 
 export const preset_newton_cannon: Preset = varied(
   {
@@ -31,12 +29,12 @@ export const preset_newton_cannon: Preset = varied(
     // Any mountain (from the ground up), any three speeds, any angle to the horizon (0 — Newton's own sideways shot);
     // and the «what if…» — faster still.
     controls: [
-      { id: 'h', label: msg('newton-cannon-h'), kind: 'number', unit: 'm', min: 0, max: 1e8, step: 0, value: 200_000, units: HEIGHT },
+      { id: 'h', label: msg('newton-cannon-h'), kind: 'number', unit: 'm', min: 0, max: 1e8, step: 0, value: 200_000 },
       { id: 'angle', label: msg('newton-cannon-angle'), kind: 'number', unit: 'deg', min: -90, max: 90, step: 0, value: 0 },
-      { id: 'v1', label: msg('newton-cannon-v1'), kind: 'number', unit: 'm-per-s', min: 0, max: 1e5, step: 0, value: 3000, units: SPEED },
-      { id: 'v2', label: msg('newton-cannon-v2'), kind: 'number', unit: 'm-per-s', min: 0, max: 1e5, step: 0, value: 6000, units: SPEED },
-      { id: 'v3', label: msg('newton-cannon-v3'), kind: 'number', unit: 'm-per-s', min: 0, max: 1e5, step: 0, value: 7800, units: SPEED },
-      { id: 'v4', label: msg('newton-cannon-v4'), kind: 'number', unit: 'm-per-s', min: 0, max: 1e5, step: 0, value: 10_000, units: SPEED },
+      { id: 'v1', label: msg('newton-cannon-v1'), kind: 'number', unit: 'm-per-s', min: 0, max: 1e5, step: 0, value: 3000 },
+      { id: 'v2', label: msg('newton-cannon-v2'), kind: 'number', unit: 'm-per-s', min: 0, max: 1e5, step: 0, value: 6000 },
+      { id: 'v3', label: msg('newton-cannon-v3'), kind: 'number', unit: 'm-per-s', min: 0, max: 1e5, step: 0, value: 7800 },
+      { id: 'v4', label: msg('newton-cannon-v4'), kind: 'number', unit: 'm-per-s', min: 0, max: 1e5, step: 0, value: 10_000 },
     ],
     build: (v) => {
       const h = Number(v['h']);

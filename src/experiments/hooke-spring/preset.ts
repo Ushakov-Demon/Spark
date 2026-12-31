@@ -23,7 +23,7 @@ export const preset_hooke_spring: Preset = varied(
     controls: [
       { id: 'spring', label: msg('hooke-spring-controls-label'), kind: 'choice', options: [ch('25', msg('hooke-spring-controls-options')), ch('15', msg('hooke-spring-controls-options-2'))], value: '25' },
       // One weight, the same each time: from what the ruler still tells, up to what all of them stretch the spring to its longest.
-      { id: 'mass', label: msg('hooke-spring-mass'), kind: 'number', unit: 'kg', min: 0.01, max: heaviestWeight(25), maxBy: (v) => heaviestWeight(Number(v['spring'])), step: 0, value: 0.1, units: [{ id: 'g', factor: 0.001 }, { id: 'kg', factor: 1 }] },
+      { id: 'mass', label: msg('hooke-spring-mass'), kind: 'number', unit: 'kg', min: 0.01, max: heaviestWeight(25), maxBy: (v) => heaviestWeight(Number(v['spring'])), step: 0, value: 0.1 },
     ],
     build: (v) => {
       const stiffness = Number(v['spring']);

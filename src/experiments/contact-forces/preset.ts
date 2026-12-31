@@ -26,9 +26,9 @@ export const preset_contact_forces: Preset = varied(
   {
     // (From 1 cm: nearer, the ball is no longer small beside the distance. Any gap beyond, any weight.)
     controls: [
-      { id: 'gap', label: msg('contact-forces-gap'), kind: 'number', unit: 'm', min: 0.01, max: 1, step: 0, value: 0.02, units: [{ id: 'cm', factor: 0.01 }, { id: 'm', factor: 1 }] },
+      { id: 'gap', label: msg('contact-forces-gap'), kind: 'number', unit: 'm', min: 0.01, max: 1, step: 0, value: 0.02 },
       { id: 'magnet', label: msg('contact-forces-magnet-label'), kind: 'choice', value: 'ferrite', options: TOUCH_MAGNETS.map((m) => ch(m, msg(`contact-forces-magnet-${m}`))) },
-      { id: 'mass', label: msg('contact-forces-mass'), kind: 'number', unit: 'kg', min: 0.001, max: 1e6, step: 0, value: 0.3, units: [{ id: 'g', factor: 0.001 }, { id: 'kg', factor: 1 }, { id: 't', factor: 1000 }] },
+      { id: 'mass', label: msg('contact-forces-mass'), kind: 'number', unit: 'kg', min: 0.001, max: 1e6, step: 0, value: 0.3 },
     ],
     build: (v) => {
       const gap = Number(v['gap']);
