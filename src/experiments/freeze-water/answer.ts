@@ -1,14 +1,14 @@
 import { sig } from '../../explain/format.js';
 import { msg, t as tl } from '../../knowledge/messages.js';
-import { CW, duration as D, firstIce, LF_KJ, reachedAt } from '../../scenarios/answer-kit.js';
+import { cooledTo, CW, duration as D, K0, LF_KJ, reachedAt } from '../../scenarios/answer-kit.js';
 import { both } from '../../scenarios/preset-kit.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 
 export const answer_freeze_water = ({ steps }: PresetRun): PresetAnswer => {
   const s = steps[0]!;
-  const total = reachedAt(s);
-  const ice = firstIce(s);
-  const cool = ice?.at ?? total;
+  // (So much water that the run ends before it is all ice: the model tells how long the rest would take.)
+  const total = reachedAt(s) + (s.status.kind === 'will-reach' ? s.status.after : 0);
+  const cool = cooledTo(s, K0) ?? total;
   const freeze = Math.max(0, total - cool);
   const degrees = Math.round((LF_KJ * 1000) / CW);
   return {

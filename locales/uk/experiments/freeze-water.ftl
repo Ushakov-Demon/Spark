@@ -1,7 +1,9 @@
 ## freeze-water
 
 freeze-water-title = Скільки замерзає вода в морозилці?
-freeze-water-question = Як гадаєш, що триває довше: охолодити воду до 0 °C чи потім перетворити її на лід?
+freeze-water-question-of = У морозилку (−18 °C) ставимо { $water } води при { $from }. Як гадаєш, що триває довше: охолодити воду до 0 °C чи потім перетворити її на лід?
+freeze-water-water = Скільки води
+freeze-water-from = Початкова температура
 freeze-water-choices = Охолодити до 0 °C
 freeze-water-choices-2 = Перетворити на лід
 freeze-water-choices-3 = Приблизно однаково

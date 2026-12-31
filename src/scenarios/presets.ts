@@ -79,6 +79,11 @@ export interface Preset {
   readonly predict?: boolean;
   /** How the run ends in the model (checked by tests). */
   readonly expect: LabStatus['kind'];
+  /**
+   * Other honest endings at the ends of its conditions: a hob too weak for so much water — it stalls, losing as much
+   * heat as it gets. The answer tells of them; the tests and the page take them as meant, not as failures.
+   */
+  readonly alsoExpect?: readonly LabStatus['kind'][];
   /** What may be changed before the start, and how the experiment is built from it. */
   readonly vary?: PresetVary;
 }

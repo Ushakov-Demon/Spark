@@ -1058,7 +1058,7 @@ function setHeadline() {
     }, 30);
   }
   // In a ready-made experiment, ending the way it is meant to (sea water freezing only partly) is not a failure.
-  const expected = preset && !history.length && status.kind === preset.expect && status.kind !== 'reached';
+  const expected = preset && !history.length && (status.kind === preset.expect || !!preset.alsoExpect?.includes(status.kind)) && status.kind !== 'reached';
   headline = () => [
     ...labSummary(p, result, status, ctx()).map((b) => (expected && b.kind === 'summary' && b.tone === 'failure' ? { ...b, tone: 'neutral' as const } : b)),
     ...(actionUses(p.action) !== 'cooler' || expectation

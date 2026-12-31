@@ -22,7 +22,12 @@ export const answer_heat_of_solution = ({ steps }: PresetRun): PresetAnswer => {
   });
   const sign = (b: { start: number; extreme: number } | undefined) => (!b ? 0 : b.extreme < b.start - 0.5 ? -1 : b.extreme > b.start + 0.5 ? 1 : 0);
   const [a, b] = [beakers[0], beakers[1]];
-  const correct = sign(a) < 0 && sign(b) < 0 ? 'both-cold' : sign(a) < 0 && sign(b) > 0 ? 'cold-hot' : sign(a) > 0 && sign(b) > 0 ? 'both-hot' : 'same';
+  const way = (n: number) => (n < 0 ? 'cold' : n > 0 ? 'hot' : 'flat');
+  // The choice that matches the run in the most beakers (one may barely change with the amounts chosen); a tie goes
+  // to the one listed first, the chemistry of the usual pair.
+  const options = [['cold-hot', -1, 1], ['both-cold', -1, -1], ['both-hot', 1, 1], ['same', 0, 0]] as const;
+  const score = ([, x, y]: (typeof options)[number]) => Number(x === sign(a)) + Number(y === sign(b));
+  const correct = options.reduce((best, o) => (score(o) > score(best) ? o : best))[0];
   const name = (id: string, l: Locale) => ((COMPONENTS[id as keyof typeof COMPONENTS] ? form(COMPONENTS[id as keyof typeof COMPONENTS].name, 'genitive')[l] : id));
   const hs = (id: string) => COMPONENTS[id as keyof typeof COMPONENTS]?.inWater?.enthalpyOfSolution?.value ?? 0;
   const line = (x: (typeof beakers)[number], l: Locale) => {
@@ -34,7 +39,8 @@ export const answer_heat_of_solution = ({ steps }: PresetRun): PresetAnswer => {
   return {
     ...(a && b ? { correct } : {}),
     why: msg('heat-of-solution-answer-why'),
-    say: msg('heat-of-solution-answer-say'),
+    // What each beaker did, told apart: with the amounts the student chose, either may barely change.
+    say: msg('heat-of-solution-answer-say', { a: way(sign(a)), b: way(sign(b)) }),
     text: both((l) =>
       tl(l, 'heat-of-solution-answer-text', { value: beakers.map((x) => line(x, l)).join(' ') }),
     ),

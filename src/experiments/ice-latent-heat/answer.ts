@@ -2,7 +2,8 @@ import { COMPONENTS } from '../../components/index.js';
 import { sig } from '../../explain/format.js';
 import type { Locale } from '../../knowledge/i18n.js';
 import { msg, t as tl } from '../../knowledge/messages.js';
-import { blockOf, cupHeatGiven, CW, K0, LF_KJ, readingsOf as of, sampleTemp as temp } from '../../scenarios/answer-kit.js';
+import { blockOf, cupHeatGiven, CW, grams, K0, LF_KJ, readingsOf as of, sampleTemp as temp } from '../../scenarios/answer-kit.js';
+import { isThermalBody } from '../../domains/thermal/entities.js';
 import { both, WATER } from '../../scenarios/preset-kit.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 
@@ -23,6 +24,18 @@ export const answer_ice_latent_heat = ({ steps }: PresetRun): PresetAnswer => {
   const table = LF_KJ * 1000;
   const correct = Math.abs(naive - table) / table < 0.05 ? 'table' : naive < table ? 'less' : 'more';
   const kJ = (j: number, l: Locale) => `${sig(j / 1000, 3, l)} ${tl(l, 'unit-sym-kJ-per-kg')}`;
+  // Too little warm water for so much ice: some of it is still ice at the end, so the heat went to only part of it —
+  // the balance would give a λ far too small.
+  const piece = Object.values(s.result.final.entities).find((e) => isThermalBody(e) && e.id.startsWith('sample+'));
+  const left = piece && isThermalBody(piece) ? (piece.state.solidFraction ?? 0) * piece.params.mass : 0;
+  if (left > 1e-6) {
+    return {
+      correct: 'less',
+      why: msg('ice-latent-heat-answer-why'),
+      say: both((l) => tl(l, 'ice-latent-heat-answer-left-say', { left: grams(left, l) })),
+      text: both((l) => tl(l, 'ice-latent-heat-answer-left-text', { left: grams(left, l), ice: grams(mi, l), th: sig(th, 2, l) })),
+    };
+  }
   return {
     correct,
     why: msg('ice-latent-heat-answer-why'),

@@ -2,7 +2,16 @@
 
 road-salt-ask = Чи замерзне морська вода так само, як прісна?
 road-salt-title = Чому взимку дороги посипають сіллю?
-road-salt-question = Постав морську воду в морозилку на −18 °C. Чи замерзне вона так само, як прісна?
+road-salt-question-of = Постав { $water } { $salty ->
+        [salt-water-10] соляного розчину 10 %
+        [salt-water-20] соляного розчину 20 %
+       *[other] морської води
+    } в морозилку на −18 °C. Чи замерзне { $salty ->
+        [sea-water] вона
+       *[other] він
+    } так само, як прісна вода?
+road-salt-water = Скільки води
+road-salt-salty = Яка солона
 road-salt-choices = Так, як прісна
 road-salt-choices-2 = Замерзне лише частина
 road-salt-choices-3 = Зовсім не замерзне

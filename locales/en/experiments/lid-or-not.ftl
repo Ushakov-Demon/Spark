@@ -1,7 +1,9 @@
 ## lid-or-not
 
 lid-or-not-title = Why does a pot need a lid?
-lid-or-not-question = We boil water in a pot with a lid, then the same pot with the same water but without the lid. Where do you think the water boils sooner — and why?
+lid-or-not-question-of = We bring { $water } of water from { $from } to the boil in a pot with a lid, and then the same pot with the same water but no lid. Where do you think the water boils sooner — and why?
+lid-or-not-water = How much water
+lid-or-not-from = Starting temperature
 lid-or-not-plan-label = Take the same pot of water — without the lid
 lid-or-not-choices = It boils sooner with a lid
 lid-or-not-choices-2 = Sooner without a lid

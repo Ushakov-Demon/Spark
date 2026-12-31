@@ -2,7 +2,12 @@
 
 supersaturated-ask = What happens to the solution as it cools — and when a crystal is dropped in?
 supersaturated-title = What will one crystal do?
-supersaturated-question = A test tube holds 20 g of sodium acetate and 4 mL of water: most of the crystals do not dissolve. We heat it over a spirit lamp to 70 °C until all of it dissolves and let it cool in the room. Then we drop a tiny crystal of sodium acetate into the solution. What will happen?
+supersaturated-question-of = A test tube holds { $acetate } of sodium acetate and { $water } of water. We heat it { $flame ->
+        [bunsen-burner] on a Bunsen burner
+       *[other] over a spirit lamp
+    } to 70 °C and let it cool in the room. Then we drop a tiny crystal of sodium acetate into the solution. What will happen?
+supersaturated-acetate = How much sodium acetate
+supersaturated-water = How much water
 supersaturated-plan-label = Cool in the room to 22 °C
 supersaturated-plan-label-2 = A seed crystal
 supersaturated-plan-label-3 = Watch the thermometer

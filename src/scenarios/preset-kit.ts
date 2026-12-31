@@ -90,6 +90,16 @@ export function vesselFor<V extends { readonly vessel: keyof typeof VESSELS; rea
   return { ...base, size, liters };
 }
 
+/** Is the vessel for this volume one made to size (past the catalogue's largest) — a larger setup altogether? */
+export const madeToSize = (base: { readonly vessel: keyof typeof VESSELS }, liters: number): boolean => !VESSELS[base.vessel].spec.sizes.some((s) => s >= liters / FILL_AT_MOST);
+
+/**
+ * The flame for a sample in a test tube or a crucible: the spirit lamp for what the lab's own vessels hold, the Bunsen
+ * burner for a larger vessel (kilograms of tin are not melted over a spirit lamp — it would never get there).
+ */
+export const flameFor = (base: { readonly vessel: keyof typeof VESSELS }, liters: number) =>
+  madeToSize(base, liters) ? ({ id: 'bunsen-burner', rating: 1500, knob: 1 } as const) : ({ id: 'spirit-lamp', rating: 100, knob: 1 } as const);
+
 /** A volume for a card's text: «250 мл», «1,5 л». */
 export const litresText = (liters: number) => (l: Locale): string => (liters < 1 ? `${sig(liters * 1000, 3, l)} ${t(l, 'unit-sym-mL')}` : `${sig(liters, 3, l)} ${t(l, 'unit-sym-L')}`);
 /** A mass for a card's text: «20 г», «1,5 кг». */

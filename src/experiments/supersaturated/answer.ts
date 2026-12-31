@@ -39,7 +39,7 @@ export const answer_supersaturated = ({ steps }: PresetRun): PresetAnswer => {
   return {
     ...(correct ? { correct } : {}),
     why: msg('supersaturated-answer-why'),
-    say: both((l) => tl(l, 'supersaturated-answer-say', { peak: C(peak, l) })),
+    say: both((l) => tl(l, correct === 'on-cooling' ? 'supersaturated-answer-say-on-cooling' : correct === 'nothing' ? 'supersaturated-answer-say-nothing' : correct === 'cold' ? 'supersaturated-answer-say-cold' : 'supersaturated-answer-say', { peak: C(peak, l) })),
     text: both((l) =>
       tl(l, 'supersaturated-answer-text', { tCool: C(tCool, l), satCool: sig(satCool * 1000, 2, l), mass: sig((cooled?.mass ?? 0) / Math.max(satCool, 1e-9), 2, l), crystalsAtPeak: sig(crystalsAtPeak * 1000, 2, l), excess: sig(excess * 1000, 2, l), moles: sig(moles, 2, l), q: sig(q, 2, l), h: sig(h, 4, l), peak: C(peak, l) }),
     ),

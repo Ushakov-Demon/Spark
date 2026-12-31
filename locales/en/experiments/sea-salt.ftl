@@ -1,7 +1,9 @@
 ## sea-salt
 
 sea-salt-title = Sea water by hand: where does the salt go?
-sea-salt-question = Dissolve salt in water, then boil the water away. How much salt stays on the bottom?
+sea-salt-question-of = Dissolve { $salt } of salt in { $water } of water, then boil the water away. How much salt is left on the bottom?
+sea-salt-salt = How much salt
+sea-salt-water = How much water
 sea-salt-choices = All the salt
 sea-salt-choices-2 = Only part of it
 sea-salt-choices-3 = None — it evaporates with the water

@@ -44,6 +44,10 @@ export const amps = (amps: number, l: Locale) =>
 export const quantity = (v: number, unit: string, l: Locale) => formatQuantity(v, unit, { locale: l, level: 'school' });
 /** When a step reached its goal, s from its start (or how long it ran). */
 export const reachedAt = (s: Step) => (s.status.kind === 'reached' || s.status.kind === 'decomposes' ? s.status.at : s.result.final.time - s.result.initial.time);
+/** When a step reached its goal, s from its start; Infinity — it never did (it stalled: the heater too weak for so much). */
+export const goalTime = (s: Step) => (s.status.kind === 'reached' || s.status.kind === 'decomposes' ? s.status.at : Infinity);
+/** A time to the goal in words — or that it never got there. */
+export const durationOrNever = (t: number, l: Locale) => (Number.isFinite(t) ? formatDuration(t, l) : tl(l, 'answer-kit-never'));
 /** The sample's temperature in a state, K. */
 export const sampleTemp = (st: SystemState) => sampleOf(st).state.temperature;
 /** The sample's mass in a state, kg (a solution's water and salt together). */
@@ -61,6 +65,21 @@ export const CW = COMPONENTS.water.phases.liquid!.specificHeat!.value;
 export function firstIce(s: Step): { at: number; T: number } | undefined {
   const x = s.result.samples.find((st) => (sampleOf(st).state.solidFraction ?? 0) > 0);
   return x ? { at: x.time - s.result.initial.time, T: sampleTemp(x) } : undefined;
+}
+/**
+ * When the sample first came down to a temperature `T` (K) — its freezing point — s from the step start: between the
+ * two samples around it, by its temperature (a small amount does it all within one sample). Undefined — never.
+ */
+export function cooledTo(s: Step, T: number): number | undefined {
+  const states = [s.result.initial, ...s.result.samples];
+  const i = states.findIndex((st) => sampleTemp(st) <= T + 1e-6 || (sampleOf(st).state.solidFraction ?? 0) > 0);
+  if (i < 0) return undefined;
+  const at = (st: SystemState) => st.time - s.result.initial.time;
+  if (i === 0) return 0;
+  const [a, b] = [states[i - 1]!, states[i]!];
+  const [Ta, Tb] = [sampleTemp(a), sampleTemp(b)];
+  const k = Ta > Tb ? Math.min(1, Math.max(0, (Ta - T) / (Ta - Tb))) : 1;
+  return at(a) + k * (at(b) - at(a));
 }
 /** How long the solid fraction was between 0 and 1 (a melting or freezing plateau), s. */
 export function plateau(s: Step): number {

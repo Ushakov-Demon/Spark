@@ -2,7 +2,8 @@
 
 salt-in-pot-ask = Will the salt melt in a pot on the gas?
 salt-in-pot-title = Will salt melt in a pot?
-salt-in-pot-question = Pour table salt into a steel pot and put it on full gas. Salt melts at 801 °C. What will happen?
+salt-in-pot-question-of = Pour { $mass } of table salt into a steel pot and put it on full gas. Salt melts at 801 °C. What will happen?
+salt-in-pot-mass = How much salt
 salt-in-pot-plan-label = Pour the salt into a porcelain crucible
 salt-in-pot-plan-label-2 = Into a muffle furnace at 900 °C
 salt-in-pot-choices = It melts if you wait

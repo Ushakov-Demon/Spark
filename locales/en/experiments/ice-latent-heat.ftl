@@ -2,7 +2,11 @@
 
 ice-latent-heat-ask = Will the experiment give the table value of λ for ice?
 ice-latent-heat-title = How much heat does it take to melt ice?
-ice-latent-heat-question = We pour 150 g of warm water into a calorimeter and wait until it warms up together with the water. Then we drop in 20 g of ice (−1 °C) and wait until the ice melts and the temperature settles. From the heat balance we find the specific latent heat of fusion of ice λ. Will it come out as in the table?
+ice-latent-heat-question-of = We pour { $water } of water at { $warm } into the calorimeter and wait until it has warmed up with it. Then we drop in { $ice } of ice ({ $cold }) and wait until the temperature settles. From the heat balance we find the specific heat of melting of ice, λ. Will it come out as in the table?
+ice-latent-heat-water = How much warm water
+ice-latent-heat-warm = Its temperature
+ice-latent-heat-ice = How much ice
+ice-latent-heat-cold = Ice temperature
 ice-latent-heat-plan-label = Ice
 ice-latent-heat-plan-label-2 = Wait for the ice to melt
 ice-latent-heat-choices = Yes, ≈ 334 kJ/kg

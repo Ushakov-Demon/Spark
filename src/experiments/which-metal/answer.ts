@@ -22,7 +22,8 @@ export const answer_which_metal = ({ steps, simulation }: PresetRun): PresetAnsw
   const [alT, cuT] = [balance(cAl), balance(cCu)];
   return {
     why: msg('which-metal-answer-why'),
-    say: both((l) => ((al > cu ? tl(l, 'which-metal-answer-say') : tl(l, 'which-metal-answer-say-2')))),
+    // (A block too small to tell them apart: within 0.3 °C it is «the same».)
+    say: both((l) => (Math.abs(al - cu) <= 0.3 ? tl(l, 'which-metal-answer-say-same') : al > cu ? tl(l, 'which-metal-answer-say') : tl(l, 'which-metal-answer-say-2'))),
     text: both((l) =>
       tl(l, 'which-metal-answer-text', { al: C(al, l), cu: C(cu, l), cAl: sig(cAl, 3, l), cCu: sig(cCu, 3, l), cAl2: ratio(cAl, cCu, l), alT: C(alT, l), cuT: C(cuT, l) }),
     ),

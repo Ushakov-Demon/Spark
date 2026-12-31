@@ -1,7 +1,9 @@
 ## sea-salt
 
 sea-salt-title = Морська вода своїми руками: куди дінеться сіль?
-sea-salt-question = Розчини сіль у воді, а потім випари воду. Скільки солі залишиться на дні?
+sea-salt-question-of = Розчини { $salt } солі в { $water } води, а потім випари воду. Скільки солі залишиться на дні?
+sea-salt-salt = Скільки солі
+sea-salt-water = Скільки води
 sea-salt-choices = Уся сіль
 sea-salt-choices-2 = Лише частина
 sea-salt-choices-3 = Нічого — вона випарується з водою

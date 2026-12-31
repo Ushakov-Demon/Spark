@@ -1,7 +1,11 @@
 ## stearic-cooling
 
 stearic-cooling-title = How does stearic acid set?
-stearic-cooling-question = Melt stearic acid in a test tube over a spirit lamp, then let it cool in the room. What happens to the temperature while the melt sets?
+stearic-cooling-question-of = Melt { $mass } of stearic acid in a test tube { $flame ->
+        [bunsen-burner] on a Bunsen burner
+       *[other] over a spirit lamp
+    }, then let it cool in the room. What happens to the temperature while the melt sets?
+stearic-cooling-mass = How much stearic acid
 stearic-cooling-plan-label = Cool in the room
 stearic-cooling-choices = It holds still until it has all set
 stearic-cooling-choices-2 = It falls steadily

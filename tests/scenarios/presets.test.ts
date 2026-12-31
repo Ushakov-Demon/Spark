@@ -312,7 +312,7 @@ describe('ready-made experiments with values to change', () => {
     const q = withValues(p, v);
     expect(labSetup(q.params).warnings, _n).toEqual([]);
     const { out, answer } = run(q);
-    expect(out.find((o) => o.step.kind === 'operation')?.status?.kind, _n).toBe(q.expect);
+    expect([q.expect, ...(q.alsoExpect ?? [])], _n).toContain(out.find((o) => o.step.kind === 'operation')?.status?.kind);
     for (const l of ['uk', 'en'] as const) expect(answer.text[l], `${_n} ${l}`).not.toMatch(/NaN|Infinity|undefined|—$/);
     if (q.choices && !q.choiceTable) expect(q.choices.map((c) => c.id), _n).toContain(answer.correct);
     if (process.env['SHOW_ANSWERS']) console.log(`[${_n}] ${answer.say.uk} (${answer.correct})`);
