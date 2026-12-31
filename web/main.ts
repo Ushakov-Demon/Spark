@@ -157,6 +157,7 @@ import { annotate, installFootnotes } from './terms.js';
 import type { BenchView } from './graphics/scene/bench.js';
 import { LIBRARY_PAGES, LIBRARY_UI, libraryHtml, libraryRoute, otherLocale, type LibraryPage } from './library.js';
 import { createChooser, fly, type ChoiceCard, type ChooserStage } from './chooser.js';
+import { variantStepper } from './variants.js';
 import { deviceSvg } from './graphics/scene/devices.js';
 import { baseFor, vesselGeom } from './graphics/scene/vessels.js';
 import { H, W } from './graphics/scene/constants.js';
@@ -266,7 +267,7 @@ let doneRecord: Omit<StepRecord, 'adds'> | null = null;
 /** A ready-made experiment in progress: its question and the steps still to do. */
 let preset: Preset | null = null;
 /** Setting the table up over it, thing by thing (see «choosing over the table»). */
-type AssemblyStage = 'what' | 'action' | 'device' | 'vessel' | 'material' | 'substance';
+type AssemblyStage = 'what' | 'action' | 'device' | 'vessel' | 'substance';
 let assembly: { readonly stages: readonly AssemblyStage[]; at: number; readonly placed: Set<'device' | 'vessel' | 'liquid'>; readonly edit: boolean } | null = null;
 /** The row of things to add during the experiment is shown. */
 let adding = false;
@@ -2773,9 +2774,9 @@ $('#look-back').addEventListener('click', (e) => {
  * Afterwards «✎ Змінити» (or a click on the device or the vessel) changes one of them.
  */
 const stage = scene.element.querySelector<HTMLElement>('.scene-stage')!;
-const chooser = createChooser(stage, () => ({ prev: t().choose.prev, next: t().choose.next, close: t().choose.close }));
+const chooser = createChooser(stage, () => ({ prev: t().choose.prev, next: t().choose.next, close: t().choose.close, up: t().choose.up, down: t().choose.down }));
 /** Where each stage's choice stands on the table (the action and "what to change" stand nowhere). */
-const TARGET: Partial<Record<AssemblyStage, 'device' | 'vessel' | 'liquid'>> = { device: 'device', vessel: 'vessel', material: 'vessel', substance: 'liquid' };
+const TARGET: Partial<Record<AssemblyStage, 'device' | 'vessel' | 'liquid'>> = { device: 'device', vessel: 'vessel', substance: 'liquid' };
 
 /** The picture over the table: the device as it is drawn on the table, an empty vessel, a bottle or a block. */
 function choicePic(c: Choice): string {
@@ -2797,13 +2798,6 @@ function actionChoices(): Choice[] {
   const sub = substance();
   return LAB_ACTIONS.filter((a) => !started || (OPERATIONS[a].accepts?.(sub) ?? true)).map((a) => ({ key: a, name: OPERATIONS[a].label, look: { action: a }, selected: a === params.action, pick: () => setAction(a) }));
 }
-/** The vessel's materials, if it is made of more than one. */
-function materialChoices(): Choice[] {
-  const fit = experimentStarted() ? undefined : vesselsFor(params).find((f) => f.vessel.id === params.vessel);
-  if (!fit || fit.materials.length < 2) return [];
-  const shape = (fit.vessel.look ?? 'pot') as VesselShape;
-  return fit.materials.map((m) => ({ key: m, name: localized((l: Locale) => UI[l].materials[m] ?? m), look: { vessel: shape, material: m }, selected: m === params.material, pick: () => pickParams({ ...params, material: m }, freshSetup) }));
-}
 const flat = (gs: readonly ChoiceGroup[]) => gs.flatMap((g) => g.items);
 function choicesFor(at: Exclude<AssemblyStage, 'what'>): { title: string; choices: Choice[] } {
   const u = t();
@@ -2812,31 +2806,7 @@ function choicesFor(at: Exclude<AssemblyStage, 'what'>): { title: string; choice
     const d = deviceChoices();
     return { title: d.title, choices: flat(d.groups) };
   }
-  if (at === 'vessel') {
-    // Each vessel in each of its materials: chosen and put down at once.
-    const fits = experimentStarted() ? [] : vesselsFor(params);
-    const volume = (l: number) => (l < 1 ? `${Math.round(l * 1000)} ${u.ml}` : `${sig(l, 4, locale)} ${u.liters}`);
-    const choices = flat(vesselChoices()).flatMap((c) => {
-      const f = fits.find((x) => x.vessel.id === c.key);
-      if (!f || !('vessel' in c.look)) return [c];
-      const shape = c.look.vessel;
-      return f.materials.map((m): Choice => ({
-        ...c,
-        key: `${c.key}|${m}`,
-        // (The material in the name: the pictures at the sides show no notes.)
-        name: f.materials.length > 1 ? msg('main-name-material', { name: (l: Locale) => c.name[l], materials: (l: Locale) => UI[l].materials[m] ?? m }) : c.name,
-        note: `${volume(f.sizes[0]!)}${f.sizes.length > 1 ? `–${volume(f.sizes.at(-1)!)}` : ''}`,
-        look: { vessel: shape, material: m },
-        selected: c.selected && m === params.material,
-        pick: () => {
-          c.pick();
-          if (params.material !== m) pickParams({ ...params, material: m }, freshSetup);
-        },
-      }));
-    });
-    return { title: u.vessel, choices };
-  }
-  if (at === 'material') return { title: u.material, choices: materialChoices() };
+  if (at === 'vessel') return { title: u.vessel, choices: flat(vesselChoices()) };
   return { title: u.substance, choices: flat(substanceChoices()).filter((x) => x.sample) };
 }
 
@@ -2877,9 +2847,10 @@ function showAssembly() {
       note: x.note,
       pic: choicePic(x),
       action: 'substance' in x.look ? (x.look.substance.category.startsWith('liquid.') ? u.choose.pour : u.choose.putIn) : at === 'action' ? '' : u.choose.put,
+      variants: x.variants ? { labels: x.variants.labels, at: x.variants.at } : undefined,
     })),
   };
-  chooser.show(view, (card, pic) => void place(choices.find((x) => x.key === card.key)!, pic, at), endAssembly);
+  chooser.show(view, (card, pic, variant) => void place(choices.find((x) => x.key === card.key)!, pic, at, variant), endAssembly);
 }
 /** "What to change?": the action, the device, the vessel, its material, the substance — each as it is now. */
 function showWhat() {
@@ -2890,13 +2861,14 @@ function showWhat() {
     // (Nothing to change it to — under way, a vessel with one material.)
     return x && choices.length > 1 ? { key: at, name: title, note: tr(x.name, locale), pic: choicePic(x), action: u.choose.change } : null;
   };
-  const cards = (['action', 'device', 'vessel', 'material', 'substance'] as const).map(now).filter((c): c is ChoiceCard => !!c);
+  const cards = (['action', 'device', 'vessel', 'substance'] as const).map(now).filter((c): c is ChoiceCard => !!c);
   render();
   chooser.show({ title: u.choose.what, start: 0, cards }, (card) => startAssembly(card.key as AssemblyStage, true), endAssembly);
 }
 /** The chosen thing is set on the table (still not drawn), flies to where it now stands, and shows. */
-async function place(x: Choice, pic: HTMLElement, at: AssemblyStage) {
-  x.pick();
+async function place(x: Choice, pic: HTMLElement, at: AssemblyStage, variant?: number) {
+  if (variant !== undefined && x.variants) x.variants.choose(variant);
+  else x.pick();
   if (!assembly) return;
   const target = TARGET[at];
   if (target) {
@@ -3051,7 +3023,7 @@ function buildShelf() {
     return el('label', { className: 'mini-field' }, el('span', {}, f.label), f.input);
   };
   /** One selectable card with a picture; the "i" button opens the reference card. */
-  const card = (o: { name: LocalizedText; note?: string | undefined; badge?: string; selected: boolean; pic: string; ref?: string; onPick: () => void }) => {
+  const card = (o: { name: LocalizedText; note?: string | undefined; badge?: string; selected: boolean; pic: string; ref?: string; variants?: Choice['variants']; onPick: () => void }) => {
     const li = el('li', { className: 'card-li' });
     const b = el('button', { type: 'button', className: `card-item${o.selected ? ' selected' : ''}` });
     b.setAttribute('aria-pressed', String(o.selected));
@@ -3066,6 +3038,16 @@ function buildShelf() {
       if (!was) render();
     };
     li.append(b);
+    // Its variants (sizes, models, strengths): turning them picks that one.
+    if (o.variants && o.variants.labels.length > 1) {
+      const v = o.variants;
+      li.classList.add('has-variants');
+      li.append(variantStepper(v, (i) => {
+        tableSet = true;
+        closeChooser();
+        v.choose(i);
+      }, { up: u.choose.up, down: u.choose.down }));
+    }
     if (o.ref) {
       const info = el('button', { type: 'button', className: 'info', title: u.reference }, 'i');
       info.setAttribute('aria-label', `${u.reference}: ${tr(o.name, locale)}`);
@@ -3180,7 +3162,7 @@ function buildShelf() {
 
   // 2. The device — it decides which vessels can be used.
   const devPic = (look: string | undefined) => `<span class="dev-pic">${icon(look, 'ic huge')}</span>`;
-  const asCard = (c: Choice, pic: string) => card({ name: c.name, note: c.note, ...(c.badge ? { badge: c.badge } : {}), ...(c.ref ? { ref: c.ref } : {}), selected: c.selected, pic, onPick: c.pick });
+  const asCard = (c: Choice, pic: string) => card({ name: c.name, note: c.note, ...(c.badge ? { badge: c.badge } : {}), ...(c.ref ? { ref: c.ref } : {}), ...(c.variants ? { variants: c.variants } : {}), selected: c.selected, pic, onPick: c.pick });
   const shelfPicOf = (c: Choice) => ('device' in c.look ? devPic(c.look.icon) : 'vessel' in c.look ? vesselPreview(c.look.vessel, c.look.material, liquidKindOf(sub)) : 'action' in c.look ? devPic(OPERATIONS[c.look.action].icon) : shelfPic(c.look.substance));
   const cardsOf = (groups: readonly ChoiceGroup[]) => groups.map((g) => ({ label: g.label, cards: g.items.map((c) => asCard(c, shelfPicOf(c))) }));
   const devices = deviceChoices(matches);
@@ -3202,12 +3184,7 @@ function buildShelf() {
           params = { ...params, cooler: { ...params.cooler!, setpoint: sp } };
         }, stepChanged)]
       : [];
-    const detail = furnace ? furnaceDetail : h && params.heater && h.spec.ratings.length > 1
-      ? [el('span', { className: 'muted small' }, u.model), chips(h.spec.ratings.map((r) => [String(r), formatQuantity(r, 'W', { locale, level: 'school' })] as const), String(params.heater.rating), (r) => {
-          lastHeater = { ...params.heater!, rating: Number(r) };
-          pick({ ...params, heater: lastHeater }, stepChanged);
-        })]
-      : [];
+    const detail = furnace ? furnaceDetail : [];
     section('device', devices.title, h ? tr(h.name, locale) : furnace ? tr(furnace.name, locale) : u.justRoom, ...familyShelf('device', cardsOf(devices.groups), detail));
   } else {
     const cool = params.cooler ? COOLERS[params.cooler.id] : undefined;
@@ -3256,16 +3233,6 @@ function buildShelf() {
       started || !fit
         ? [el('p', { className: 'muted small' }, started ? u.lockedDuringExperiment : '')]
         : [
-            el('span', { className: 'muted small' }, u.size),
-            chips(fit.sizes.map((z) => [String(z), volume(z)] as const), String(params.size), (z) => {
-              const size = Number(z);
-              const q = { ...params, size, liters: params.liters <= size ? params.liters : round(size * 0.7, size < 0.1 ? 3 : 2) };
-              delete (q as { vesselMass?: number }).vesselMass;
-              pick(q, rebuild);
-            }),
-            ...(fit.materials.length > 1
-              ? [el('span', { className: 'muted small' }, u.material), chips(fit.materials.map((m) => [m, u.materials[m] ?? m] as const), params.material, (m) => pick({ ...params, material: m }, rebuild))]
-              : []),
             number(u.vesselMass, params.vesselMass ?? typicalVesselMass(v, params.size), 0.01, 20, 0.01, (m) => (params = { ...params, vesselMass: m })),
             ...(v.spec.lid === 'optional'
               ? (() => {
@@ -3350,6 +3317,8 @@ interface Choice {
   /** A substance that becomes the sample (a liquid poured in, salt heated dry) — not one put into it. */
   readonly sample?: boolean;
   readonly pick: () => void;
+  /** Variants of the same thing (a vessel's sizes, a heater's models, a solution's strengths): `pick` takes the one shown, `choose(i)` another. */
+  readonly variants?: { readonly labels: readonly string[]; readonly at: number; readonly choose: (i: number) => void };
 }
 interface ChoiceGroup {
   readonly label: string;
@@ -3396,22 +3365,31 @@ function deviceChoices(matches: Matches = everything): { title: string; groups: 
         .filter((x): x is NonNullable<ReturnType<typeof heaterItem>> => x.kind === 'heater' && matches(x.name))
         // During an experiment the vessel stays: only heaters that work with it.
         .filter((x) => !started || canHeat(x, v, params.material, params.size).ok)
-        .map((x) => ({
-          key: x.id,
-          name: x.name,
-          look: { device: x.look as DeviceKind, icon: x.look },
-          ref: `equipment:${x.id}`,
-          note: x.spec.ratings.map((r) => formatQuantity(r, 'W', { locale, level: 'school' })).join(' / '),
-          ...(x.spec.ratingData.verification === 'estimate' ? { badge: u.estimateBadge } : {}),
-          selected: x.id === params.heater?.id,
-          pick: () => {
-            lastHeater = { id: x.id as HeaterId, rating: x.spec.defaultRating, knob: x.spec.control === 'switch' ? 0 : lastHeater.knob || 0.7 };
+        .map((x): Choice => {
+          const watts = (r: number) => formatQuantity(r, 'W', { locale, level: 'school' });
+          const mine = x.id === params.heater?.id;
+          const ratings = x.spec.ratings;
+          const at = Math.max(0, ratings.indexOf(mine ? params.heater!.rating : x.spec.defaultRating));
+          // Its models (by power) are variants of it, turned by ▲▼.
+          const choose = (i: number) => {
+            lastHeater = { id: x.id as HeaterId, rating: ratings[i] ?? x.spec.defaultRating, knob: x.spec.control === 'switch' ? 0 : mine ? params.heater!.knob : lastHeater.knob || 0.7 };
             // A flame instead of a furnace.
             const { cooler: _c, ...rest } = params;
             void _c;
             pickParams({ ...rest, heater: lastHeater }, stepChanged);
-          },
-        })),
+          };
+          return {
+            key: x.id,
+            name: x.name,
+            look: { device: x.look as DeviceKind, icon: x.look },
+            ref: `equipment:${x.id}`,
+            ...(ratings.length > 1 ? {} : { note: watts(ratings[0]!) }),
+            ...(x.spec.ratingData.verification === 'estimate' ? { badge: u.estimateBadge } : {}),
+            selected: mine,
+            pick: () => choose(at),
+            ...(ratings.length > 1 ? { variants: { labels: ratings.map(watts), at, choose } } : {}),
+          };
+        }),
     }));
     if (uses === 'either') {
       groups.unshift({
@@ -3485,25 +3463,36 @@ function vesselChoices(matches: Matches = everything): ChoiceGroup[] {
   const u = t();
   const volume = (l: number) => (l < 1 ? `${Math.round(l * 1000)} ${u.ml}` : `${sig(l, 4, locale)} ${u.liters}`);
   const fits = experimentStarted() ? [] : vesselsFor(params);
+  // Each vessel in each of its materials is a thing of its own (steel and aluminium pots are not the same pot);
+  // its sizes are variants of it, turned by ▲▼.
   return childrenOf('vessel').map((c) => ({
     label: tr(c.name, locale),
     items: fits
       .filter((f) => f.vessel.category === c.id && matches(f.vessel.name))
-      .map((f) => ({
-        key: f.vessel.id,
-        name: f.vessel.name,
-        look: { vessel: (f.vessel.look ?? 'pot') as VesselShape, material: f.vessel.id === params.vessel ? params.material : f.materials[0]! },
-        ref: `equipment:${f.vessel.id}`,
-        note: `${f.materials.map((m) => u.materials[m] ?? m).join(', ')} · ${volume(f.sizes[0]!)}${f.sizes.length > 1 ? `–${volume(f.sizes.at(-1)!)}` : ''}`,
-        selected: f.vessel.id === params.vessel,
-        pick: () => {
-          const size = f.sizes.includes(f.vessel.spec.defaultSize) ? f.vessel.spec.defaultSize : f.sizes[0]!;
-          const material = f.materials.includes(f.vessel.spec.defaultMaterial) ? f.vessel.spec.defaultMaterial : f.materials[0]!;
-          const q = { ...params, vessel: f.vessel.id as VesselId, size, material, lid: false, liters: round(size * 0.7, size < 0.1 ? 3 : 2) };
-          delete (q as { vesselMass?: number }).vesselMass;
-          pickParams(q, freshSetup);
-        },
-      })),
+      .flatMap((f) =>
+        f.materials.map((m): Choice => {
+          const mine = f.vessel.id === params.vessel && m === params.material;
+          const at = mine ? Math.max(0, f.sizes.indexOf(params.size)) : Math.max(0, f.sizes.indexOf(f.vessel.spec.defaultSize));
+          const choose = (i: number) => {
+            const size = f.sizes[i] ?? f.sizes[0]!;
+            const keep = mine && params.liters <= size;
+            const q = { ...params, vessel: f.vessel.id as VesselId, size, material: m, lid: mine ? params.lid : false, liters: keep ? params.liters : round(size * 0.7, size < 0.1 ? 3 : 2) };
+            delete (q as { vesselMass?: number }).vesselMass;
+            pickParams(q, freshSetup);
+          };
+          return {
+            key: `${f.vessel.id}|${m}`,
+            // (The material in the name: the pictures at the sides show no notes.)
+            name: f.materials.length > 1 ? msg('main-name-material', { name: (l: Locale) => f.vessel.name[l], materials: (l: Locale) => UI[l].materials[m] ?? m }) : f.vessel.name,
+            look: { vessel: (f.vessel.look ?? 'pot') as VesselShape, material: m },
+            ref: `equipment:${f.vessel.id}`,
+            ...(f.sizes.length > 1 ? {} : { note: volume(f.sizes[0]!) }),
+            selected: mine,
+            pick: () => choose(at),
+            ...(f.sizes.length > 1 ? { variants: { labels: f.sizes.map(volume), at, choose } } : {}),
+          };
+        }),
+      ),
   }));
 }
 
@@ -3552,8 +3541,37 @@ function substanceChoices(matches: Matches = everything): ChoiceGroup[] {
               sample: asSample(x),
               pick: () => (asSample(x) ? pickParams({ ...params, substance: x.id as SubstanceId, liters: Math.min(params.size * 0.8, DRY_GRAMS / x.liquid.density.value), startTemp: OPERATIONS[params.action].startTemp(x) }, freshSetup) : prepareAdd(x.id as SubstanceId)),
             },
-      ),
-  }));
+      )
+  })).map((g) => ({ ...g, items: foldVariants(g.items) }));
+}
+
+/**
+ * Variants of one thing (solutions of one salt at their strengths) folded into one card: its name the thing's, ▲▼
+ * turns the strength; it stands where the first of them stood, showing the one chosen (or the first).
+ */
+function foldVariants(items: readonly Choice[]): Choice[] {
+  const variantOf = (c: Choice) => ('substance' in c.look ? c.look.substance.variant : undefined);
+  const out: Choice[] = [];
+  for (const c of items) {
+    const v = variantOf(c);
+    const members = v ? items.filter((x) => variantOf(x)?.group === v.group) : [];
+    if (!v || members.length < 2) {
+      out.push(c);
+      continue;
+    }
+    const key = `variants:${v.group}`;
+    if (out.some((x) => x.key === key)) continue;
+    const at = Math.max(0, members.findIndex((x) => x.selected));
+    const shown = members[at]!;
+    out.push({
+      ...shown,
+      key,
+      name: v.of,
+      selected: members.some((x) => x.selected),
+      variants: { labels: members.map((x) => tr(variantOf(x)!.label, locale)), at, choose: (i) => members[i]!.pick() },
+    });
+  }
+  return out;
 }
 
 function setAction(a: LabAction) {

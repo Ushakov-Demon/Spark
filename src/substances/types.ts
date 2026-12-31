@@ -31,6 +31,11 @@ export interface SubstanceItem {
    * composition). saltFraction = salt / (salt + water); 1 = dry salt.
    */
   readonly mixture?: { readonly saltFraction: number };
+  /**
+   * One of the variants of the same thing (solutions of one salt at their strengths): the shelf shows them as one card,
+   * the variant turned by ▲▼. `of` — the thing's name, `label` — this variant's («10 %»).
+   */
+  readonly variant?: { readonly group: string; readonly of: LocalizedText; readonly label: LocalizedText };
   /** The shape of a solid body put into a liquid: a block (default) or a ball (a glass marble). */
   readonly bodyShape?: 'block' | 'ball';
   /** For liquids — the liquid; for a solid component (salt) — the solid's own properties. */

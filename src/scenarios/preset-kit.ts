@@ -4,6 +4,8 @@ import { sig } from '../explain/format.js';
 import type { Locale, LocalizedText } from '../knowledge/i18n.js';
 import { localized, msg, t } from '../knowledge/messages.js';
 import type { Choice, Preset, PresetValues, PresetVary } from './presets.js';
+import { VESSELS } from '../equipment/vessels.js';
+import { temperatureText } from './display-units.js';
 
 /**
  * What the ready-made experiments are written with, wherever they live: a choice, the lab's usual room and beaker
@@ -70,3 +72,27 @@ export const answerLines = (text: string): readonly string[] =>
     .split('\n')
     .map((x) => x.trim())
     .filter(Boolean);
+
+/**
+ * How full a vessel is filled at most when it is chosen for a volume: four fifths (as the lab's own: 0,2 л in a
+ * 0,25 л beaker, 1 л in a 2 л pot leaves room to boil and stir). A convention of this lab, not a measured number.
+ */
+export const FILL_AT_MOST = 0.8;
+
+/**
+ * The vessel for a volume of the reader's choosing: the same kind and material, the smallest of its catalogue sizes
+ * that holds the volume (filled to `FILL_AT_MOST`), or — past the largest — one made to that size (the engine takes
+ * any). The instrument is chosen for the quantity, not the quantity for the instrument.
+ */
+export function vesselFor<V extends { readonly vessel: keyof typeof VESSELS; readonly size: number; readonly material: string }>(base: V, liters: number): V & { readonly size: number; readonly liters: number } {
+  const need = liters / FILL_AT_MOST;
+  const size = VESSELS[base.vessel].spec.sizes.find((s) => s >= need) ?? need;
+  return { ...base, size, liters };
+}
+
+/** A volume for a card's text: «250 мл», «1,5 л». */
+export const litresText = (liters: number) => (l: Locale): string => (liters < 1 ? `${sig(liters * 1000, 3, l)} ${t(l, 'unit-sym-mL')}` : `${sig(liters, 3, l)} ${t(l, 'unit-sym-L')}`);
+/** A mass for a card's text: «20 г», «1,5 кг». */
+export const massText = (grams: number) => (l: Locale): string => (grams < 1000 ? `${sig(grams, 3, l)} ${t(l, 'unit-sym-g')}` : `${sig(grams / 1000, 3, l)} ${t(l, 'unit-sym-kg')}`);
+/** A temperature in °C for a card's text: «20 °C», «−18 °C». */
+export const celsiusText = (c: number) => (l: Locale): string => temperatureText(c, l);

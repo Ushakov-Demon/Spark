@@ -24,3 +24,8 @@ shelf-polyethylene = A piece of polyethylene
 shelf-plasticine = A ball of plasticine
 shelf-borosilicate-glass = A glass test tube (borosilicate)
 shelf-sand = Dry sand
+
+# Things the shelf has in several variants (one card, ▲▼), and a variant's label.
+shelf-salt-solution = Salt solution
+    .genitive = salt solution
+shelf-variant-percent = { $pct } %

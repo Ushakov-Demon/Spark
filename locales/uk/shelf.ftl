@@ -29,3 +29,9 @@ shelf-polyethylene = Шматочок поліетилену
 shelf-plasticine = Кулька пластиліну
 shelf-borosilicate-glass = Скляна пробірка (боросилікатне скло)
 shelf-sand = Сухий пісок
+
+# Things the shelf has in several variants (one card, ▲▼), and a variant's label.
+shelf-salt-solution = Соляний розчин
+    .genitive = соляного розчину
+    .gender = m
+shelf-variant-percent = { $pct } %

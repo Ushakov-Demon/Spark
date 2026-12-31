@@ -5,6 +5,7 @@
  * it decides nothing: what is offered and what a choice does come from the page.
  */
 import { moving } from './prefs.js';
+import { variantStepper, type Variants } from './variants.js';
 
 export interface ChoiceCard {
   readonly key: string;
@@ -14,6 +15,8 @@ export interface ChoiceCard {
   readonly pic: string;
   /** The button's words for this one ("Put it on the table", "Pour it in"). */
   readonly action: string;
+  /** Its variants (sizes, models, strengths), turned by ▲▼ (and the up and down keys) while it is in the middle. */
+  readonly variants?: Variants | undefined;
 }
 
 export interface ChooserStage {
@@ -29,14 +32,14 @@ export interface ChooserStage {
 
 export interface Chooser {
   readonly open: boolean;
-  /** Show a stage; `choose` gets the card and its picture (to fly from). */
-  show(stage: ChooserStage, choose: (card: ChoiceCard, pic: HTMLElement) => void, close: () => void): void;
+  /** Show a stage; `choose` gets the card, its picture (to fly from) and the variant chosen (if it has variants). */
+  show(stage: ChooserStage, choose: (card: ChoiceCard, pic: HTMLElement, variant?: number) => void, close: () => void): void;
   hide(): void;
 }
 
 const reduced = () => !moving();
 
-export function createChooser(host: HTMLElement, words: () => { prev: string; next: string; close: string }): Chooser {
+export function createChooser(host: HTMLElement, words: () => { prev: string; next: string; close: string; up: string; down: string }): Chooser {
   const box = document.createElement('div');
   box.className = 'chooser';
   box.hidden = true;
@@ -105,6 +108,12 @@ export function createChooser(host: HTMLElement, words: () => { prev: string; ne
       foot.prepend(go);
       box.append(head, el('div', 'ch-stage', prev, row, next), foot);
       for (const svg of box.querySelectorAll<SVGSVGElement>('svg[data-fit]')) fit(svg);
+      // The variant each card stands at (turned only while it is in the middle).
+      const variantAt = stage.cards.map((c) => c.variants?.at ?? 0);
+      // (Beside the button under the row: the row's sides stay free for the neighbours.)
+      const stepperBox = el('div', 'ch-variants');
+      foot.append(stepperBox);
+      let stepVariant: ((by: number) => void) | null = null;
 
       const place = () => {
         items.forEach((b, i) => {
@@ -118,7 +127,16 @@ export function createChooser(host: HTMLElement, words: () => { prev: string; ne
         });
         prev.disabled = at === 0;
         next.disabled = at === count - 1;
-        go.textContent = stage.cards[at]?.action ?? '';
+        const mid = stage.cards[at];
+        stepperBox.replaceChildren();
+        stepVariant = null;
+        if (mid?.variants && mid.variants.labels.length > 1) {
+          const i = at;
+          const stepper = variantStepper({ labels: mid.variants.labels, at: variantAt[i]! }, (v) => (variantAt[i] = v), labels);
+          stepperBox.append(stepper);
+          stepVariant = (by) => stepper.querySelectorAll<HTMLButtonElement>('.variant-arrow')[by > 0 ? 0 : 1]!.click();
+        }
+        go.textContent = mid?.action ?? '';
         // (No words — no button: the card in the middle is chosen by itself.)
         go.hidden = !go.textContent;
       };
@@ -133,7 +151,7 @@ export function createChooser(host: HTMLElement, words: () => { prev: string; ne
         busy = true;
         // The row steps aside while the chosen one flies down.
         box.classList.add('flying');
-        choose(c, items[at]!.querySelector<HTMLElement>('.ch-pic')!);
+        choose(c, items[at]!.querySelector<HTMLElement>('.ch-pic')!, c.variants ? variantAt[at] : undefined);
       };
       // A swipe turns the row too.
       let from: number | null = null;
@@ -146,6 +164,7 @@ export function createChooser(host: HTMLElement, words: () => { prev: string; ne
         if (box.hidden || (e.target as HTMLElement | null)?.closest('input, select, textarea')) return;
         if (e.key === 'ArrowLeft') turn(-1);
         else if (e.key === 'ArrowRight') turn(1);
+        else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && stepVariant) stepVariant(e.key === 'ArrowUp' ? 1 : -1);
         else if (e.key === 'Escape') x.click();
         else return;
         e.preventDefault();

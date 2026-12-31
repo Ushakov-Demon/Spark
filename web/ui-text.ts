@@ -239,7 +239,7 @@ export interface UiText {
   targetLine: string;
   addTitle: string;
   /** Choosing things over the table: a picture in the middle, its neighbours at the sides; the chosen one goes on the table. */
-  choose: { put: string; pour: string; putIn: string; add: string; /** The button beside «Add» over the table: the action. */ actionButton: string; change: string; what: string; build: string; close: string; prev: string; next: string; open: string };
+  choose: { put: string; pour: string; putIn: string; add: string; /** The button beside «Add» over the table: the action. */ actionButton: string; change: string; what: string; build: string; close: string; prev: string; next: string; /** The variant stepper (sizes, models, strengths). */ up: string; down: string; open: string };
   addButton: string;
   addLiquid: string;
   addFrozen: string;
@@ -617,6 +617,8 @@ export const UI: Readonly<Record<Locale, UiText>> = byLocale((lang: Locale) => (
   close: tl(lang, 'ui-by-the-way-close'),
   prev: tl(lang, 'ui-choose-prev'),
   next: tl(lang, 'ui-choose-next'),
+  up: tl(lang, 'ui-choose-variant-up'),
+  down: tl(lang, 'ui-choose-variant-down'),
   open: tl(lang, 'ui-choose-open'),
 },
   addButton: tl(lang, 'ui-choose-add'),
@@ -711,6 +713,8 @@ export const UI: Readonly<Record<Locale, UiText>> = byLocale((lang: Locale) => (
   aluminium: tl(lang, 'ui-materials-aluminium'),
   iron: tl(lang, 'ui-materials-iron'),
   glass: tl(lang, 'ui-materials-glass'),
+  copper: tl(lang, 'ui-materials-copper'),
+  brass: tl(lang, 'ui-materials-brass'),
 },
   liters: tl(lang, 'ui-liters'),
   kg: tl(lang, 'ui-kg'),

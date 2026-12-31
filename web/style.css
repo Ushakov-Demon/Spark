@@ -1356,3 +1356,15 @@ html.live-dragging, html.live-dragging * { cursor: var(--cursor-grabbing) !impor
 @keyframes field-flow { to { stroke-dashoffset: -24; } }
 @keyframes wind-turn { to { transform: rotate(360deg); } }
 @keyframes wind-pass { 0% { transform: translateX(-50px); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateX(150px); opacity: 0; } }
+
+/* Variants of one thing (sizes, models, strengths): a vertical stepper — ▲ the larger, ▼ the smaller (web/variants.ts). */
+.variants { display: flex; align-items: center; gap: 2px; }
+.variant-arrow { width: 28px; height: 22px; min-height: 0; padding: 0; font-size: 0.7rem; line-height: 1; border-radius: 6px; color: var(--text); background: var(--card); border: 1px solid var(--line); }
+.variant-arrow:disabled { opacity: 0.4; }
+.variant-label { font-size: 0.75rem; font-weight: 600; white-space: nowrap; color: var(--text); }
+.card-li.has-variants .variants { position: absolute; left: 0; right: 0; bottom: 6px; flex-direction: row; justify-content: center; gap: 4px; }
+.card-li.has-variants .card-item { padding-bottom: 34px; }
+.ch-variants:empty { display: none; }
+.ch-variants .variants { flex-direction: row; gap: 6px; }
+.ch-variants .variant-arrow { width: 36px; height: 30px; font-size: 0.85rem; }
+.ch-variants .variant-label { min-width: 4.5em; text-align: center; font-size: 1rem; color: inherit; }

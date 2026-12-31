@@ -2,7 +2,8 @@ import { COMPONENTS, molarMass, NACL_SOLUTE, type Component, type ComponentGroup
 import { sv } from '../components/sourced.js';
 import { ZERO_CELSIUS_IN_KELVIN } from '../core/units.js';
 import { equilibriumAt, mixtureBoilingPoint } from '../domains/thermal/mixture.js';
-import type { LocalizedText } from '../knowledge/i18n.js';
+import type { Locale, LocalizedText } from '../knowledge/i18n.js';
+import { sig } from '../explain/format.js';
 import { attribute, form, msg } from '../knowledge/messages.js';
 import type { SourcedValue } from '../knowledge/types.js';
 import { RECIPES, type Recipe, type RecipeId } from '../recipes/index.js';
@@ -128,12 +129,24 @@ function fromRecipe(r: Recipe): SubstanceItem {
   };
 }
 
+/** Things the shelf has in several variants (one card, ▲▼): solutions of one salt at their strengths. */
+const VARIANT_GROUPS = {
+  'salt-solution': { of: msg('shelf-salt-solution') },
+} as const;
+
+/** A shelf item as a variant of its thing: a solution is labelled by its strength («10 %»). */
+function withVariant(item: SubstanceItem, group: keyof typeof VARIANT_GROUPS): SubstanceItem {
+  const w = item.mixture?.saltFraction ?? 0;
+  const pct = Math.round(w * 1000) / 10;
+  return { ...item, variant: { group, of: VARIANT_GROUPS[group].of, label: msg('shelf-variant-percent', { pct: (l: Locale) => sig(pct, 3, l) }) } };
+}
+
 /** What is on the shelf, in UI order: a component id, a recipe id, or a shelf name for a component. */
 const SHELF = [
   { id: 'water', component: 'water', as: { name: msg('shelf-water') } },
   { id: 'sea-water', recipe: 'sea-water' },
-  { id: 'salt-water-10', recipe: 'salt-water-10' },
-  { id: 'salt-water-20', recipe: 'salt-water-20' },
+  { id: 'salt-water-10', recipe: 'salt-water-10', variantOf: 'salt-solution' },
+  { id: 'salt-water-20', recipe: 'salt-water-20', variantOf: 'salt-solution' },
   { id: 'ethanol', component: 'ethanol' },
   { id: 'glycerol', component: 'glycerol' },
   { id: 'acetic-acid', component: 'acetic-acid' },
@@ -165,12 +178,15 @@ const SHELF = [
   { id: 'plasticine', component: 'plasticine', as: { name: msg('shelf-plasticine') } },
   { id: 'borosilicate-glass', component: 'borosilicate-glass', as: { name: msg('shelf-borosilicate-glass') } },
   { id: 'sand', component: 'sand', as: { name: msg('shelf-sand') } },
-] as const satisfies readonly ({ id: string; component: ComponentId; as?: ShelfName } | { id: string; recipe: RecipeId })[];
+] as const satisfies readonly ({ id: string; component: ComponentId; as?: ShelfName } | { id: string; recipe: RecipeId; variantOf?: keyof typeof VARIANT_GROUPS })[];
 
 export type SubstanceId = (typeof SHELF)[number]['id'];
 
 export const SUBSTANCES: Readonly<Record<SubstanceId, SubstanceItem>> = Object.fromEntries(
-  SHELF.map((s) => [s.id, 'recipe' in s ? fromRecipe(RECIPES[s.recipe]) : fromComponent(COMPONENTS[s.component], s.id, 'as' in s ? s.as : undefined)]),
+  SHELF.map((s) => {
+    const item = 'recipe' in s ? fromRecipe(RECIPES[s.recipe]) : fromComponent(COMPONENTS[s.component], s.id, 'as' in s ? s.as : undefined);
+    return [s.id, 'variantOf' in s ? withVariant(item, s.variantOf) : item];
+  }),
 ) as Record<SubstanceId, SubstanceItem>;
 
 export const SUBSTANCE_CATEGORIES: readonly { readonly id: SubstanceItem['category']; readonly name: LocalizedText }[] = [
