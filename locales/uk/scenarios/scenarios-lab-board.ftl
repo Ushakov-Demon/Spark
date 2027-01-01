@@ -40,9 +40,15 @@ lab-board-measured-lines-title-13 = покази терезів
 lab-board-measured-lines-title-14 = маса доданої речовини — на скільки збільшилися покази терезів
 lab-board-measured-lines-title-15 = маса тіла — на скільки збільшилися покази терезів
 lab-board-measured-lines-title-16 = вага тіла у повітрі
-lab-board-measured-lines-numbers-2 = динамометр
+lab-board-measured-lines-numbers-2 = { $tool ->
+    [gauge] силомір
+   *[dyn] динамометр
+}
 lab-board-measured-lines-title-17 = тіло плаває: архімедова сила зрівнялася з вагою
-lab-board-measured-lines-title-18 = архімедова сила — за показами динамометра
+lab-board-measured-lines-title-18 = архімедова сила — за показами { $tool ->
+    [gauge] силоміра
+   *[dyn] динамометра
+}
 lab-board-measured-lines-title-19 = архімедова сила — за законом Архімеда
 lab-board-measured-lines-title-20 = середня густина тіла
 lab-board-measured-lines-title-21 = густина речовини тіла

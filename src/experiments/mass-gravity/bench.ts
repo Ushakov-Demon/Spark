@@ -1,10 +1,9 @@
 import type { CommandHandler } from '../../core/commands.js';
 import { err, ok } from '../../core/result.js';
 import { G } from '../../domains/mechanics/constants.js';
-import { SCALES } from '../../equipment/scales.js';
 import type { Locale, LocalizedText } from '../../knowledge/i18n.js';
 import { msg } from '../../knowledge/messages.js';
-import { forceDivision, measured } from '../../scenarios/bench-kit.js';
+import { forceDivision, forceInstrument, measured } from '../../scenarios/bench-kit.js';
 import { SUBSTANCES } from '../../substances/catalog.js';
 import { blockOf, massText, MG_BLOCKS, type MgBody } from './shared.js';
 import { apply } from '../../domains/apply.js';
@@ -22,7 +21,7 @@ export type MgCommand = { readonly type: 'lab.mg'; readonly mass: number; readon
 
 const read = (x: number, d: number) => Math.round(x / d) * d;
 /** The instrument that reads the force: the lab dynamometer within its range and division, a force gauge else. */
-export const mgInstrument = (F: number): 'dynamometer' | 'force-gauge' => (forceDivision(F) === SCALES.dynamometer.spec.resolution.value ? 'dynamometer' : 'force-gauge');
+export const mgInstrument = forceInstrument;
 
 export const mgCommand: CommandHandler<MgCommand> = {
   type: 'lab.mg',

@@ -40,9 +40,15 @@ lab-board-measured-lines-title-13 = the scales
 lab-board-measured-lines-title-14 = the mass of the substance added — how much the reading grew
 lab-board-measured-lines-title-15 = the mass of the body — how much the reading grew
 lab-board-measured-lines-title-16 = the weight of the body in the air
-lab-board-measured-lines-numbers-2 = dynamometer
+lab-board-measured-lines-numbers-2 = { $tool ->
+    [gauge] force gauge
+   *[dyn] dynamometer
+}
 lab-board-measured-lines-title-17 = the body floats: the buoyant force equals its weight
-lab-board-measured-lines-title-18 = the buoyant force — from the dynamometer
+lab-board-measured-lines-title-18 = the buoyant force — from the { $tool ->
+    [gauge] force gauge
+   *[dyn] dynamometer
+}
 lab-board-measured-lines-title-19 = the buoyant force — by Archimedes
 lab-board-measured-lines-title-20 = the mean density of the body
 lab-board-measured-lines-title-21 = the density of the body

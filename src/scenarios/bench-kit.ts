@@ -29,6 +29,8 @@ export const PAPER_ON_WOOD: SourcedValue = sv(0.4, '', 'paper on wood, sliding',
  * beyond either, a force gauge read to three figures.
  */
 export const forceDivision = (F: number): number => (F >= 5 * SCALES.dynamometer.spec.resolution.value && F <= SCALES.dynamometer.spec.capacity.value ? SCALES.dynamometer.spec.resolution.value : 10 ** (Math.floor(Math.log10(F)) - 2));
+/** The instrument a force is read on: the lab dynamometer within its range (from five divisions to its 5 N), a force gauge beyond. (Not by the division: a gauge reads 10–99 N to 0.1 N too.) */
+export const forceInstrument = (F: number): 'dynamometer' | 'force-gauge' => (F >= 5 * SCALES.dynamometer.spec.resolution.value && F <= SCALES.dynamometer.spec.capacity.value ? 'dynamometer' : 'force-gauge');
 export const BENCH_BLOCK = { substance: 'wood', edges: [0.12, 0.06, 0.04] as const };
 export const blockMass = (): number => BENCH_BLOCK.edges[0] * BENCH_BLOCK.edges[1] * BENCH_BLOCK.edges[2] * SUBSTANCES.wood.liquid.density.value;
 

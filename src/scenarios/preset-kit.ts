@@ -104,5 +104,8 @@ export const flameFor = (base: { readonly vessel: keyof typeof VESSELS }, liters
 export const litresText = (liters: number) => (l: Locale): string => (liters < 1 ? `${sig(liters * 1000, 3, l)} ${t(l, 'unit-sym-mL')}` : `${sig(liters, 3, l)} ${t(l, 'unit-sym-L')}`);
 /** A mass for a card's text: «20 г», «1,5 кг». */
 export const massText = (grams: number) => (l: Locale): string => (grams < 1000 ? `${sig(grams, 3, l)} ${t(l, 'unit-sym-g')}` : `${sig(grams / 1000, 3, l)} ${t(l, 'unit-sym-kg')}`);
+/** A time for a card's text, from minutes: «40 с», «10 хв», «2,5 год». */
+export const minutesText = (min: number) => (l: Locale): string =>
+  min < 1 ? `${sig(min * 60, 3, l)} ${t(l, 'unit-sym-s')}` : min < 60 ? `${sig(min, 3, l)} ${t(l, 'unit-sym-min')}` : `${sig(min / 60, 3, l)} ${t(l, 'unit-sym-h')}`;
 /** A temperature in °C for a card's text: «20 °C», «−18 °C». */
 export const celsiusText = (c: number) => (l: Locale): string => temperatureText(c, l);

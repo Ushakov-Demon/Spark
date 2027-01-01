@@ -1,7 +1,9 @@
 ## joule-heating
 
 joule-heating-title = Heat water with a current
-joule-heating-question = A current heats whatever it passes through. By how many degrees will sea water warm in 10 minutes at 30 V?
+joule-heating-question-of = A current heats everything it passes through. How many degrees will { $water } of sea water warm up by in { $min } at 30 V?
+joule-heating-water = How much sea water
+joule-heating-minutes = How long
 joule-heating-choices = By a few degrees
 joule-heating-choices-2 = By tens of degrees
 joule-heating-choices-3 = It will boil

@@ -315,7 +315,7 @@ describe('ready-made experiments with values to change', () => {
     expect([q.expect, ...(q.alsoExpect ?? [])], _n).toContain(out.find((o) => o.step.kind === 'operation')?.status?.kind);
     for (const l of ['uk', 'en'] as const) expect(answer.text[l], `${_n} ${l}`).not.toMatch(/NaN|Infinity|undefined|—$/);
     if (q.choices && !q.choiceTable) expect(q.choices.map((c) => c.id), _n).toContain(answer.correct);
-    if (process.env['SHOW_ANSWERS']) console.log(`[${_n}] ${answer.say.uk} (${answer.correct})`);
+    if (process.env['SHOW_ANSWERS']) console.log(`[${_n}] ${answer.say.uk} (${answer.correct})${process.env['SHOW_ANSWERS'] === 'text' ? ` — ${answer.text.uk}` : ''}`);
   }, 60_000);
 
   it('the hydraulic machine: the gain in force is the ratio of the areas, and none in work', () => {

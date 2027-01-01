@@ -1,22 +1,22 @@
 import { apply } from '../../domains/apply.js';
 import { G } from '../../domains/mechanics/constants.js';
-import { SCALES } from '../../equipment/scales.js';
 import { sig } from '../../explain/format.js';
 import type { Locale } from '../../knowledge/i18n.js';
 import { msg, t as tl } from '../../knowledge/messages.js';
-import { newtons as N, readingsOf as of } from '../../scenarios/answer-kit.js';
+import { forceStep, newtons, readingsOf as of } from '../../scenarios/answer-kit.js';
 import type { PresetAnswer, PresetRun } from '../../scenarios/preset-answers.js';
 import { both, WATER } from '../../scenarios/preset-kit.js';
 import { SUBSTANCES } from '../../substances/catalog.js';
-
-/** Half a division of the dynamometer, N: how far off each of its readings may be. */
-const HALF_DIVISION = SCALES.dynamometer.spec.resolution.value / 2;
 
 /** From the run's two readings, in air and under water: the buoyant force, the body's volume and mass, its density — and the table's nearest. */
 export const answer_hydrostatic_weighing = (run: PresetRun): PresetAnswer => {
   const f = of(run, 'force');
   const air = f.find((r) => r.command['into'] === 'air')?.record;
   const wet = [...f].reverse().find((r) => r.command['into'] === 'liquid')?.record;
+  // Half a division of the instrument, N: how far off each of its readings may be.
+  const step = forceStep([air, wet]);
+  const HALF_DIVISION = step / 2;
+  const N = (x: number, l: Locale) => newtons(x, l, step);
   const P = air?.value ?? 0;
   const P2 = wet?.value ?? 0;
   const Fa = apply('mechanics.buoyant-by-weighing', P, P2);

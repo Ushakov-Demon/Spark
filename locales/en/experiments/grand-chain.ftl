@@ -1,7 +1,9 @@
 ## grand-chain
 
 grand-chain-title = A chain: water → salt → current → flame → current
-grand-chain-question = Heat water on a burner, dissolve salt, pass a current, heat more — and current again. Will the current be larger when the solution is hot?
+grand-chain-question-of = Heat water on a burner to { $warm }, dissolve { $salt } of salt, pass a current, heat to { $hot } — and current again. Will the current be larger when the solution is hotter?
+grand-chain-salt = How much salt
+grand-chain-hot = Second heating up to
 grand-chain-choices = Yes, larger
 grand-chain-choices-2 = No, smaller
 grand-chain-choices-3 = The same

@@ -10,13 +10,14 @@ import { COMPONENTS, NACL_SOLUTE } from '../components/index.js';
 import { G } from '../domains/mechanics/constants.js';
 import { bodyMass, isThermalBody, type ThermalBody } from '../domains/thermal/entities.js';
 import { solutionDensity, soluteBehaviour } from '../domains/thermal/mixture.js';
-import { SCALES, scaleReading } from '../equipment/scales.js';
+import { SCALES } from '../equipment/scales.js';
 import { VESSELS, type VesselId } from '../equipment/vessels.js';
 import { msg, t } from '../knowledge/messages.js';
 import { SUBSTANCES, type SubstanceId } from '../substances/catalog.js';
 import type { SubstanceItem } from '../substances/types.js';
 import { LAB_VESSEL_ID, SAMPLE_ID } from './thermal-lab.js';
 import { apply } from '../domains/apply.js';
+import { forceDivision, forceInstrument } from './bench-kit.js';
 import { imperialSize } from './control-units.js';
 import { degreesShown, displayUnits, temperatureText } from './display-units.js';
 
@@ -178,9 +179,12 @@ export const hangCommand: CommandHandler<HangCommand> = {
       exact = Math.max(0, P - F);
       Object.assign(inputs, { rhoLiquid: rl, F, share });
     }
-    const dyn = SCALES.dynamometer;
-    const value = scaleReading(dyn, exact);
-    const record: MeasurementRecord = { kind: 'measurement', instrument: 'dynamometer', quantity: 'force', value, exact, entities: [], inputs };
+    // The instrument that suits the force (as on the benches): the lab dynamometer to 5 N, a force gauge beyond; slack — the dynamometer.
+    const dyn = SCALES.dynamometer.spec.resolution.value;
+    const division = exact > 0 ? forceDivision(exact) : dyn;
+    const value = Math.round(exact / division) * division;
+    inputs['division'] = division;
+    const record: MeasurementRecord = { kind: 'measurement', instrument: exact > 0 ? forceInstrument(exact) : 'dynamometer', quantity: 'force', value, exact, entities: [], inputs };
     return ok({ state, kind: 'measurement', externalEnergy: 0, trace: [record] });
   },
 };

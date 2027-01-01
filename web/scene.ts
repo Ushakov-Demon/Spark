@@ -83,7 +83,7 @@ export interface SceneView {
   /** Bumped when salt is poured in: grains sink and dissolve in a little cloud. */
   readonly dissolve?: number;
   /** A body hanging on the dynamometer, in the air above the vessel or lowered into the liquid; what the dial shows. */
-  readonly hang?: { readonly display: string; readonly into: 'air' | 'liquid'; readonly color: string; readonly volume: number; readonly share: number; readonly ball?: boolean; /** Its edges, m: drawn at the bench's scale (as the same body on the table). */ readonly box?: readonly [number, number, number] };
+  readonly hang?: { readonly display: string; /** Read on a force gauge (beyond the dynamometer's range), not the spring dynamometer. */ readonly gauge?: boolean; readonly into: 'air' | 'liquid'; readonly color: string; readonly volume: number; readonly share: number; readonly ball?: boolean; /** Its edges, m: drawn at the bench's scale (as the same body on the table). */ readonly box?: readonly [number, number, number] };
   /** The mechanics bench on the table instead of the vessel (grade 7: a spring, a block on a board). */
   readonly bench?: BenchView;
   /** The level was just read by the marks: a line at the level and the reading. */

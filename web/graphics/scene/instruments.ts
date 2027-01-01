@@ -1,6 +1,6 @@
 import { ballAt } from './bodies.js';
 import { TABLE, VIEW_TOP } from './constants.js';
-import { CM } from './kit.js';
+import { CM, forceGaugeSvg } from './kit.js';
 import type { VesselGeom } from './vessels.js';
 
 /** Measuring instruments on the scene: the dynamometer over the vessel, electronic scales on the table. */
@@ -19,19 +19,22 @@ export function hangBody(h: { into: 'air' | 'liquid'; volume: number; share: num
   return { top: inAir + (inLiquid - inAir) * at, w, h: bh };
 }
 
-/** A spring dynamometer hanging over the vessel; its body in the air above it or lowered into the liquid. */
-export function dynamometerSvg(h: { display: string; into: 'air' | 'liquid'; color: string; volume: number; share: number; ball?: boolean; box?: readonly [number, number, number] }, g: VesselGeom, level: number, at_?: number): string {
+/** A spring dynamometer (or, beyond its range, a force gauge) hanging over the vessel; its body in the air above it or lowered into the liquid. */
+export function dynamometerSvg(h: { display: string; gauge?: boolean; into: 'air' | 'liquid'; color: string; volume: number; share: number; ball?: boolean; box?: readonly [number, number, number] }, g: VesselGeom, level: number, at_?: number): string {
   const x = (g.left + g.right) / 2;
   const { top: bodyTop, w, h: bh } = hangBody(h, g, level, at_);
   // The dial never leaves the picture (its top edge is at VIEW_TOP).
   const top = Math.max(VIEW_TOP + 4, Math.min(g.top - 150, bodyTop - 140));
   const caseH = 92;
   const ticks = Array.from({ length: 11 }, (_, i) => `<path d="M${x - 6},${top + 12 + i * 7} h${i % 5 === 0 ? 8 : 5}"/>`).join('');
+  const body = h.ball ? ballAt(x, bodyTop + bh / 2, w / 2, h.color) : `<rect x="${x - w / 2}" y="${bodyTop}" width="${w}" height="${bh}" rx="2" style="fill:${h.color};stroke:rgba(0,0,0,0.35)"/>`;
+  // The gauge is 80 tall to the tip of its hook; the string goes on from there.
+  if (h.gauge) return `${forceGaugeSvg(x, top, h.display)}<path class="dyn-hook" d="M${x},${top + 80} V${bodyTop}"/>${body}`;
   return `<rect class="dyn-case" x="${x - 12}" y="${top}" width="24" height="${caseH}" rx="5"/>
     <g class="dyn-ticks">${ticks}</g>
     <path class="dyn-pointer" d="M${x + 3},${top + 40} h9"/>
     <path class="dyn-hook" d="M${x},${top + caseH} V${bodyTop}"/>
-    ${h.ball ? ballAt(x, bodyTop + bh / 2, w / 2, h.color) : `<rect x="${x - w / 2}" y="${bodyTop}" width="${w}" height="${bh}" rx="2" style="fill:${h.color};stroke:rgba(0,0,0,0.35)"/>`}
+    ${body}
     <text class="dyn-text" x="${x + 18}" y="${top + 44}">${h.display}</text>`;
 }
 

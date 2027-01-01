@@ -29,8 +29,10 @@ export const readingsOf = (run: PresetRun, q: MeasurementRecord['quantity']): Re
 export const mL = (m3: number, l: Locale): string => `${sig(m3 * 1e6, 3, l)} ${t(l, 'unit-sym-mL')}`;
 /** A mass in grams, to four figures. */
 export const grams = (kg: number, l: Locale): string => `${sig(kg * 1000, 4, l)} ${t(l, 'unit-sym-g')}`;
-/** A force as the dynamometer shows it: to its 0.1 N division. */
-export const newtons = (n: number, l: Locale): string => formatMeasured('force', n, 0.1, l);
+/** A force as the instrument shows it: to its division (the dynamometer's 0.1 N unless told). */
+export const newtons = (n: number, l: Locale, division = 0.1): string => formatMeasured('force', n, division, l);
+/** The coarsest division among force readings, N (a force gauge reads coarser than the dynamometer): for their numbers and their error. */
+export const forceStep = (records: readonly (MeasurementRecord | undefined)[]): number => Math.max(...records.map((r) => r?.inputs?.['division'] ?? 0.1));
 
 export type Step = PresetRun['steps'][number];
 /** A temperature in kelvins, as °C to three figures (with a true minus). */
@@ -61,6 +63,8 @@ export const LF_KJ = COMPONENTS.water.melting!.latentHeat!.value / 1000;
 /** Water's specific heat, J/(kg·K) (the component model's). */
 export const CW = COMPONENTS.water.phases.liquid!.specificHeat!.value;
 
+/** The highest temperature the sample had during a step, K (water that boiled away keeps its last one). */
+export const hottest = (s: Step): number => Math.max(sampleTemp(s.result.initial), ...s.result.samples.map(sampleTemp));
 /** Seconds (from the step start) when ice first appeared, and the temperature then. */
 export function firstIce(s: Step): { at: number; T: number } | undefined {
   const x = s.result.samples.find((st) => (sampleOf(st).state.solidFraction ?? 0) > 0);
